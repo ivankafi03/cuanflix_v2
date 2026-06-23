@@ -1,0 +1,624 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                      String               @id @default(cuid())
+  name                    String
+  email                   String               @unique
+  password                String
+  avatar                  String?
+  role                    UserRole             @default(USER)
+  isEmailVerified         Boolean              @default(false)
+  isBanned                Boolean              @default(false)
+  emailVerifyToken        String?
+  resetPasswordToken      String?
+  resetPasswordExpiry     DateTime?
+  balance                 Decimal              @default(0)
+  escrowBalance           Decimal              @default(0)
+  totalTasksDone          Int                  @default(0)
+  totalTasksCreated       Int                  @default(0)
+  totalEarnings           Decimal              @default(0)
+  levelId                 String?
+  xp                      Int                  @default(0)
+  referralCode            String               @unique
+  referredById            String?
+  advertiserRep           AdvertiserReputation @default(GOOD)
+  workerRep               WorkerReputation     @default(NEWBIE)
+  advertiserApprovalCount Int                  @default(0)
+  advertiserRejectCount   Int                  @default(0)
+  workerSuccessCount      Int                  @default(0)
+  workerRejectCount       Int                  @default(0)
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
+  appealsAsWorker         Appeal[]             @relation("AppealWorker")
+  notifications           Notification[]
+  tasksCreated            Task[]
+  submissions             TaskSubmission[]
+  topups                  Topup[]
+  transactions            Transaction[]
+  referredBy              User?                @relation("Referrals", fields: [referredById], references: [id])
+  referrals               User[]               @relation("Referrals")
+  level                   Level?               @relation(fields: [levelId], references: [id])
+  userAchievements        UserAchievement[]
+  userMissions            UserMission[]
+  withdrawals             Withdrawal[]
+  marketplaceListings     MarketplaceListing[] @relation("MarketplaceListings")
+  marketplacePurchases    MarketplaceOrder[]   @relation("MarketplacePurchases")
+  marketplaceSales        MarketplaceOrder[]   @relation("MarketplaceSales")
+  createdJobs             JobListing[]         @relation("CreatedJobs")
+  jobApplications         JobApplication[]     @relation("JobApplications")
+  gameStatus              UserGameStatus?
+  deviceId                String?
+  deviceFingerprint       String?
+  registrationIp          String?
+  registrationUserAgent   String?
+  referralRewarded        Boolean              @default(false)
+  loginAttempts           Int                  @default(0)
+  lockedAt                DateTime?
+  notifRewardClaimed      Boolean              @default(false)
+  pushSubscriptions       PushSubscription[]
+  creatorMatches          UlarTanggaMatch[]    @relation("CreatorMatches")
+  joinerMatches           UlarTanggaMatch[]    @relation("JoinerMatches")
+  winnerMatches           UlarTanggaMatch[]    @relation("WinnerMatches")
+  vipUntil                DateTime?
+  lastMovieRewardAt       DateTime?
+  lastMonthlyFeeAt        DateTime?
+  lastDormancyFeeAt       DateTime?
+
+  @@index([email])
+  @@index([referralCode])
+}
+
+model Level {
+  id        String   @id @default(cuid())
+  name      String
+  minTasks  Int
+  bonus     Decimal  @default(0)
+  icon      String?
+  color     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users     User[]
+}
+
+model Task {
+  id              String           @id @default(cuid())
+  title           String
+  category        String
+  targetUrl       String
+  instructions    String
+  totalSlots      Int
+  remainingSlots  Int
+  pricePerWorker  Decimal
+  totalBudget     Decimal
+  platformFee     Decimal
+  deadline        DateTime
+  imageUrl        String?
+  status          TaskStatus       @default(PENDING_REVIEW)
+  rejectionReason String?
+  adminNote       String?
+  creatorId       String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  creator         User             @relation(fields: [creatorId], references: [id])
+  submissions     TaskSubmission[]
+
+  @@index([status])
+  @@index([category])
+  @@index([creatorId])
+  @@index([deadline])
+}
+
+model TaskSubmission {
+  id              String           @id @default(cuid())
+  taskId          String
+  workerId        String
+  status          SubmissionStatus @default(PENDING)
+  screenshotUrl   String?
+  note            String?
+  rejectionReason String?
+  submittedAt     DateTime?
+  reviewedAt      DateTime?
+  autoApproveAt   DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  appeal          Appeal?
+  worker          User             @relation(fields: [workerId], references: [id])
+  task            Task             @relation(fields: [taskId], references: [id])
+
+  @@unique([taskId, workerId])
+  @@index([taskId])
+  @@index([workerId])
+  @@index([status])
+}
+
+model Appeal {
+  id            String         @id @default(cuid())
+  submissionId  String         @unique
+  workerId      String
+  workerReason  String
+  adminDecision String?
+  adminNote     String?
+  resolvedAt    DateTime?
+  winner        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  worker        User           @relation("AppealWorker", fields: [workerId], references: [id])
+  submission    TaskSubmission @relation(fields: [submissionId], references: [id])
+}
+
+model Topup {
+  id            String        @id @default(cuid())
+  userId        String
+  amount        Decimal
+  method        PaymentMethod
+  status        TopupStatus   @default(PENDING)
+  proofUrl      String?
+  adminNote     String?
+  approvedAt    DateTime?
+  accountName   String?
+  accountNumber String?
+  bankName      String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  user          User          @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Withdrawal {
+  id            String         @id @default(cuid())
+  userId        String
+  amount        Decimal
+  method        PaymentMethod
+  status        WithdrawStatus @default(PENDING)
+  adminNote     String?
+  processedAt   DateTime?
+  completedAt   DateTime?
+  recipientName String
+  accountNumber String
+  bankName      String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  user          User           @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Transaction {
+  id            String          @id @default(cuid())
+  userId        String
+  type          TransactionType
+  amount        Decimal
+  balanceBefore Decimal
+  balanceAfter  Decimal
+  description   String
+  refId         String?
+  createdAt     DateTime        @default(now())
+  user          User            @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model Achievement {
+  id               String            @id @default(cuid())
+  name             String
+  description      String
+  icon             String?
+  badge            String?
+  bonusAmount      Decimal           @default(0)
+  condition        String
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  achievementId String
+  earnedAt      DateTime    @default(now())
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  user          User        @relation(fields: [userId], references: [id])
+
+  @@unique([userId, achievementId])
+}
+
+model DailyMission {
+  id           String        @id @default(cuid())
+  title        String
+  description  String
+  targetValue  Int           @default(1)
+  bonusAmount  Decimal       @default(0)
+  bonusXp      Int           @default(0)
+  missionType  String
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  userMissions UserMission[]
+}
+
+model UserMission {
+  id          String       @id @default(cuid())
+  userId      String
+  missionId   String
+  progress    Int          @default(0)
+  isCompleted Boolean      @default(false)
+  completedAt DateTime?
+  date        DateTime     @default(now())
+  mission     DailyMission @relation(fields: [missionId], references: [id])
+  user        User         @relation(fields: [userId], references: [id])
+
+  @@unique([userId, missionId, date])
+  @@index([userId, date])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String
+  isRead    Boolean  @default(false)
+  refId     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+}
+
+model SystemSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  label     String?
+  updatedAt DateTime @updatedAt
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum TaskStatus {
+  DRAFT
+  PENDING_REVIEW
+  ACTIVE
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum TaskCategory {
+  FOLLOW_INSTAGRAM
+  FOLLOW_TIKTOK
+  SUBSCRIBE_YOUTUBE
+  LIKE_POST
+  SHARE_LINK
+  JOIN_TELEGRAM
+  JOIN_WHATSAPP
+  INSTALL_APP
+  VISIT_WEBSITE
+  SURVEY
+  WATCH_VIDEO
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  APPEALING
+  APPEAL_APPROVED
+  APPEAL_REJECTED
+}
+
+enum TopupStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum WithdrawStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  REJECTED
+}
+
+enum TransactionType {
+  TOPUP
+  WITHDRAW
+  TASK_ESCROW
+  TASK_EARNING
+  TASK_REFUND
+  LEVEL_BONUS
+  REFERRAL_BONUS
+  ACHIEVEMENT_BONUS
+  DAILY_MISSION_BONUS
+  ADMIN_ADJUSTMENT
+  MARKETPLACE_BUY
+  MARKETPLACE_SALE
+  MARKETPLACE_FEE
+  JOB_POSTING_FEE
+}
+
+enum PaymentMethod {
+  QRIS
+  BANK_TRANSFER
+  GOPAY
+  OVO
+  DANA
+  SHOPEEPAY
+}
+
+enum AdvertiserReputation {
+  EXCELLENT
+  GOOD
+  NORMAL
+  RISKY
+}
+
+enum WorkerReputation {
+  NEWBIE
+  ACTIVE
+  PROFESSIONAL
+  MASTER
+}
+
+enum MarketplaceCategory {
+  AKUN_SOSMED
+  JASA_DESAIN
+  FILE_DIGITAL
+  TEMPLATE
+  LAINNYA
+}
+
+enum MarketplaceOrderStatus {
+  COMPLETED
+  REFUNDED
+}
+
+model MarketplaceListing {
+  id          String              @id @default(cuid())
+  sellerId    String
+  title       String
+  description String
+  price       Decimal
+  category    MarketplaceCategory @default(LAINNYA)
+  imageUrl    String?
+  isActive    Boolean             @default(true)
+  stock       Int                 @default(1)
+  soldCount   Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  seller      User                @relation("MarketplaceListings", fields: [sellerId], references: [id])
+  orders      MarketplaceOrder[]
+
+  @@index([sellerId])
+  @@index([category])
+  @@index([isActive])
+}
+
+model MarketplaceOrder {
+  id         String                 @id @default(cuid())
+  listingId  String
+  buyerId    String
+  sellerId   String
+  price      Decimal
+  fee        Decimal
+  feePercent Decimal
+  sellerNet  Decimal
+  status     MarketplaceOrderStatus @default(COMPLETED)
+  createdAt  DateTime               @default(now())
+  listing    MarketplaceListing     @relation(fields: [listingId], references: [id])
+  buyer      User                   @relation("MarketplacePurchases", fields: [buyerId], references: [id])
+  seller     User                   @relation("MarketplaceSales", fields: [sellerId], references: [id])
+
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([listingId])
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  FREELANCE
+  INTERN
+}
+
+model JobListing {
+  id           String           @id @default(cuid())
+  creatorId    String
+  title        String
+  company      String
+  logoUrl      String?
+  location     String
+  type         JobType          @default(FULL_TIME)
+  salaryMin    Decimal?
+  salaryMax    Decimal?
+  description  String
+  requirements String
+  contactInfo  String
+  isActive     Boolean          @default(true)
+  feePaid      Decimal          @default(0)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  creator      User             @relation("CreatedJobs", fields: [creatorId], references: [id])
+  applications JobApplication[]
+
+  @@index([creatorId])
+  @@index([isActive])
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWED
+  ACCEPTED
+  REJECTED
+}
+
+model JobApplication {
+  id          String            @id @default(cuid())
+  jobId       String
+  applicantId String
+  fullName    String
+  email       String
+  phone       String
+  coverLetter String
+  cvUrl       String?
+  portfolioUrl String?
+  status      ApplicationStatus @default(PENDING)
+  adminNote   String?
+  appliedAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  job         JobListing        @relation(fields: [jobId], references: [id])
+  applicant   User              @relation("JobApplications", fields: [applicantId], references: [id])
+
+  @@unique([jobId, applicantId])
+  @@index([jobId])
+  @@index([applicantId])
+  @@index([status])
+}
+
+model UserGameStatus {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  energy          Int      @default(100)      // Energi saat ini
+  lastRefillAt    DateTime @default(now())    // Kapan terakhir refill
+  earnedToday     Decimal  @default(0)        // Total pendapatan game hari ini
+  lastPlayAt      DateTime @default(now())    // Kapan terakhir main game
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeGameToken String?
+  activeGameStart DateTime?
+  cardsJson       String   @default("{}")
+  standardKeys    Int      @default(0)
+  premiumKeys     Int      @default(0)
+  quantumFragments Int     @default(0)
+  quantumScore    Int      @default(0)
+}
+
+model AntiFraudLog {
+  id                String   @id @default(cuid())
+  email             String
+  name              String?
+  referralCode      String?
+  ip                String?
+  userAgent         String?
+  deviceId          String?
+  deviceFingerprint String?
+  reason            String
+  createdAt         DateTime @default(now())
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+enum UlarTanggaStatus {
+  WAITING
+  PLAYING
+  FINISHED
+  CANCELLED
+}
+
+model UlarTanggaMatch {
+  id            String           @id @default(cuid())
+  creatorId     String
+  joinerId      String?
+  wagerAmount   Decimal          @default(0)
+  status        UlarTanggaStatus @default(WAITING)
+  creatorPos    Int              @default(1)
+  joinerPos     Int              @default(1)
+  currentTurnId String
+  diceHistory   String           @default("[]")
+  winnerId      String?
+  chatHistory   String           @default("[]")
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  lastMoveAt    DateTime         @default(now())
+  
+  creator       User             @relation("CreatorMatches", fields: [creatorId], references: [id], onDelete: Cascade)
+  joiner        User?            @relation("JoinerMatches", fields: [joinerId], references: [id], onDelete: Cascade)
+  winner        User?            @relation("WinnerMatches", fields: [winnerId], references: [id], onDelete: Cascade)
+
+  @@index([creatorId])
+  @@index([joinerId])
+  @@index([status])
+}
+
+model AccountSaleListing {
+  id          String   @id @default(cuid())
+  sellerId    String?  
+  title       String
+  username    String
+  balance     Decimal  @default(0)
+  xp          Int      @default(0)
+  winRate     Float    @default(75.0)
+  vipActive   Boolean  @default(false)
+  price       Decimal
+  description String
+  status      String   @default("AVAILABLE") 
+  email       String   
+  password    String   
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  buyerId     String?
+}
+
+model UnlockRequest {
+  id        String   @id @default(cuid())
+  email     String
+  message   String
+  status    String   @default("PENDING") // PENDING, RESOLVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+}
+
+model Movie {
+  id           String   @id @default(cuid())
+  title        String
+  thumbnail    String?
+  synopsis     String?
+  videoUrl     String?
+  downloadUrl  String?
+  director     String?
+  actors       String?
+  genre        String?
+  duration     String?
+  quality      String?
+  releaseDate  String?
+  blogspotUrl  String?  @unique
+  imdbId       String?  @unique
+  tmdbId       Int?     @unique
+  rating       Float?
+  language     String?
+  country      String?
+  isTester     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+
+

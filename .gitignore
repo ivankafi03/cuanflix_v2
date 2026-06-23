@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+.vercel
+.env*
+
+# cuanflix extra ignores
+cuanflix_v2.zip
+*.db
+*.db-journal
+*.log
+tsc_err.txt
+tsc_err_output.txt
+tsc_errors.txt
+tsc_output.txt
+/scratch/
+/public/uploads/*
+!/public/uploads/.gitkeep
+jnksdfsdufso.jpeg

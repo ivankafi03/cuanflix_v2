@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cuanflix_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cuanflix_user
+      POSTGRES_PASSWORD: cuanflix_pass
+      POSTGRES_DB: cuanflix_v2
+    ports:
+      - "5432:5432"
+    volumes:
+      - cuanflix_pgdata:/var/lib/postgresql/data
+
+volumes:
+  cuanflix_pgdata:
