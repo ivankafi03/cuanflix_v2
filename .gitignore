@@ -58,3 +58,5 @@ tsc_output.txt
 /public/uploads/*
 !/public/uploads/.gitkeep
 jnksdfsdufso.jpeg
+
+.vercel
