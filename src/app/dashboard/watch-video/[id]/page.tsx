@@ -157,7 +157,7 @@ export default function MovieDetailPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-3">
         <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin shrink-0" />
-        <span className="text-sm text-gray-500 font-semibold">Memuat detail film...</span>
+        <span className="text-sm text-slate-400 font-semibold">Memuat detail film...</span>
       </div>
     )
   }
@@ -167,21 +167,21 @@ export default function MovieDetailPage() {
   const hasAccess = movie.isVip || movie.isTester
 
   return (
-    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6 select-none">
+    <div className="p-4 sm:p-4 max-w-5xl mx-auto space-y-6 select-none">
       
       {/* BACK NAVIGATION */}
       <Link 
         href="/dashboard/watch-video"
-        className="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 no-underline font-bold text-xs sm:text-sm transition-colors"
+        className="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 no-underline font-bold text-xs sm:text-sm transition-colors"
       >
         <ArrowLeft size={16} />
         Kembali ke Katalog
       </Link>
 
       {/* MAIN CONTAINER */}
-      <div className="bg-white rounded-3xl border border-emerald-100/30 p-5 sm:p-6 shadow-sm">
+      <div className="bg-slate-900 rounded-lg border border-emerald-500/15 p-4 sm:p-4 shadow-sm">
         
-        <div className="flex flex-col md:flex-row gap-6 sm:gap-8 mb-6">
+        <div className="flex flex-col md:flex-row gap-4 sm:gap-4 mb-6">
           {/* Left Column: Movie Poster (with 3D Tilt & Mobile Sway Effect) */}
           {movie.thumbnail && (
             <div className="w-full md:w-64 shrink-0 flex justify-center">
@@ -199,7 +199,7 @@ export default function MovieDetailPage() {
                 }
               `}} />
               <div 
-                className={`aspect-[2/3] w-full max-w-[260px] md:max-w-none rounded-2xl overflow-hidden border border-emerald-500/10 shadow-lg cursor-pointer ${
+                className={`aspect-[2/3] w-full max-w-[260px] md:max-w-none rounded-lg overflow-hidden border border-emerald-500/10 shadow-lg cursor-pointer ${
                   !isHovered ? 'idle-sway-animate' : ''
                 }`}
                 style={isHovered ? tiltStyle : { transition: "transform 0.5s ease" }}
@@ -222,11 +222,11 @@ export default function MovieDetailPage() {
           <div className="flex-1 space-y-6 min-w-0">
             {/* Title & Metadata */}
             <div className="space-y-2.5">
-              <h1 className="text-xl sm:text-3xl font-black text-emerald-950 leading-tight">
+              <h1 className="text-xl sm:text-3xl font-black text-white leading-tight">
                 {movie.title}
               </h1>
-              <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-xs font-bold text-gray-400">
-                <span className="bg-emerald-500 text-white px-2 py-0.5 rounded font-black text-[10px] uppercase">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-500">
+                <span className="bg-emerald-500/100/100/100/100/100/100 text-white px-2 py-0.5 rounded font-black text-[10px] uppercase">
                   {movie.quality || 'HD'}
                 </span>
                 <span>•</span>
@@ -239,7 +239,7 @@ export default function MovieDetailPage() {
             </div>
 
             {/* VIP BENEFITS SALES BLOCK (No Emojis) */}
-            <div className="bg-slate-950 rounded-2xl border border-amber-500/20 p-5 space-y-4 text-white">
+            <div className="bg-slate-950 rounded-lg border border-amber-500/20 p-4 space-y-4 text-white">
               <h3 className="text-sm font-black text-amber-400 uppercase tracking-wide">
                 Akses Film Premium CuanFlix
               </h3>
@@ -252,7 +252,7 @@ export default function MovieDetailPage() {
                   <div className="pt-1">
                     <Link
                       href="/dashboard/vip"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
                     >
                       Kelola / Perpanjang VIP Pass
                     </Link>
@@ -269,7 +269,7 @@ export default function MovieDetailPage() {
                   <div className="pt-1">
                     <Link
                       href="/dashboard/vip"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
                     >
                       Aktifkan VIP Pass Sekarang
                     </Link>
@@ -283,7 +283,7 @@ export default function MovieDetailPage() {
                   <div className="pt-1">
                     <Link
                       href="/dashboard/vip"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-black text-xs bg-slate-900 hover:bg-black text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/50 shadow-md shadow-amber-500/5 no-underline transition-all active:scale-[0.98]"
                     >
                       Aktifkan VIP Pass Sekarang
                     </Link>
@@ -293,34 +293,34 @@ export default function MovieDetailPage() {
             </div>
 
             {/* Synopsis, Director & Actors */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 border-t border-emerald-50/60">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-emerald-50/60">
               <div className="md:col-span-2 space-y-2">
-                <h3 className="text-xs sm:text-sm font-black text-emerald-950 flex items-center gap-1.5">
+                <h3 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
                   <Film size={15} />
                   Sinopsis Film
                 </h3>
-                <p className="text-[12px] sm:text-[13px] text-gray-500 leading-relaxed font-semibold">
+                <p className="text-[12px] sm:text-[13px] text-slate-400 leading-relaxed font-semibold">
                   {movie.synopsis || "Tidak ada sinopsis untuk film ini."}
                 </p>
               </div>
 
-              <div className="space-y-4 bg-emerald-50/30 p-4 rounded-2xl border border-emerald-100/10">
+              <div className="space-y-4 bg-emerald-500/100/100/100/100/100/10/30 p-4 rounded-lg border border-emerald-500/20/10">
                 <div className="space-y-1">
-                  <h4 className="text-[11px] font-black text-emerald-900 uppercase tracking-wider flex items-center gap-1">
+                  <h4 className="text-[11px] font-black text-emerald-200 uppercase tracking-wider flex items-center gap-1">
                     <User size={12} />
                     Sutradara
                   </h4>
-                  <p className="text-[12px] text-gray-600 font-extrabold">
+                  <p className="text-[12px] text-slate-300 font-extrabold">
                     {movie.director || "Tidak Diketahui"}
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <h4 className="text-[11px] font-black text-emerald-900 uppercase tracking-wider flex items-center gap-1">
+                  <h4 className="text-[11px] font-black text-emerald-200 uppercase tracking-wider flex items-center gap-1">
                     <Award size={12} />
                     Pemain Utama
                   </h4>
-                  <p className="text-[12px] text-gray-600 font-bold leading-normal">
+                  <p className="text-[12px] text-slate-300 font-bold leading-normal">
                     {movie.actors || "Tidak Diketahui"}
                   </p>
                 </div>
@@ -331,7 +331,7 @@ export default function MovieDetailPage() {
 
         {/* PLAY BANNER AT THE BOTTOM */}
         <div 
-          className="relative rounded-3xl overflow-hidden aspect-[2.4] w-full bg-slate-950 border border-emerald-500/10 shadow-md group flex items-center justify-center"
+          className="relative rounded-lg overflow-hidden aspect-[2.4] w-full bg-slate-950 border border-emerald-500/10 shadow-md group flex items-center justify-center"
         >
           {/* Background Poster */}
           {movie.thumbnail && (
@@ -351,8 +351,8 @@ export default function MovieDetailPage() {
               onClick={handlePlayClick}
               className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 ${
                 hasAccess 
-                  ? "bg-emerald-500 hover:bg-emerald-600 text-white hover:scale-105 active:scale-95 shadow-lg shadow-emerald-500/20" 
-                  : "bg-gray-700 text-gray-400 cursor-not-allowed border border-gray-600"
+                  ? "bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 text-white hover:scale-105 active:scale-95 shadow-lg shadow-emerald-500/20" 
+                  : "bg-gray-700 text-slate-500 cursor-not-allowed border border-gray-600"
               }`}
               title={hasAccess ? "Putar Film" : "Akses Terkunci"}
             >
@@ -362,7 +362,7 @@ export default function MovieDetailPage() {
                 <Lock size={24} />
               )}
             </button>
-            <span className={`text-xs font-black uppercase tracking-wider ${hasAccess ? 'text-emerald-400' : 'text-gray-400'}`}>
+            <span className={`text-xs font-black uppercase tracking-wider ${hasAccess ? 'text-emerald-400' : 'text-slate-500'}`}>
               {hasAccess ? "Mulai Menonton" : "Akses Terkunci"}
             </span>
           </div>

@@ -49,6 +49,8 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="CuanFlix" />
         <link rel="apple-touch-icon" href="/logo-default.png" />
+        <meta name="theme-color" content="#090d16" />
+        <meta name="google-site-verification" content="aiLtxrRH6Uyg3og-7jae-IrjRNDR0bnxN1M_Yo5Hbvg" />
         <script dangerouslySetInnerHTML={{ __html: `
           // Registrasi Service Worker untuk PWA
           if ('serviceWorker' in navigator) {
@@ -111,6 +113,28 @@ export default async function RootLayout({
                 iconTheme: { primary: '#EF4444', secondary: 'var(--bg-card)' },
               },
             }}
+          />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                var _Hasync = _Hasync || [];
+                _Hasync.push(['Histats.start', '1,7353646,4,0,0,0,00000000']);
+                _Hasync.push(['Histats.fasi', '1']);
+                _Hasync.push(['Histats.track_hits', '']);
+                (function() {
+                  var hs = document.createElement('script');
+                  hs.type = 'text/javascript'; hs.async = true;
+                  hs.src = 'https://histats.com/js/ihstats.js';
+                  var s = document.getElementsByTagName('script')[0];
+                  s.parentNode.insertBefore(hs, s);
+                })();
+              `
+            }}
+          />
+          {/* CPM Network Ad — berlaku untuk semua user (VIP hanya bebas iklan untuk film) */}
+          <script
+            src="https://pl29429558.effectivecpmnetwork.com/82/24/c4/8224c42340e4d16455652554fa3261c8.js"
+            async
           />
         </SessionProvider>
       </body>

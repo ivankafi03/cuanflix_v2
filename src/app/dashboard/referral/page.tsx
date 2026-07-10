@@ -45,18 +45,18 @@ export default async function ReferralPage() {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-lg font-extrabold text-[#0f172a] tracking-tight flex items-center gap-2 select-none">
-          <Users size={24} className="text-[#0f172a]" />
+        <h1 className="text-lg font-extrabold text-slate-200 tracking-tight flex items-center gap-2 select-none">
+          <Users size={24} className="text-slate-200" />
           <span>Program Referral</span>
         </h1>
-        <p className="text-sm text-[#6b7280] mt-1">
+        <p className="text-sm text-slate-400 mt-1">
           Undang teman Anda ke CuanFlix dan dapatkan bonus saldo referral serta 10% komisi dari setiap tugas mereka!
         </p>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         {/* Help Banner Rule Details */}
-        <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-2xl p-4 flex gap-3 text-emerald-800 select-none">
+        <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg p-4 flex gap-3 text-emerald-300 select-none">
           <HelpCircle size={20} className="shrink-0 text-[#059669] mt-0.5" />
           <div>
             <h4 className="text-xs font-bold text-[#047857]">Aturan Hadiah Referral Baru</h4>
@@ -71,34 +71,34 @@ export default async function ReferralPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm flex items-center justify-between">
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-[#6b7280] text-[10px] font-bold uppercase tracking-wider mb-1">Total Teman Diundang</p>
+              <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Total Teman Diundang</p>
               <p className="text-2xl font-black text-[#7c3aed]">{user.referrals.length} Orang</p>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-violet-50 text-[#7c3aed] border border-violet-100/30 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-violet-500/100/100/100/100/100/10 text-[#7c3aed] border border-violet-100/30 flex items-center justify-center">
               <Users size={20} />
             </div>
           </div>
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm flex items-center justify-between">
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-[#6b7280] text-[10px] font-bold uppercase tracking-wider mb-1">Komisi Tugas Tambahan</p>
+              <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Komisi Tugas Tambahan</p>
               <p className="text-2xl font-black text-[#059669]">10% per Tugas</p>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#059669] border border-emerald-100/30 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/100/100/100/100/100/10 text-[#059669] border border-emerald-500/15 flex items-center justify-center">
               <Sparkles size={20} />
             </div>
           </div>
         </div>
 
         {/* List of Referrals */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-6 shadow-sm select-none">
-          <h3 className="text-sm font-extrabold text-[#0f172a] uppercase tracking-wider mb-4">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm select-none">
+          <h3 className="text-sm font-extrabold text-slate-200 uppercase tracking-wider mb-4">
             Status Keaktifan Teman ({user.referrals.length})
           </h3>
 
           {user.referrals.length === 0 ? (
-            <p className="text-sm text-[#6b7280] text-center py-8 font-medium">
+            <p className="text-sm text-slate-400 text-center py-8 font-medium">
               Belum ada teman yang bergabung menggunakan kode Anda. Bagikan kode Anda sekarang!
             </p>
           ) : (
@@ -107,24 +107,24 @@ export default async function ReferralPage() {
                 const progressPct = Math.min((ref.totalTasksDone / minTasks) * 100, 100)
                 
                 return (
-                  <div key={ref.id} className="flex flex-col gap-3 p-4 bg-[#f8fafc] border border-emerald-100/30 rounded-2xl transition-all hover:shadow-sm">
+                  <div key={ref.id} className="flex flex-col gap-3 p-4 bg-slate-900 border border-emerald-500/15 rounded-lg transition-all hover:shadow-sm">
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 bg-white border border-emerald-100/30 rounded-xl flex items-center justify-center text-[#0f172a]">
+                        <div className="w-9 h-9 bg-slate-900 border border-emerald-500/15 rounded-lg flex items-center justify-center text-slate-200">
                           <UserCheck size={16} />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-[#0f172a]">{ref.name}</p>
-                          <p className="text-[10px] text-[#6b7280] font-medium">Joined: {formatDate(ref.createdAt)}</p>
+                          <p className="text-xs font-bold text-slate-200">{ref.name}</p>
+                          <p className="text-[10px] text-slate-400 font-medium">Joined: {formatDate(ref.createdAt)}</p>
                         </div>
                       </div>
                       
                       {ref.referralRewarded ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-50 text-[#059669] border border-emerald-100/30">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/100/100/100/100/100/10 text-[#059669] border border-emerald-500/15">
                           Bonus Cair 🎉
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-50 text-[#d97706] border border-amber-100/30">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500/100/100/100/100/100/10 text-[#d97706] border border-amber-500/20/30">
                           Progres: {ref.totalTasksDone} / {minTasks} Tugas
                         </span>
                       )}
@@ -140,7 +140,7 @@ export default async function ReferralPage() {
                           style={{ width: `${progressPct}%` }}
                         ></div>
                       </div>
-                      <span className="text-[10px] font-extrabold text-[#6b7280] shrink-0">
+                      <span className="text-[10px] font-extrabold text-slate-400 shrink-0">
                         {Math.round(progressPct)}%
                       </span>
                     </div>

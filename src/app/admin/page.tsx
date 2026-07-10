@@ -110,22 +110,22 @@ export default async function AdminDashboard() {
   })
 
   const stats = [
-    { label: 'Total User', value: userCount, icon: Users, colorClass: 'text-violet-600 bg-violet-500/10', href: '/admin/directory-service' },
-    { label: 'Total Tugas', value: taskCount, icon: Briefcase, colorClass: 'text-emerald-600 bg-emerald-500/10', href: '/admin/queue-manager' },
-    { label: 'Top Up Pending', value: topupPending, icon: CreditCard, colorClass: 'text-blue-600 bg-blue-500/10', urgent: topupPending > 0, href: '/admin/ingress-verification' },
-    { label: 'Withdraw Pending', value: withdrawPending, icon: Download, colorClass: 'text-amber-600 bg-amber-500/10', urgent: withdrawPending > 0, href: '/admin/egress-processing' },
-    { label: 'Banding Pending', value: appealCount, icon: Scale, colorClass: 'text-red-600 bg-red-500/10', urgent: appealCount > 0, href: '/admin/ticket-resolution' },
-    { label: 'Buka Kunci Pending', value: unlockPending, icon: Key, colorClass: 'text-amber-600 bg-amber-500/10', urgent: unlockPending > 0, href: '/dashboard/chat-admin?tab=unlocks' },
-    { label: 'Revenue Platform', value: formatCurrency(Number(totalRevenue._sum.amount || 0)), icon: Wallet, colorClass: 'text-emerald-600 bg-emerald-500/10', isText: true, href: '/admin/egress-processing' },
-    { label: 'Saldo Dompet Admin', value: formatCurrency(adminBalance), icon: Wallet, colorClass: 'text-blue-600 bg-blue-500/10', isText: true, href: '/admin/directory-service' },
+    { label: 'Total User', value: userCount, icon: Users, colorClass: 'text-violet-400 bg-violet-500/100/100/100/100/100/10', href: '/admin/directory-service' },
+    { label: 'Total Tugas', value: taskCount, icon: Briefcase, colorClass: 'text-emerald-400 bg-emerald-500/100/100/100/100/100/10', href: '/admin/queue-manager' },
+    { label: 'Top Up Pending', value: topupPending, icon: CreditCard, colorClass: 'text-blue-400 bg-blue-500/100/100/100/100/100/10', urgent: topupPending > 0, href: '/admin/ingress-verification' },
+    { label: 'Withdraw Pending', value: withdrawPending, icon: Download, colorClass: 'text-amber-400 bg-amber-500/100/100/100/100/100/10', urgent: withdrawPending > 0, href: '/admin/egress-processing' },
+    { label: 'Banding Pending', value: appealCount, icon: Scale, colorClass: 'text-red-400 bg-red-500/100/100/100/100/100/10', urgent: appealCount > 0, href: '/admin/ticket-resolution' },
+    { label: 'Buka Kunci Pending', value: unlockPending, icon: Key, colorClass: 'text-amber-400 bg-amber-500/100/100/100/100/100/10', urgent: unlockPending > 0, href: '/dashboard/chat-admin?tab=unlocks' },
+    { label: 'Revenue Platform', value: formatCurrency(Number(totalRevenue._sum.amount || 0)), icon: Wallet, colorClass: 'text-emerald-400 bg-emerald-500/100/100/100/100/100/10', isText: true, href: '/admin/egress-processing' },
+    { label: 'Saldo Dompet Admin', value: formatCurrency(adminBalance), icon: Wallet, colorClass: 'text-blue-400 bg-blue-500/100/100/100/100/100/10', isText: true, href: '/admin/directory-service' },
   ]
 
   return (
     <div className="w-full max-w-6xl mx-auto pb-20 animate-fade-in">
       {/* Header */}
       <div className="mb-6 select-none">
-        <h1 className="text-xl font-extrabold text-emerald-950 tracking-tight">Admin Dashboard</h1>
-        <p className="text-[13px] text-gray-500 mt-1 font-medium">Overview administratif platform CuanFlix V2</p>
+        <h1 className="text-xl font-extrabold text-white tracking-tight">Admin Dashboard</h1>
+        <p className="text-[13px] text-slate-400 mt-1 font-medium">Overview administratif platform CuanFlix V2</p>
       </div>
 
       {/* Stats Grid */}
@@ -138,20 +138,20 @@ export default async function AdminDashboard() {
               href={stat.href} 
               className="no-underline block group"
             >
-              <div className="bg-white border border-emerald-100/40 rounded-2xl p-4 shadow-sm flex flex-col justify-between h-32 hover:shadow-md hover:border-emerald-200/50 cursor-pointer transition-all duration-200">
+              <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm flex flex-col justify-between h-32 hover:shadow-md hover:border-emerald-500/40/50 cursor-pointer transition-all duration-200">
                 <div className="flex justify-between items-start">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${stat.colorClass} shadow-sm group-hover:scale-105 transition-transform`}>
+                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${stat.colorClass} shadow-sm group-hover:scale-105 transition-transform`}>
                     <Icon size={16} />
                   </div>
                   {stat.urgent && (
-                    <span className="w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse border-2 border-white shadow-sm" />
+                    <span className="w-2.5 h-2.5 bg-red-500/100/100/100/100/100 rounded-full animate-pulse border-2 border-white shadow-sm" />
                   )}
                 </div>
                 <div className="mt-2">
-                  <p className={`font-extrabold text-emerald-950 group-hover:text-emerald-600 transition-colors ${stat.isText ? 'text-[12px] leading-tight truncate' : 'text-xl tracking-tight'}`}>
+                  <p className={`font-extrabold text-white group-hover:text-emerald-400 transition-colors ${stat.isText ? 'text-[12px] leading-tight truncate' : 'text-xl tracking-tight'}`}>
                     {stat.value}
                   </p>
-                  <p className="text-[9px] text-gray-500 font-extrabold mt-1.5 uppercase tracking-wider">{stat.label}</p>
+                  <p className="text-[9px] text-slate-400 font-extrabold mt-1.5 uppercase tracking-wider">{stat.label}</p>
                 </div>
               </div>
             </Link>
@@ -163,21 +163,21 @@ export default async function AdminDashboard() {
       <AnalyticsCharts chartData={chartData} />
 
       {/* Grids */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Pending Tasks */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm select-none bg-batik">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm select-none bg-batik">
           <div className="flex justify-between items-center mb-5">
-            <h3 className="text-[13px] font-extrabold text-emerald-950 uppercase tracking-wider">Tugas Menunggu Review</h3>
+            <h3 className="text-[13px] font-extrabold text-white uppercase tracking-wider">Tugas Menunggu Review</h3>
             <Link 
               href="/admin/queue-manager" 
-              className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 hover:underline no-underline"
+              className="text-[11px] font-bold text-emerald-400 hover:text-emerald-400 hover:underline no-underline"
             >
               Lihat Semua
             </Link>
           </div>
 
           {pendingTasks.length === 0 ? (
-            <p className="text-[13px] text-gray-500 text-center py-10 font-medium">Semua tugas sudah direview</p>
+            <p className="text-[13px] text-slate-400 text-center py-10 font-medium">Semua tugas sudah direview</p>
           ) : (
             <div className="flex flex-col gap-2.5">
               {pendingTasks.map(task => (
@@ -186,12 +186,12 @@ export default async function AdminDashboard() {
                   href="/admin/queue-manager" 
                   className="no-underline block group"
                 >
-                  <div className="p-3.5 bg-emerald-50/20 border border-emerald-100/30 hover:border-emerald-300 hover:bg-emerald-50/50 rounded-2xl transition-all duration-200 flex justify-between items-center">
+                  <div className="p-3.5 bg-emerald-500/100/100/100/100/10/20 border border-emerald-500/15 hover:border-emerald-300 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/10/50 rounded-lg transition-all duration-200 flex justify-between items-center">
                     <div>
-                      <p className="text-[13px] font-bold text-emerald-950 group-hover:text-emerald-600 transition-colors">{task.title}</p>
-                      <p className="text-[10px] text-gray-400 font-semibold mt-1">Oleh: <span className="text-gray-600 font-extrabold">{task.creator.name}</span></p>
+                      <p className="text-[13px] font-bold text-white group-hover:text-emerald-400 transition-colors">{task.title}</p>
+                      <p className="text-[10px] text-slate-500 font-semibold mt-1">Oleh: <span className="text-slate-300 font-extrabold">{task.creator.name}</span></p>
                     </div>
-                    <ArrowRight size={14} className="text-gray-400 group-hover:translate-x-0.5 group-hover:text-emerald-600 transition-all shrink-0" />
+                    <ArrowRight size={14} className="text-slate-500 group-hover:translate-x-0.5 group-hover:text-emerald-400 transition-all shrink-0" />
                   </div>
                 </Link>
               ))}
@@ -200,12 +200,12 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Recent Users */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm select-none bg-batik">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm select-none bg-batik">
           <div className="flex justify-between items-center mb-5">
-            <h3 className="text-[13px] font-extrabold text-emerald-950 uppercase tracking-wider">User Terbaru</h3>
+            <h3 className="text-[13px] font-extrabold text-white uppercase tracking-wider">User Terbaru</h3>
             <Link 
               href="/admin/directory-service" 
-              className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 hover:underline no-underline"
+              className="text-[11px] font-bold text-emerald-400 hover:text-emerald-400 hover:underline no-underline"
             >
               Lihat Semua
             </Link>
@@ -213,20 +213,20 @@ export default async function AdminDashboard() {
 
           <div className="flex flex-col gap-2.5">
             {recentUsers.map(user => (
-              <div key={user.id} className="flex items-center justify-between p-3 bg-emerald-50/20 border border-emerald-100/30 rounded-2xl">
+              <div key={user.id} className="flex items-center justify-between p-3 bg-emerald-500/100/100/100/100/10/20 border border-emerald-500/15 rounded-lg">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 border border-emerald-400/20 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 border border-emerald-400/20 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
                     {user.name[0]?.toUpperCase()}
                   </div>
                   <div>
-                    <p className="text-[13px] font-bold text-emerald-950">{user.name}</p>
-                    <p className="text-[10px] text-gray-400 font-semibold mt-0.5">{user.email}</p>
+                    <p className="text-[13px] font-bold text-white">{user.name}</p>
+                    <p className="text-[10px] text-slate-500 font-semibold mt-0.5">{user.email}</p>
                   </div>
                 </div>
                 <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[9px] font-extrabold border ${
                   user.role === 'ADMIN' 
-                    ? 'bg-red-50 text-red-600 border-red-100/30' 
-                    : 'bg-emerald-50 text-emerald-600 border-emerald-100/30'
+                    ? 'bg-red-500/100/100/100/100/10 text-red-400 border-red-500/20/30' 
+                    : 'bg-emerald-500/100/100/100/100/10 text-emerald-400 border-emerald-500/15'
                 }`}>
                   {user.role === 'ADMIN' ? 'Admin' : 'Member'}
                 </span>

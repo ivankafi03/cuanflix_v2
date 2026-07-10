@@ -149,7 +149,7 @@ export default function AdminUlarTanggaChatsPage() {
 
   if (loading && matches.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] p-6">
+      <div className="flex flex-col items-center justify-center min-h-[400px] p-4">
         <RefreshCw size={36} className="animate-spin text-emerald-500 mb-4" />
         <p className="text-sm font-semibold text-slate-500">Memuat data obrolan...</p>
       </div>
@@ -157,30 +157,30 @@ export default function AdminUlarTanggaChatsPage() {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-4 max-w-7xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+          <div className="w-12 h-12 rounded-lg bg-emerald-500/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <MessageSquare size={24} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-800">Moderasi Chat Ular Tangga</h1>
+            <h1 className="text-xl font-bold text-slate-200">Moderasi Chat Ular Tangga</h1>
             <p className="text-xs text-slate-500 mt-1">Pantau dan kelola percakapan antar pemain Ular Tangga PvP secara langsung.</p>
           </div>
         </div>
         <button
           onClick={fetchChats}
-          className="px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2 transition-all cursor-pointer"
+          className="px-4 py-2 bg-slate-900 hover:bg-slate-700 border border-white/5 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-2 transition-all cursor-pointer"
         >
           <RefreshCw size={14} />
           Segarkan
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Left column: Search & Match List */}
-        <div className="lg:col-span-1 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col h-[600px]">
+        <div className="lg:col-span-1 bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm flex flex-col h-[600px]">
           <div className="relative mb-4">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
             <input
@@ -188,7 +188,7 @@ export default function AdminUlarTanggaChatsPage() {
               placeholder="Cari pemain atau Match ID..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:border-emerald-500 transition-colors"
             />
           </div>
 
@@ -209,24 +209,24 @@ export default function AdminUlarTanggaChatsPage() {
                   <button
                     key={m.id}
                     onClick={() => setSelectedMatchId(m.id)}
-                    className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`w-full text-left p-3.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isActive
-                        ? "bg-emerald-50/70 border-emerald-200 text-emerald-950 font-bold"
-                        : "bg-slate-50/50 hover:bg-slate-50 border-slate-100 text-slate-700 hover:text-slate-900"
+                        ? "bg-emerald-500/100/100/100/100/10/70 border-emerald-200 text-white font-bold"
+                        : "bg-slate-900/50 hover:bg-slate-900 border-white/5 text-slate-300 hover:text-slate-100"
                     }`}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className={`text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider font-extrabold ${
                           m.status === "PLAYING"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-emerald-500/100/100/100/100/15 text-emerald-400"
                             : "bg-slate-200 text-slate-600"
                         }`}>
                           {m.status === "PLAYING" ? "Aktif" : "Selesai"}
                         </span>
                         <span className="text-[10px] text-slate-400 font-semibold truncate">ID: {m.id}</span>
                       </div>
-                      <p className="text-xs font-bold text-slate-800 truncate">
+                      <p className="text-xs font-bold text-slate-200 truncate">
                         {m.creator.name} vs {m.joiner?.name || "Lawan"}
                       </p>
                       <p className="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
@@ -237,7 +237,7 @@ export default function AdminUlarTanggaChatsPage() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       {msgCount > 0 && (
-                        <span className="text-[10px] bg-slate-200 px-2 py-0.5 rounded-full font-bold text-slate-700">
+                        <span className="text-[10px] bg-slate-200 px-2 py-0.5 rounded-full font-bold text-slate-300">
                           {msgCount}
                         </span>
                       )}
@@ -251,13 +251,13 @@ export default function AdminUlarTanggaChatsPage() {
         </div>
 
         {/* Right column: Chat details */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col h-[600px]">
+        <div className="lg:col-span-2 bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm flex flex-col h-[600px]">
           {selectedMatch ? (
             <>
               {/* Selected match header */}
-              <div className="pb-4 border-b border-slate-100 shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div className="pb-4 border-b border-white/5 shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-slate-800">
+                  <h2 className="text-base font-bold text-slate-200">
                     Detail Obrolan: {selectedMatch.creator.name} vs {selectedMatch.joiner?.name || "Lawan"}
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
@@ -267,7 +267,7 @@ export default function AdminUlarTanggaChatsPage() {
                 {selectedMessages.length > 0 && (
                   <button
                     onClick={() => handleClearAllChat(selectedMatch.id)}
-                    className="px-3 py-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 hover:text-red-700 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+                    className="px-3 py-1.5 bg-red-500/100/100/100/100/10 hover:bg-red-500/100/100/100/100/100/100/100/100/15 border border-red-200 text-red-400 hover:text-red-400 font-bold text-xs rounded-lg flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
                   >
                     <Trash2 size={13} />
                     Bersihkan Semua
@@ -287,25 +287,25 @@ export default function AdminUlarTanggaChatsPage() {
                     const senderEmail = isCreator ? selectedMatch.creator.email : (selectedMatch.joiner?.email || "")
 
                     return (
-                      <div key={msg.id} className="group flex items-start gap-3 p-3 hover:bg-slate-50/70 rounded-xl transition-all border border-transparent hover:border-slate-100">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 shrink-0">
+                      <div key={msg.id} className="group flex items-start gap-3 p-3 hover:bg-slate-900/70 rounded-lg transition-all border border-transparent hover:border-white/5">
+                        <div className="w-8 h-8 rounded-full bg-slate-700 border border-white/5 flex items-center justify-center text-slate-500 shrink-0">
                           <User2 size={16} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="text-xs font-bold text-slate-800">{msg.senderName}</span>
+                            <span className="text-xs font-bold text-slate-200">{msg.senderName}</span>
                             <span className="text-[10px] text-slate-400 font-semibold">({senderEmail})</span>
                             <span className="text-[9px] text-slate-300 ml-auto font-medium">
                               {new Date(msg.createdAt).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" })}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-700 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-1 break-words inline-block max-w-full">
+                          <p className="text-xs text-slate-300 bg-slate-900 border border-white/5 rounded-lg px-3 py-2 mt-1 break-words inline-block max-w-full">
                             {msg.message}
                           </p>
                         </div>
                         <button
                           onClick={() => handleDeleteMessage(selectedMatch.id, msg.id)}
-                          className="opacity-0 group-hover:opacity-100 p-1.5 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg text-red-500 hover:text-red-600 transition-all cursor-pointer shrink-0"
+                          className="opacity-0 group-hover:opacity-100 p-1.5 bg-red-500/100/100/100/100/10 hover:bg-red-500/100/100/100/100/100/100/100/100/15 border border-red-200 rounded-lg text-red-500 hover:text-red-400 transition-all cursor-pointer shrink-0"
                           title="Hapus Pesan"
                         >
                           <Trash2 size={13} />
@@ -318,10 +318,10 @@ export default function AdminUlarTanggaChatsPage() {
             </>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto">
-              <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 mb-4">
+              <div className="w-16 h-16 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center text-slate-400 mb-4">
                 <ShieldAlert size={28} />
               </div>
-              <h3 className="text-sm font-bold text-slate-700">Pilih Pertandingan</h3>
+              <h3 className="text-sm font-bold text-slate-300">Pilih Pertandingan</h3>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed">
                 Silakan pilih salah satu pertandingan di sebelah kiri untuk meninjau obrolan privat antar pemain.
               </p>

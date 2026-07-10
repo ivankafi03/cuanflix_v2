@@ -140,49 +140,49 @@ export default function AdminSettingsPage() {
     <div className="w-full max-w-4xl mx-auto pb-20 animate-fade-in select-none">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-xl font-extrabold text-emerald-950 tracking-tight">Pengaturan Logo & Favicon</h1>
-        <p className="text-[13px] text-gray-500 mt-1 font-medium">
+        <h1 className="text-xl font-extrabold text-white tracking-tight">Pengaturan Logo & Favicon</h1>
+        <p className="text-[13px] text-slate-400 mt-1 font-medium">
           Kelola aset visual utama CuanFlix. Perubahan yang disimpan akan langsung diterapkan ke seluruh halaman website.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* LOGO CONFIGURATION CARD */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm bg-batik flex flex-col justify-between">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm bg-batik flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-start mb-4">
-              <h2 className="text-[12px] font-extrabold text-emerald-950 flex items-center gap-1.5 uppercase tracking-wider">
+              <h2 className="text-[12px] font-extrabold text-white flex items-center gap-1.5 uppercase tracking-wider">
                 🖼️ Logo Platform Utama
               </h2>
-              <span className="text-[9px] font-extrabold bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-lg border border-emerald-100/30">
+              <span className="text-[9px] font-extrabold bg-emerald-500/100/100/100/100/10 text-emerald-400 px-2 py-0.5 rounded-lg border border-emerald-500/15">
                 RECOMMENDED
               </span>
             </div>
 
             {/* Preview Box */}
-            <div className="bg-gray-50/50 border border-emerald-100/20 rounded-2xl p-6 mb-5 flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
+            <div className="bg-slate-900/50 border border-emerald-500/10 rounded-lg p-4 mb-5 flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
               {logoPreview ? (
                 <div className="text-center">
                   <img src={logoPreview} alt="Logo Preview" className="max-h-24 max-w-full object-contain mb-2 rounded-lg" />
-                  <span className="text-[10px] text-emerald-600 font-extrabold bg-emerald-50 px-2 py-0.5 rounded-md">Pratinjau Baru</span>
+                  <span className="text-[10px] text-emerald-400 font-extrabold bg-emerald-500/100/100/100/100/10 px-2 py-0.5 rounded-md">Pratinjau Baru</span>
                 </div>
               ) : (
                 <div className="text-center">
                   <img src={logo} alt="Current Logo" className="max-h-24 max-w-full object-contain mb-2" />
-                  <span className="text-[10px] text-gray-400 font-bold">Logo Aktif Saat Ini</span>
+                  <span className="text-[10px] text-slate-500 font-bold">Logo Aktif Saat Ini</span>
                 </div>
               )}
             </div>
 
             {/* Specifications Guidelines */}
-            <div className="bg-emerald-50/30 border border-emerald-100/20 rounded-2xl p-4 text-[11px] leading-relaxed text-slate-700 mb-5">
-              <h4 className="font-extrabold text-emerald-950 mb-2 flex items-center gap-1"><Sparkles size={12} className="text-emerald-600" /> Panduan Ukuran & Format Logo:</h4>
-              <ul className="list-disc pl-4 space-y-1 font-semibold text-gray-500">
-                <li><span className="text-slate-800">Format:</span> PNG (Latar transparan) atau SVG. JPG diperbolehkan namun tidak disarankan.</li>
-                <li><span className="text-slate-800">Resolusi:</span> Rekomendasi rasio square/kotak <span className="text-emerald-600">512 x 512 piksel</span> (minimal 128x128px).</li>
-                <li><span className="text-slate-800">Ukuran File:</span> Minimal <span className="text-emerald-600">5 KB</span>, Maksimal <span className="text-emerald-600">2 MB</span>.</li>
-                <li><span className="text-slate-800">Alasan:</span> Menjaga kualitas gambar agar tidak blur di perangkat layar Retina/High-DPI sekaligus memastikan load page tetap cepat.</li>
+            <div className="bg-emerald-500/100/100/100/100/10/30 border border-emerald-500/10 rounded-lg p-4 text-[11px] leading-relaxed text-slate-300 mb-5">
+              <h4 className="font-extrabold text-white mb-2 flex items-center gap-1"><Sparkles size={12} className="text-emerald-400" /> Panduan Ukuran & Format Logo:</h4>
+              <ul className="list-disc pl-4 space-y-1 font-semibold text-slate-400">
+                <li><span className="text-slate-200">Format:</span> PNG (Latar transparan) atau SVG. JPG diperbolehkan namun tidak disarankan.</li>
+                <li><span className="text-slate-200">Resolusi:</span> Rekomendasi rasio square/kotak <span className="text-emerald-400">512 x 512 piksel</span> (minimal 128x128px).</li>
+                <li><span className="text-slate-200">Ukuran File:</span> Minimal <span className="text-emerald-400">5 KB</span>, Maksimal <span className="text-emerald-400">2 MB</span>.</li>
+                <li><span className="text-slate-200">Alasan:</span> Menjaga kualitas gambar agar tidak blur di perangkat layar Retina/High-DPI sekaligus memastikan load page tetap cepat.</li>
               </ul>
             </div>
           </div>
@@ -198,13 +198,13 @@ export default function AdminSettingsPage() {
             />
             <label
               htmlFor="logo-upload-input"
-              className="w-full h-11 border border-emerald-100/50 rounded-xl hover:border-emerald-300 bg-gray-50 hover:bg-emerald-50/20 cursor-pointer flex items-center justify-center gap-2 text-[12px] font-extrabold text-emerald-950 transition-colors shadow-sm"
+              className="w-full h-11 border border-white/5 rounded-lg hover:border-emerald-300 bg-slate-900 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/10/20 cursor-pointer flex items-center justify-center gap-2 text-[12px] font-extrabold text-white transition-colors shadow-sm"
             >
-              <Upload size={14} className="text-emerald-600" />
+              <Upload size={14} className="text-emerald-400" />
               <span>{logoFile ? "Ubah Logo Terpilih" : "Pilih File Logo"}</span>
             </label>
             {logoFile && (
-              <p className="text-[10px] text-emerald-600 font-semibold mt-1.5 text-center truncate">
+              <p className="text-[10px] text-emerald-400 font-semibold mt-1.5 text-center truncate">
                 Terpilih: {logoFile.name} ({(logoFile.size / 1024).toFixed(1)} KB)
               </p>
             )}
@@ -212,44 +212,44 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* FAVICON CONFIGURATION CARD */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm bg-batik flex flex-col justify-between">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm bg-batik flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-start mb-4">
-              <h2 className="text-[12px] font-extrabold text-emerald-950 flex items-center gap-1.5 uppercase tracking-wider">
+              <h2 className="text-[12px] font-extrabold text-white flex items-center gap-1.5 uppercase tracking-wider">
                 🎯 Icon Favicon Browser
               </h2>
-              <span className="text-[9px] font-extrabold bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg border border-blue-100/30">
+              <span className="text-[9px] font-extrabold bg-blue-500/100/100/100/100/10 text-blue-400 px-2 py-0.5 rounded-lg border border-blue-500/20/30">
                 REQUIRED
               </span>
             </div>
 
             {/* Preview Box */}
-            <div className="bg-gray-50/50 border border-emerald-100/20 rounded-2xl p-6 mb-5 flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
+            <div className="bg-slate-900/50 border border-emerald-500/10 rounded-lg p-4 mb-5 flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
               {faviconPreview ? (
                 <div className="text-center flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-xl border border-emerald-100/30 p-2.5 bg-white shadow-sm flex items-center justify-center mb-2">
+                  <div className="w-12 h-12 rounded-lg border border-emerald-500/15 p-2.5 bg-slate-900 shadow-sm flex items-center justify-center mb-2">
                     <img src={faviconPreview} alt="Favicon Preview" className="w-full h-full object-contain" />
                   </div>
-                  <span className="text-[10px] text-emerald-600 font-extrabold bg-emerald-50 px-2 py-0.5 rounded-md">Pratinjau Baru</span>
+                  <span className="text-[10px] text-emerald-400 font-extrabold bg-emerald-500/100/100/100/100/10 px-2 py-0.5 rounded-md">Pratinjau Baru</span>
                 </div>
               ) : (
                 <div className="text-center flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-xl border border-emerald-100/30 p-2.5 bg-white shadow-sm flex items-center justify-center mb-2">
+                  <div className="w-12 h-12 rounded-lg border border-emerald-500/15 p-2.5 bg-slate-900 shadow-sm flex items-center justify-center mb-2">
                     <img src={favicon} alt="Current Favicon" className="w-full h-full object-contain" />
                   </div>
-                  <span className="text-[10px] text-gray-400 font-bold">Favicon Aktif Saat Ini</span>
+                  <span className="text-[10px] text-slate-500 font-bold">Favicon Aktif Saat Ini</span>
                 </div>
               )}
             </div>
 
             {/* Specifications Guidelines */}
-            <div className="bg-emerald-50/30 border border-emerald-100/20 rounded-2xl p-4 text-[11px] leading-relaxed text-slate-700 mb-5">
-              <h4 className="font-extrabold text-emerald-950 mb-2 flex items-center gap-1"><Sparkles size={12} className="text-emerald-600" /> Panduan Ukuran & Format Favicon:</h4>
-              <ul className="list-disc pl-4 space-y-1 font-semibold text-gray-500">
-                <li><span className="text-slate-800">Format:</span> Format `.ico` (standar) atau `.png` transparan.</li>
-                <li><span className="text-slate-800">Resolusi:</span> Rekomendasi square <span className="text-emerald-600">32 x 32 piksel</span> atau <span className="text-emerald-600">64 x 64 piksel</span>.</li>
-                <li><span className="text-slate-800">Ukuran File:</span> Minimal <span className="text-emerald-600">1 KB</span>, Maksimal <span className="text-emerald-600">1 MB</span>.</li>
-                <li><span className="text-slate-800">Alasan:</span> Favicon tampil di tab browser dalam resolusi sangat kecil (biasanya 16x16px), sehingga file harus berukuran kecil agar termuat secara instan.</li>
+            <div className="bg-emerald-500/100/100/100/100/10/30 border border-emerald-500/10 rounded-lg p-4 text-[11px] leading-relaxed text-slate-300 mb-5">
+              <h4 className="font-extrabold text-white mb-2 flex items-center gap-1"><Sparkles size={12} className="text-emerald-400" /> Panduan Ukuran & Format Favicon:</h4>
+              <ul className="list-disc pl-4 space-y-1 font-semibold text-slate-400">
+                <li><span className="text-slate-200">Format:</span> Format `.ico` (standar) atau `.png` transparan.</li>
+                <li><span className="text-slate-200">Resolusi:</span> Rekomendasi square <span className="text-emerald-400">32 x 32 piksel</span> atau <span className="text-emerald-400">64 x 64 piksel</span>.</li>
+                <li><span className="text-slate-200">Ukuran File:</span> Minimal <span className="text-emerald-400">1 KB</span>, Maksimal <span className="text-emerald-400">1 MB</span>.</li>
+                <li><span className="text-slate-200">Alasan:</span> Favicon tampil di tab browser dalam resolusi sangat kecil (biasanya 16x16px), sehingga file harus berukuran kecil agar termuat secara instan.</li>
               </ul>
             </div>
           </div>
@@ -265,13 +265,13 @@ export default function AdminSettingsPage() {
             />
             <label
               htmlFor="favicon-upload-input"
-              className="w-full h-11 border border-emerald-100/50 rounded-xl hover:border-emerald-300 bg-gray-50 hover:bg-emerald-50/20 cursor-pointer flex items-center justify-center gap-2 text-[12px] font-extrabold text-emerald-950 transition-colors shadow-sm"
+              className="w-full h-11 border border-white/5 rounded-lg hover:border-emerald-300 bg-slate-900 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/10/20 cursor-pointer flex items-center justify-center gap-2 text-[12px] font-extrabold text-white transition-colors shadow-sm"
             >
-              <Upload size={14} className="text-emerald-600" />
+              <Upload size={14} className="text-emerald-400" />
               <span>{faviconFile ? "Ubah Favicon Terpilih" : "Pilih File Favicon"}</span>
             </label>
             {faviconFile && (
-              <p className="text-[10px] text-emerald-600 font-semibold mt-1.5 text-center truncate">
+              <p className="text-[10px] text-emerald-400 font-semibold mt-1.5 text-center truncate">
                 Terpilih: {faviconFile.name} ({(faviconFile.size / 1024).toFixed(1)} KB)
               </p>
             )}
@@ -282,8 +282,8 @@ export default function AdminSettingsPage() {
 
       {/* Warning Box */}
       {(logoFile || faviconFile) && (
-        <div className="bg-amber-50 border border-amber-100/40 rounded-2xl p-4 text-[12px] leading-relaxed text-amber-800 mt-6 flex items-start gap-3 animate-fade-in">
-          <ShieldAlert size={18} className="text-amber-600 shrink-0 mt-0.5" />
+        <div className="bg-amber-500/100/100/100/100/10 border border-amber-500/20/40 rounded-lg p-4 text-[12px] leading-relaxed text-amber-800 mt-6 flex items-start gap-3 animate-fade-in">
+          <ShieldAlert size={18} className="text-amber-400 shrink-0 mt-0.5" />
           <div>
             <strong className="font-extrabold block mb-0.5">Konfirmasi Perubahan</strong>
             <p className="font-semibold text-amber-900/80">
@@ -304,7 +304,7 @@ export default function AdminSettingsPage() {
               setFaviconPreview(null)
             }}
             disabled={loading}
-            className="px-5 h-11 text-[12px] font-extrabold rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 transition-colors cursor-pointer flex items-center justify-center"
+            className="px-5 h-11 text-[12px] font-extrabold rounded-lg border border-white/5 bg-slate-900 hover:bg-slate-900 text-slate-300 transition-colors cursor-pointer flex items-center justify-center"
           >
             Batal
           </button>
@@ -312,7 +312,7 @@ export default function AdminSettingsPage() {
         <button
           onClick={handleSave}
           disabled={loading || (!logoFile && !faviconFile)}
-          className="px-6 h-11 text-[12px] font-extrabold rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white hover:shadow-md transition-all shadow-sm cursor-pointer border-none flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-6 h-11 text-[12px] font-extrabold rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white hover:shadow-md transition-all shadow-sm cursor-pointer border-none flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>

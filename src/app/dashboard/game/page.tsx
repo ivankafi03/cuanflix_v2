@@ -24,7 +24,7 @@ const GAMES = [
     border: "border-emerald-500/20",
     energyKey: null as string | null,
     badge: "Gratis",
-    badgeColor: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/20",
+    badgeColor: "bg-emerald-500/100/100/100/100/100/100/20 text-emerald-300 border border-emerald-500/20",
     category: "tap" as GameCategory,
   },
   {
@@ -167,7 +167,7 @@ const GAMES = [
     border: "border-red-500/20",
     energyKey: "breakerEnergyCost",
     badge: "New",
-    badgeColor: "bg-red-500/20 text-red-300 border border-red-500/20",
+    badgeColor: "bg-red-500/100/100/100/100/100/100/20 text-red-300 border border-red-500/20",
     category: "arcade" as GameCategory,
   },
   {
@@ -193,7 +193,7 @@ const GAMES = [
     border: "border-emerald-500/20",
     energyKey: "soccerEnergyCost",
     badge: "New",
-    badgeColor: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/20",
+    badgeColor: "bg-emerald-500/100/100/100/100/100/100/20 text-emerald-300 border border-emerald-500/20",
     category: "arcade" as GameCategory,
   },
   {
@@ -206,7 +206,7 @@ const GAMES = [
     border: "border-teal-500/20",
     energyKey: "boltsEnergyCost",
     badge: "New",
-    badgeColor: "bg-teal-500/20 text-teal-300 border border-teal-500/20",
+    badgeColor: "bg-teal-500/100/100/100/100/100/100/20 text-teal-300 border border-teal-500/20",
     category: "puzzle" as GameCategory,
   },
   {
@@ -216,10 +216,10 @@ const GAMES = [
     icon: Trophy,
     color: "from-slate-400 to-slate-600",
     glowHex: "rgba(100, 116, 139, 0.25)",
-    border: "border-slate-500/20",
+    border: "border-white/50/20",
     energyKey: "pokerEnergyCost",
     badge: "Populer",
-    badgeColor: "bg-amber-500/20 text-amber-300 border border-amber-500/35 animate-pulse",
+    badgeColor: "bg-amber-500/100/100/100/100/100/100/20 text-amber-300 border border-amber-500/35 animate-pulse",
     category: "puzzle" as GameCategory,
   },
   {
@@ -245,7 +245,7 @@ const GAMES = [
     border: "border-violet-500/20",
     energyKey: "hitEnergyCost",
     badge: "Greget",
-    badgeColor: "bg-violet-500/20 text-violet-300 border border-violet-500/20 animate-pulse",
+    badgeColor: "bg-violet-500/100/100/100/100/100/100/20 text-violet-300 border border-violet-500/20 animate-pulse",
     category: "arcade" as GameCategory,
   },
   {
@@ -271,7 +271,7 @@ const GAMES = [
     border: "border-emerald-500/20",
     energyKey: null as string | null,
     badge: "1vs1 PvP",
-    badgeColor: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/20",
+    badgeColor: "bg-emerald-500/100/100/100/100/100/100/20 text-emerald-300 border border-emerald-500/20",
     category: "puzzle" as GameCategory,
   },
 ]
@@ -315,7 +315,7 @@ function GameHubContent() {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
         <div className="relative">
           <Gamepad2 size={40} className="text-emerald-500 animate-bounce" />
-          <div className="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping pointer-events-none" />
+          <div className="absolute inset-0 rounded-full bg-emerald-500/100/100/100/100/100/100/20 animate-ping pointer-events-none" />
         </div>
         <p className="text-xs font-black tracking-widest uppercase text-emerald-400 animate-pulse mt-2">Memasuki Game Zone...</p>
       </div>
@@ -324,8 +324,8 @@ function GameHubContent() {
 
   if (config && !config.enabled) {
     return (
-      <div className="w-full max-w-md mx-auto bg-slate-900 border border-red-500/20 rounded-3xl p-8 text-center shadow-2xl mt-12">
-        <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4 text-red-500">
+      <div className="w-full max-w-md mx-auto bg-slate-900 border border-red-500/20 rounded-lg p-4 text-center shadow-2xl mt-12">
+        <div className="w-16 h-16 rounded-full bg-red-500/100/100/100/100/100/100/10 flex items-center justify-center mx-auto mb-4 text-red-500">
           <ShieldAlert size={32} />
         </div>
         <h2 className="text-lg font-black text-white uppercase tracking-wider mb-2">Game Zone Ditutup</h2>
@@ -346,7 +346,7 @@ function GameHubContent() {
         {/* Title HUD block */}
         <div className="flex items-center justify-between w-full md:w-auto">
           <div>
-            <h1 className="text-lg sm:text-xl md:text-2xl font-black tracking-wider flex items-center gap-2.5 uppercase text-slate-900">
+            <h1 className="text-lg sm:text-xl md:text-2xl font-black tracking-wider flex items-center gap-2.5 uppercase text-slate-100">
               <Gamepad2 size={24} className="text-emerald-500 shrink-0" />
               Cuan Arena
             </h1>
@@ -356,7 +356,7 @@ function GameHubContent() {
           </div>
           <button
             onClick={() => setAudioEnabled(!audioEnabled)}
-            className="md:hidden bg-white border border-slate-200 p-2.5 rounded-none text-slate-500 hover:bg-slate-50 flex items-center justify-center shrink-0 cursor-pointer"
+            className="md:hidden bg-slate-900 border border-white/5 p-2.5 rounded-none text-slate-500 hover:bg-slate-900 flex items-center justify-center shrink-0 cursor-pointer"
           >
             {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
           </button>
@@ -366,16 +366,16 @@ function GameHubContent() {
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="grid grid-cols-2 gap-2.5 w-full md:flex md:items-center md:gap-4 md:w-auto">
             {/* Energy Box */}
-            <div className="bg-white border border-slate-200 p-2.5 sm:p-3 px-3 sm:px-4 rounded-none flex items-center gap-2 sm:gap-3">
-              <div className="hidden sm:flex w-10 h-10 rounded-none bg-emerald-50 items-center justify-center text-emerald-600 shrink-0">
+            <div className="bg-slate-900 border border-white/5 p-2.5 sm:p-3 px-3 sm:px-4 rounded-none flex items-center gap-2 sm:gap-3">
+              <div className="hidden sm:flex w-10 h-10 rounded-none bg-emerald-500/100/100/100/100/100/10 items-center justify-center text-emerald-400 shrink-0">
                 <BatteryCharging size={20} className="animate-pulse" />
               </div>
               <div className="min-w-0">
-                <p className="text-[8px] text-emerald-600 font-extrabold uppercase tracking-widest mb-0.5 sm:mb-1">Energi</p>
-                <p className="text-xs sm:text-sm font-black text-slate-900 leading-none whitespace-nowrap">
+                <p className="text-[8px] text-emerald-400 font-extrabold uppercase tracking-widest mb-0.5 sm:mb-1">Energi</p>
+                <p className="text-xs sm:text-sm font-black text-slate-100 leading-none whitespace-nowrap">
                   {localEnergy} <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium">/ {config?.energyMax}</span>
                 </p>
-                <div className="w-16 sm:w-24 h-1 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                <div className="w-16 sm:w-24 h-1 bg-slate-700 rounded-full overflow-hidden mt-1.5">
                   <div 
                     className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"
                     style={{ width: `${(localEnergy / (config?.energyMax ?? 100)) * 100}%` }}
@@ -385,17 +385,17 @@ function GameHubContent() {
             </div>
 
             {/* Daily Earnings Box */}
-            <div className="bg-white border border-slate-200 p-2.5 sm:p-3 px-3 sm:px-4 rounded-none flex items-center gap-2 sm:gap-3">
-              <div className="hidden sm:flex w-10 h-10 rounded-none bg-amber-50 items-center justify-center text-amber-600 shrink-0">
+            <div className="bg-slate-900 border border-white/5 p-2.5 sm:p-3 px-3 sm:px-4 rounded-none flex items-center gap-2 sm:gap-3">
+              <div className="hidden sm:flex w-10 h-10 rounded-none bg-amber-500/100/100/100/100/100/10 items-center justify-center text-amber-400 shrink-0">
                 <Coins size={20} />
               </div>
               <div className="min-w-0">
-                <p className="text-[8px] text-amber-600 font-extrabold uppercase tracking-widest mb-0.5 sm:mb-1">Cuan Hari Ini</p>
-                <p className="text-xs sm:text-sm font-black text-slate-900 leading-none whitespace-nowrap">
+                <p className="text-[8px] text-amber-400 font-extrabold uppercase tracking-widest mb-0.5 sm:mb-1">Cuan Hari Ini</p>
+                <p className="text-xs sm:text-sm font-black text-slate-100 leading-none whitespace-nowrap">
                   {formatCurrency(status?.earnedToday || 0)}
                   <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium ml-0.5">/ {formatCurrency(config?.dailyMaxEarning || 0)}</span>
                 </p>
-                <div className="w-16 sm:w-24 h-1 bg-slate-100 rounded-none overflow-hidden mt-1.5">
+                <div className="w-16 sm:w-24 h-1 bg-slate-700 rounded-none overflow-hidden mt-1.5">
                   <div 
                     className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-none"
                     style={{ width: `${Math.min(100, ((status?.earnedToday ?? 0) / (config?.dailyMaxEarning ?? 1)) * 100)}%` }}
@@ -408,7 +408,7 @@ function GameHubContent() {
           {/* Audio toggle button (desktop) */}
           <button
             onClick={() => setAudioEnabled(!audioEnabled)}
-            className="hidden md:flex bg-white border border-slate-200 p-3 rounded-none text-slate-500 hover:bg-slate-50 items-center justify-center shrink-0 cursor-pointer transition-all"
+            className="hidden md:flex bg-slate-900 border border-white/5 p-3 rounded-none text-slate-500 hover:bg-slate-900 items-center justify-center shrink-0 cursor-pointer transition-all"
           >
             {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
           </button>
@@ -443,24 +443,24 @@ function GameHubContent() {
       </div>
 
       {activeTab === "leaderboard" ? (
-        <div className="bg-white border border-emerald-100/40 rounded-3xl p-5 md:p-8 max-w-2xl mx-auto shadow-sm text-slate-900 relative overflow-hidden bg-batik select-none">
-          <div className="flex items-center gap-3 mb-6 border-b border-emerald-100/40 pb-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
-              <Trophy className="w-5 h-5 text-emerald-600" />
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 max-w-2xl mx-auto shadow-sm text-slate-100 relative overflow-hidden bg-batik select-none">
+          <div className="flex items-center gap-3 mb-6 border-b border-emerald-500/15 pb-4">
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/100/100/100/100/100/10 flex items-center justify-center text-emerald-400 shrink-0">
+              <Trophy className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-emerald-950 uppercase tracking-wider">Papan Peringkat Global</h2>
-              <p className="text-[10px] text-gray-500 font-semibold mt-0.5">Top 20 pemain dengan XP tertinggi di CuanFlix.</p>
+              <h2 className="text-base font-extrabold text-white uppercase tracking-wider">Papan Peringkat Global</h2>
+              <p className="text-[10px] text-slate-400 font-semibold mt-0.5">Top 20 pemain dengan XP tertinggi di CuanFlix.</p>
             </div>
           </div>
 
           {loadingLeaderboard ? (
             <div className="flex flex-col items-center justify-center py-12 gap-2">
-              <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
-              <p className="text-xs text-gray-400 font-medium">Memuat peringkat...</p>
+              <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
+              <p className="text-xs text-slate-500 font-medium">Memuat peringkat...</p>
             </div>
           ) : leaderboard.length === 0 ? (
-            <p className="text-center py-12 text-xs text-gray-400 font-medium">Tidak ada data peringkat.</p>
+            <p className="text-center py-12 text-xs text-slate-500 font-medium">Tidak ada data peringkat.</p>
           ) : (
             <div className="flex flex-col gap-2.5">
               {leaderboard.map((player) => {
@@ -468,22 +468,22 @@ function GameHubContent() {
                 
                 const rankColor = 
                   player.rank === 1 ? "bg-amber-400 text-slate-950 border-amber-500/20" :
-                  player.rank === 2 ? "bg-slate-200 text-slate-800 border-slate-350/20" :
-                  player.rank === 3 ? "bg-amber-100 text-amber-800 border-amber-200/20" :
-                  "bg-slate-50 text-slate-500 border-slate-105"
+                  player.rank === 2 ? "bg-slate-200 text-slate-200 border-slate-350/20" :
+                  player.rank === 3 ? "bg-amber-500/100/100/100/100/100/15 text-amber-800 border-amber-200/20" :
+                  "bg-slate-900 text-slate-500 border-slate-105"
 
                 return (
                   <div 
                     key={player.id} 
-                    className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all duration-300 ${
+                    className={`flex items-center justify-between p-3.5 rounded-lg border transition-all duration-300 ${
                       player.isCurrentUser 
-                        ? "bg-emerald-500/[0.04] border-emerald-500 shadow-md shadow-emerald-500/5" 
-                        : "bg-[#f8fafc]/60 border-emerald-100/30 hover:border-emerald-250/50 hover:bg-[#f8fafc]"
+                        ? "bg-emerald-500/100/100/100/100/100/100/[0.04] border-emerald-500 shadow-md shadow-emerald-500/5" 
+                        : "bg-slate-900/60 border-emerald-500/15 hover:border-emerald-250/50 hover:bg-slate-900"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {/* Rank Number Badge */}
-                      <span className={`w-7 h-7 rounded-xl flex items-center justify-center text-[10px] font-black border shrink-0 ${rankColor}`}>
+                      <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-black border shrink-0 ${rankColor}`}>
                         {isTop3 ? (
                           <Crown size={12} className="fill-current" />
                         ) : (
@@ -492,7 +492,7 @@ function GameHubContent() {
                       </span>
 
                       {/* Avatar */}
-                      <div className="w-8.5 h-8.5 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center text-slate-700 text-xs font-black shrink-0">
+                      <div className="w-8.5 h-8.5 rounded-lg bg-slate-700 border border-white/5 overflow-hidden flex items-center justify-center text-slate-300 text-xs font-black shrink-0">
                         {player.avatar ? (
                           <img src={player.avatar} alt={player.name} className="w-full h-full object-cover" />
                         ) : (
@@ -502,22 +502,22 @@ function GameHubContent() {
 
                       {/* Name and Level */}
                       <div className="min-w-0">
-                        <p className={`text-xs font-bold truncate flex items-center gap-1.5 ${player.isCurrentUser ? "text-emerald-700 font-extrabold" : "text-emerald-950"}`}>
+                        <p className={`text-xs font-bold truncate flex items-center gap-1.5 ${player.isCurrentUser ? "text-emerald-400 font-extrabold" : "text-white"}`}>
                           {player.name}
                           {player.isCurrentUser && (
-                            <span className="text-[7.5px] bg-emerald-500 text-white font-black px-1.5 py-0.5 rounded-full select-none tracking-widest uppercase">
+                            <span className="text-[7.5px] bg-emerald-500/100/100/100/100/100/100 text-white font-black px-1.5 py-0.5 rounded-full select-none tracking-widest uppercase">
                               Kamu
                             </span>
                           )}
                         </p>
-                        <p className="text-[9.5px] text-gray-400 font-semibold mt-0.5">{player.levelName}</p>
+                        <p className="text-[9.5px] text-slate-500 font-semibold mt-0.5">{player.levelName}</p>
                       </div>
                     </div>
 
                     {/* XP Score */}
                     <div className="text-right shrink-0">
-                      <p className="text-[12px] font-extrabold text-emerald-600">{player.xp} XP</p>
-                      <p className="text-[8.5px] text-gray-400 font-semibold uppercase tracking-wider mt-0.5">Peringkat {player.rank}</p>
+                      <p className="text-[12px] font-extrabold text-emerald-400">{player.xp} XP</p>
+                      <p className="text-[8.5px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5">Peringkat {player.rank}</p>
                     </div>
                   </div>
                 )
@@ -530,7 +530,7 @@ function GameHubContent() {
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 relative z-10">
           {/* Refill Energy Card (Bypasses filter so it is always accessible) */}
           <div
-            className="group relative rounded-none p-4 sm:p-5 flex flex-col justify-between min-h-[170px] sm:min-h-[200px] bg-gradient-to-br from-amber-50 to-amber-100/60 border border-amber-200 hover:border-amber-400/60 hover:shadow-[0_10px_25px_rgba(245,158,11,0.12)] transition-all duration-300 overflow-hidden cursor-pointer"
+            className="group relative rounded-none p-4 sm:p-4 flex flex-col justify-between min-h-[170px] sm:min-h-[200px] bg-gradient-to-br from-amber-50 to-amber-100/60 border border-amber-200 hover:border-amber-400/60 hover:shadow-[0_10px_25px_rgba(245,158,11,0.12)] transition-all duration-300 overflow-hidden cursor-pointer"
             onClick={() => router.push("/dashboard/game/refill")}
           >
             <div className="absolute -top-10 -right-10 w-24 h-24 bg-gradient-to-br from-yellow-400 to-amber-500 opacity-20 group-hover:opacity-30 rounded-full blur-2xl pointer-events-none transition-opacity duration-300" />
@@ -572,7 +572,7 @@ function GameHubContent() {
               <div
                 key={game.id}
                 style={{ "--glow-color": game.glowHex } as React.CSSProperties}
-                className="group relative glass-panel glass-panel-hover rounded-none p-4 sm:p-5 flex flex-col justify-between min-h-[170px] sm:min-h-[200px] transition-all duration-300 overflow-hidden cursor-pointer"
+                className="group relative glass-panel glass-panel-hover rounded-none p-4 sm:p-4 flex flex-col justify-between min-h-[170px] sm:min-h-[200px] transition-all duration-300 overflow-hidden cursor-pointer"
                 onClick={handlePlayClick}
               >
                 {/* Inner ambient card gradient */}
@@ -607,8 +607,8 @@ function GameHubContent() {
                 <button
                   className={`w-full py-2 rounded-none text-[10px] sm:text-[11px] font-black transition-all uppercase tracking-wider ${
                     canPlay
-                      ? "bg-slate-900 text-white border border-white/10 hover:border-white/30 hover:bg-slate-800 active:scale-[0.98]"
-                      : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
+                      ? "bg-slate-900 text-white border border-white/5 hover:border-white/30 hover:bg-slate-900 active:scale-[0.98]"
+                      : "bg-slate-700 border border-white/5 text-slate-400 cursor-not-allowed"
                   }`}
                   onClick={e => {
                     e.stopPropagation()

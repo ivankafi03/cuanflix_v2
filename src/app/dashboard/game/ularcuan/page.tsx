@@ -360,50 +360,50 @@ export default function UlarCuanPage() {
 
   return (
     <div className="w-full max-w-4xl mx-auto pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 to-emerald-900 border border-emerald-800/40 rounded-3xl p-5 text-white shadow-xl mb-6 flex items-center justify-between gap-4 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-emerald-950 to-emerald-900 border border-emerald-800/40 rounded-lg p-4 text-white shadow-xl mb-6 flex items-center justify-between gap-4 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/100/100/100/100/100/100/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex items-center gap-3">
-          <button onClick={() => { stopGame(); router.push("/dashboard/game") }} className="p-2 rounded-xl bg-emerald-800/50 hover:bg-emerald-700/50 text-emerald-300 cursor-pointer"><ArrowLeft size={16} /></button>
+          <button onClick={() => { stopGame(); router.push("/dashboard/game") }} className="p-2 rounded-lg bg-emerald-800/50 hover:bg-emerald-700/50 text-emerald-300 cursor-pointer"><ArrowLeft size={16} /></button>
           <div>
             <h1 className="text-base font-black flex items-center gap-2"><Layers size={18} className="text-emerald-400" /> Ular Cuan</h1>
             <p className="text-[10px] text-emerald-300/70">Kumpulkan koin emas, hindari tabrakan!</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <div className="bg-emerald-900/60 border border-emerald-700/30 px-3 py-2 rounded-xl flex items-center gap-2">
+          <div className="bg-emerald-900/60 border border-emerald-700/30 px-3 py-2 rounded-lg flex items-center gap-2">
             <BatteryCharging size={14} className="text-emerald-400" />
             <span className="text-sm font-bold">{localEnergy}</span>
           </div>
-          <button onClick={() => setAudioEnabled(!audioEnabled)} className="p-2 rounded-xl bg-emerald-800/50 text-emerald-400 cursor-pointer">{audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}</button>
+          <button onClick={() => setAudioEnabled(!audioEnabled)} className="p-2 rounded-lg bg-emerald-800/50 text-emerald-400 cursor-pointer">{audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}</button>
         </div>
       </div>
 
-      <div className="bg-gradient-to-b from-slate-900 to-emerald-950/80 border border-emerald-800/40 rounded-3xl p-4 shadow-xl flex flex-col items-center min-h-[400px] relative overflow-hidden">
+      <div className="bg-gradient-to-b from-slate-900 to-emerald-950/80 border border-emerald-800/40 rounded-lg p-4 shadow-xl flex flex-col items-center min-h-[400px] relative overflow-hidden">
         {!isPlaying && !modalType && (
-          <div className="flex flex-col items-center justify-center h-full py-16 gap-6">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+          <div className="flex flex-col items-center justify-center h-full py-16 gap-4">
+            <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/30">
               <Layers size={40} className="text-white" />
             </div>
             <div className="text-center">
               <h2 className="text-xl font-black text-white mb-2">Ular Cuan</h2>
               <p className="text-[12px] text-slate-400 max-w-xs">Gunakan tombol arah panah atau WASD untuk mengendalikan ular. Kumpulkan koin emas sebanyak mungkin tanpa menabrak tembok atau tubuh sendiri!</p>
             </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between w-64 shadow-sm">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 flex items-center justify-between w-64 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 flex items-center justify-center text-emerald-400">
                   <BatteryCharging size={20} className="text-emerald-500" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[10px] text-emerald-600 font-extrabold uppercase tracking-widest leading-none mb-1">Biaya Masuk</p>
-                  <p className="text-sm font-black text-slate-800">{config?.snakeEnergyCost ?? 10} Energi</p>
+                  <p className="text-[10px] text-emerald-400 font-extrabold uppercase tracking-widest leading-none mb-1">Biaya Masuk</p>
+                  <p className="text-sm font-black text-slate-200">{config?.snakeEnergyCost ?? 10} Energi</p>
                 </div>
               </div>
-              <div className="text-right border-l border-slate-200 pl-4">
+              <div className="text-right border-l border-white/5 pl-4">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Sisa Energi</p>
-                <p className="text-sm font-black text-slate-700">{localEnergy}</p>
+                <p className="text-sm font-black text-slate-300">{localEnergy}</p>
               </div>
             </div>
-            <button onClick={startGame} disabled={localEnergy < (config?.snakeEnergyCost ?? 10)} className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-2xl hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer text-[13px]">
+            <button onClick={startGame} disabled={localEnergy < (config?.snakeEnergyCost ?? 10)} className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer text-[13px]">
               Mulai Main
             </button>
           </div>
@@ -411,15 +411,15 @@ export default function UlarCuanPage() {
 
         {isPlaying && (
           <div className="flex flex-col items-center gap-4 w-full">
-            <canvas ref={canvasRef} className="rounded-2xl border border-emerald-800/30 w-full max-w-xl" style={{ touchAction: "none" }} />
+            <canvas ref={canvasRef} className="rounded-lg border border-emerald-800/30 w-full max-w-xl" style={{ touchAction: "none" }} />
             {isMobileDevice && (
               <div className="flex flex-col items-center gap-2 mt-2 select-none">
-                <button onClick={() => (window as any).setSnakeDirection?.({ x: 0, y: -1 })} className="w-12 h-12 rounded-xl bg-slate-800 text-white font-black border border-emerald-700/30 active:bg-emerald-800">↑</button>
+                <button onClick={() => (window as any).setSnakeDirection?.({ x: 0, y: -1 })} className="w-12 h-12 rounded-lg bg-slate-900 text-white font-black border border-emerald-700/30 active:bg-emerald-800">↑</button>
                 <div className="flex gap-10">
-                  <button onClick={() => (window as any).setSnakeDirection?.({ x: -1, y: 0 })} className="w-12 h-12 rounded-xl bg-slate-800 text-white font-black border border-emerald-700/30 active:bg-emerald-800">←</button>
-                  <button onClick={() => (window as any).setSnakeDirection?.({ x: 1, y: 0 })} className="w-12 h-12 rounded-xl bg-slate-800 text-white font-black border border-emerald-700/30 active:bg-emerald-800">→</button>
+                  <button onClick={() => (window as any).setSnakeDirection?.({ x: -1, y: 0 })} className="w-12 h-12 rounded-lg bg-slate-900 text-white font-black border border-emerald-700/30 active:bg-emerald-800">←</button>
+                  <button onClick={() => (window as any).setSnakeDirection?.({ x: 1, y: 0 })} className="w-12 h-12 rounded-lg bg-slate-900 text-white font-black border border-emerald-700/30 active:bg-emerald-800">→</button>
                 </div>
-                <button onClick={() => (window as any).setSnakeDirection?.({ x: 0, y: 1 })} className="w-12 h-12 rounded-xl bg-slate-800 text-white font-black border border-emerald-700/30 active:bg-emerald-800">↓</button>
+                <button onClick={() => (window as any).setSnakeDirection?.({ x: 0, y: 1 })} className="w-12 h-12 rounded-lg bg-slate-900 text-white font-black border border-emerald-700/30 active:bg-emerald-800">↓</button>
               </div>
             )}
           </div>
@@ -427,14 +427,14 @@ export default function UlarCuanPage() {
 
         {/* Revive Modal */}
         {modalType === "revive" && (
-          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-3xl p-6">
-            <div className="bg-slate-900 border border-emerald-700/40 rounded-2xl p-6 text-center max-w-xs w-full">
+          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-lg p-4">
+            <div className="bg-slate-900 border border-emerald-700/40 rounded-lg p-4 text-center max-w-xs w-full">
               <h3 className="text-lg font-black text-white mb-1">Permainan Selesai!</h3>
               <p className="text-[12px] text-slate-400 mb-2">Skor kamu: <span className="text-emerald-400 font-bold">{pendingScore}</span></p>
               <p className="text-[11px] text-slate-500 mb-5">Tonton 1 iklan untuk lanjut bermain sekali lagi!</p>
               {refillState === "idle" && (
                 <>
-                  <button onClick={triggerRevive} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-xl text-[13px] mb-2 cursor-pointer">Tonton Iklan & Lanjut</button>
+                  <button onClick={triggerRevive} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg text-[13px] mb-2 cursor-pointer">Tonton Iklan & Lanjut</button>
                   <button onClick={() => handleSubmitScore(pendingScore)} className="w-full py-2 text-[12px] text-slate-400 cursor-pointer">Selesai & Klaim Skor</button>
                 </>
               )}
@@ -445,14 +445,14 @@ export default function UlarCuanPage() {
 
         {/* Gameover Modal */}
         {modalType === "gameover" && gameResult && (
-          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-3xl p-6">
-            <div className="bg-slate-900 border border-emerald-700/40 rounded-2xl p-6 text-center max-w-xs w-full">
+          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-lg p-4">
+            <div className="bg-slate-900 border border-emerald-700/40 rounded-lg p-4 text-center max-w-xs w-full">
               <Trophy size={40} className="text-amber-400 mx-auto mb-3" />
               <h3 className="text-lg font-black text-white mb-1">Hasil Game!</h3>
               <p className="text-[12px] text-slate-400 mb-4">{gameResult.message}</p>
               <div className="grid grid-cols-2 gap-3 mb-5">
-                <div className="bg-slate-800 rounded-xl p-3"><p className="text-[9px] text-slate-500 uppercase">Skor</p><p className="text-lg font-black text-white">{gameResult.score}</p></div>
-                <div className="bg-slate-800 rounded-xl p-3"><p className="text-[9px] text-slate-500 uppercase">Hadiah</p><p className="text-lg font-black text-amber-400">{formatCurrency(gameResult.reward)}</p></div>
+                <div className="bg-slate-900 rounded-lg p-3"><p className="text-[9px] text-slate-500 uppercase">Skor</p><p className="text-lg font-black text-white">{gameResult.score}</p></div>
+                <div className="bg-slate-900 rounded-lg p-3"><p className="text-[9px] text-slate-500 uppercase">Hadiah</p><p className="text-lg font-black text-amber-400">{formatCurrency(gameResult.reward)}</p></div>
               </div>
               <button onClick={() => {
                   if (typeof window !== "undefined" && config?.replayAd && localStorage.getItem("game_pending_ad") === "true") {
@@ -460,7 +460,7 @@ export default function UlarCuanPage() {
                     localStorage.removeItem("game_pending_ad")
                   }
                   setModalType(null); setIsPlaying(false)
-                }} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-xl text-[13px] mb-2 cursor-pointer">Main Lagi</button>
+                }} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg text-[13px] mb-2 cursor-pointer">Main Lagi</button>
               <button onClick={() => router.push("/dashboard/game")} className="w-full py-2 text-[12px] text-slate-400 cursor-pointer">← Kembali ke Hub</button>
             </div>
           </div>

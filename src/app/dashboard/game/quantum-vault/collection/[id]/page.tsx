@@ -1122,15 +1122,15 @@ const getHUDStyles = (rarity: string) => {
     case 'COMMON':
       return {
         text: 'text-slate-400',
-        border: 'border-slate-500/25',
+        border: 'border-white/50/25',
         borderHover: 'hover:border-slate-400/50',
-        borderFocus: 'border-slate-500',
-        bg: 'bg-slate-950/40',
+        borderFocus: 'border-white/50',
+        bg: 'bg-slate-900',
         glow: 'rgba(148, 163, 184, 0.4)',
         glowClass: 'shadow-[0_0_15px_rgba(148,163,184,0.15)] shadow-slate-500/20',
         gridLine: 'rgba(148, 163, 184, 0.08)',
-        radarCircle: 'border-slate-500/10',
-        radarCircleDashed: 'border-slate-500/15',
+        radarCircle: 'border-white/50/10',
+        radarCircleDashed: 'border-white/50/15',
         scanline: 'bg-slate-400/35 shadow-[0_0_10px_rgba(148,163,184,0.8)]',
         color: '#94a3b8',
         pulse: 'bg-slate-400',
@@ -1285,7 +1285,7 @@ export default function CardDetailPage() {
 
   if (!card) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4">
         <span className="text-sm font-bold text-red-500 uppercase tracking-wider mb-4">Artefak Tidak Ditemukan</span>
         <Link href="/dashboard/game/quantum-vault/collection" className="text-xs font-bold text-[#10b981] hover:underline">
           Kembali ke Koleksi
@@ -1298,18 +1298,18 @@ export default function CardDetailPage() {
   const isModalDisguised = card.id === 'card_quantum_singularity' && !isOwned
 
   const rarityBadgeStyle = {
-    COMMON: "bg-slate-100 border-slate-250 text-slate-600",
+    COMMON: "bg-slate-700 border-slate-250 text-slate-600",
     RARE: "bg-cyan-50 border-cyan-200 text-cyan-600",
     EPIC: "bg-purple-50 border-purple-200 text-purple-650",
-    LEGENDARY: "bg-amber-50 border-amber-200 text-amber-600",
+    LEGENDARY: "bg-amber-500/100/100/100/100/100/10 border-amber-200 text-amber-400",
     MYTHIC: "bg-rose-50 border-rose-200 text-rose-650"
   }[card.rarity]
 
   const headingColor = {
-    COMMON: "text-slate-700",
+    COMMON: "text-slate-300",
     RARE: "text-cyan-600",
     EPIC: "text-purple-600",
-    LEGENDARY: "text-amber-600",
+    LEGENDARY: "text-amber-400",
     MYTHIC: "text-rose-600"
   }[card.rarity]
 
@@ -1317,7 +1317,7 @@ export default function CardDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center p-4">
         <Loader2 className="w-10 h-10 animate-spin text-[#10b981] mb-2" />
         <span className="text-xs text-neutral-500 font-bold uppercase tracking-wider font-mono">Loading Details...</span>
       </div>
@@ -1325,8 +1325,7 @@ export default function CardDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 px-1 py-3 sm:px-3 sm:py-5 md:px-6 md:py-8 font-sans relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/batik-pattern.png')] bg-repeat opacity-[0.02] pointer-events-none mix-blend-multiply" />
+    <div className="min-h-screen bg-transparent text-slate-200 px-1 py-3 sm:px-3 sm:py-5 md:px-6 md:py-8 font-sans relative overflow-hidden">
 
       <div className="max-w-4xl mx-auto relative z-10">
         
@@ -1342,13 +1341,13 @@ export default function CardDetailPage() {
         </div>
 
         {/* 2-Column Showroom Content */}
-        <div className="w-full bg-white border border-slate-100 rounded-3xl p-5 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 shadow-sm text-slate-800">
+        <div className="w-full bg-slate-900 border border-white/5 rounded-lg p-4 md:p-4 flex flex-col md:flex-row gap-4 md:gap-4 shadow-sm text-slate-200">
           
           {/* Left Column: Card Canvas Preview */}
           <div className="flex flex-col items-center justify-center shrink-0 w-full md:w-80">
             <div className={cn(
-              "w-60 md:w-72 rounded-2xl overflow-hidden border relative aspect-[0.703] select-none bg-slate-100 transition-transform duration-300 hover:scale-[1.02]",
-              isOwned ? "border-slate-250 shadow-[0_15px_35px_rgba(0,0,0,0.08)]" : "border-slate-200"
+              "w-60 md:w-72 rounded-lg overflow-hidden border relative aspect-[0.703] select-none bg-slate-700 transition-transform duration-300 hover:scale-[1.02]",
+              isOwned ? "border-slate-250 shadow-[0_15px_35px_rgba(0,0,0,0.08)]" : "border-white/5"
             )}>
               {isOwned ? (
                 <CardCanvas 
@@ -1361,7 +1360,7 @@ export default function CardDetailPage() {
                 />
               )}
               {!isOwned && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/40 z-10">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-10">
                   <Lock className="w-8 h-8 text-slate-300 mb-2" />
                   <span className="text-[10px] font-black font-mono text-slate-300 tracking-wider">BELUM DIMILIKI</span>
                 </div>
@@ -1382,15 +1381,15 @@ export default function CardDetailPage() {
                   {card.rarity}
                 </span>
                 <span 
-                  className="px-2.5 py-0.5 rounded-full text-[9px] font-black font-mono text-white tracking-wider border border-white/10 uppercase"
+                  className="px-2.5 py-0.5 rounded-full text-[9px] font-black font-mono text-white tracking-wider border border-white/5 uppercase"
                   style={{ backgroundColor: isModalDisguised ? "#64748b" : card.typeColor }}
                 >
                   {isModalDisguised ? "???" : card.type}
                 </span>
-                <span className="px-2.5 py-0.5 bg-slate-100 border border-slate-200 rounded-full text-[9px] font-black font-mono text-slate-655 tracking-wider">
+                <span className="px-2.5 py-0.5 bg-slate-700 border border-white/5 rounded-full text-[9px] font-black font-mono text-slate-655 tracking-wider">
                   {isModalDisguised ? "???" : card.hp} HP
                 </span>
-                <span className="px-2.5 py-0.5 bg-slate-100 border border-slate-200 rounded-full text-[9px] font-black font-mono text-slate-450 tracking-wider ml-auto">
+                <span className="px-2.5 py-0.5 bg-slate-700 border border-white/5 rounded-full text-[9px] font-black font-mono text-slate-450 tracking-wider ml-auto">
                   CF-{setIndex}/15
                 </span>
               </div>
@@ -1402,8 +1401,8 @@ export default function CardDetailPage() {
               <div className="h-[1px] bg-slate-200 my-4" />
 
               {/* Lore / Description Block */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 italic leading-relaxed font-sans relative">
-                <span className="absolute -top-2.5 left-4 bg-white px-2 text-[9px] font-bold text-slate-400 font-mono tracking-wider uppercase">Deskripsi Vault</span>
+              <div className="p-4 rounded-lg bg-black/25 border border-white/5 text-xs text-slate-600 italic leading-relaxed font-sans relative">
+                <span className="absolute -top-2.5 left-4 bg-slate-900 px-2 text-[9px] font-bold text-slate-400 font-mono tracking-wider uppercase">Deskripsi Vault</span>
                 {isOwned ? card.desc : "Artefak Quantum Core element terenkripsi. Buka segel gacha spin untuk mengekstrak data lore elemen ini."}
               </div>
             </div>
@@ -1411,18 +1410,18 @@ export default function CardDetailPage() {
             {/* Card Attack & Footer Attributes Grid */}
             <div className="space-y-4">
               {/* Attack Info Panel */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 relative">
-                <span className="absolute -top-2.5 left-4 bg-white px-2 text-[9px] font-bold text-slate-400 font-mono tracking-wider uppercase">Spesifikasi Serangan</span>
+              <div className="p-4 rounded-lg bg-black/25 border border-white/5 relative">
+                <span className="absolute -top-2.5 left-4 bg-slate-900 px-2 text-[9px] font-bold text-slate-400 font-mono tracking-wider uppercase">Spesifikasi Serangan</span>
                 <div className="flex justify-between items-center mt-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-black font-mono text-xs tracking-wider">
+                    <span className="text-emerald-400 font-black font-mono text-xs tracking-wider">
                       {isModalDisguised ? "❂ ❂ ❂ ❂ ❂" : card.attackCost}
                     </span>
-                    <span className="text-slate-800 text-sm font-black font-mono">
+                    <span className="text-slate-200 text-sm font-black font-mono">
                       {isModalDisguised ? "Serangan Terkunci" : card.attackName}
                     </span>
                   </div>
-                  <span className="text-slate-900 text-sm font-black font-mono">
+                  <span className="text-slate-100 text-sm font-black font-mono">
                     {isModalDisguised ? "???" : card.attackDmg} DMG
                   </span>
                 </div>
@@ -1433,15 +1432,15 @@ export default function CardDetailPage() {
 
               {/* Weakness & Resistance Stats Panel */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl">
+                <div className="p-3 bg-black/25 border border-white/5 rounded-lg">
                   <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider font-mono block">WEAKNESS</span>
-                  <span className="text-slate-700 text-xs font-black font-mono block mt-1">
+                  <span className="text-slate-300 text-xs font-black font-mono block mt-1">
                     {isModalDisguised ? "???" : (card.weakness || "None")}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl">
+                <div className="p-3 bg-black/25 border border-white/5 rounded-lg">
                   <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider font-mono block">RESISTANCE</span>
-                  <span className="text-slate-700 text-xs font-black font-mono block mt-1">
+                  <span className="text-slate-300 text-xs font-black font-mono block mt-1">
                     {isModalDisguised ? "???" : (card.resistance || "None")}
                   </span>
                 </div>
@@ -1449,12 +1448,12 @@ export default function CardDetailPage() {
             </div>
 
             {/* Ownership count */}
-            <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-mono">
+            <div className="flex items-center justify-between p-4 bg-black/25 border border-white/5 rounded-lg text-xs font-mono">
               <span className="text-slate-500 font-bold">Kuantitas Terkoleksi:</span>
               <div className="flex items-center gap-2">
                 <span className={cn(
                   "font-black text-sm px-2.5 py-0.5 rounded-md",
-                  isOwned ? "bg-emerald-50 text-emerald-600 border border-emerald-150" : "bg-slate-200 text-slate-450 border border-slate-300"
+                  isOwned ? "bg-emerald-500/10 text-emerald-450 border border-emerald-150" : "bg-slate-200 text-slate-450 border border-slate-300"
                 )}>
                   {qty} lembar
                 </span>
@@ -1469,7 +1468,7 @@ export default function CardDetailPage() {
                     setInspectMode(true)
                     GameAudio.playClick()
                   }}
-                  className="flex-1 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs tracking-wider uppercase transition-all duration-150 cursor-pointer active:scale-95 flex items-center justify-center gap-2 shadow-lg"
+                  className="flex-1 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-900 text-white font-bold text-xs tracking-wider uppercase transition-all duration-150 cursor-pointer active:scale-95 flex items-center justify-center gap-2 shadow-lg"
                 >
                   <Eye className="w-4 h-4 text-[#00e5ff]" />
                   <span>Inspect 3D Model</span>
@@ -1480,13 +1479,13 @@ export default function CardDetailPage() {
                 <button
                   onClick={triggerRecycle}
                   disabled={recycling}
-                  className="flex-1 py-3.5 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs tracking-wider uppercase border border-purple-200 transition-all duration-150 cursor-pointer active:scale-95 flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs tracking-wider uppercase border border-purple-200 transition-all duration-150 cursor-pointer active:scale-95 flex items-center justify-center gap-2"
                 >
                   {recycling ? <Loader2 className="w-4 h-4 animate-spin text-purple-700" /> : <RefreshCw className="w-4 h-4 text-purple-650" />}
                   <span>Daur Ulang (+{RARITY_DETAILS[card.rarity].fragmentValue} Frags)</span>
                 </button>
               ) : (
-                <div className="flex-1 p-3 rounded-2xl bg-slate-100 border border-slate-200 text-slate-500 text-[10px] font-bold font-mono flex items-center justify-center gap-2 leading-relaxed">
+                <div className="flex-1 p-3 rounded-lg bg-black/25 border border-white/5 text-slate-500 text-[10px] font-bold font-mono flex items-center justify-center gap-2 leading-relaxed">
                   <Info className="w-4 h-4 text-slate-400 shrink-0" />
                   <span>Butuh min. 2 lembar untuk daur ulang duplikat.</span>
                 </div>
@@ -1521,7 +1520,7 @@ export default function CardDetailPage() {
                 GameAudio.playClick()
               }}
               className={cn(
-                "absolute top-6 right-6 p-3 rounded-full bg-neutral-950/80 border border-neutral-800 text-neutral-400 cursor-pointer transition-all active:scale-90 shadow-lg z-30",
+                "absolute top-4 right-6 p-3 rounded-full bg-neutral-950/80 border border-neutral-800 text-neutral-400 cursor-pointer transition-all active:scale-90 shadow-lg z-30",
                 hud.borderHover,
                 `hover:${hud.text}`
               )}
@@ -1531,7 +1530,7 @@ export default function CardDetailPage() {
 
             <div className={cn("absolute inset-x-0 h-0.5 animate-[bounce_8s_infinite] pointer-events-none z-10", hud.scanline)} />
 
-            <div className="absolute top-6 left-6 text-left z-20 font-mono">
+            <div className="absolute top-4 left-6 text-left z-20 font-mono">
               <div className="flex items-center gap-2 mb-1">
                 <span className={cn("w-2.5 h-2.5 rounded-full animate-ping", hud.pulse)} />
                 <span className={cn("text-[10px] font-black tracking-widest uppercase", hud.text)}>QUANTUM SCANNER ACTIVE</span>
@@ -1541,7 +1540,7 @@ export default function CardDetailPage() {
             </div>
 
             {/* Left Panel */}
-            <div className="absolute left-6 top-28 bottom-28 w-64 bg-neutral-950/45 border border-neutral-850 p-5 rounded-2xl hidden lg:flex flex-col justify-between font-mono z-20 backdrop-blur-md shadow-xl relative overflow-hidden">
+            <div className="absolute left-6 top-28 bottom-28 w-64 bg-neutral-950/45 border border-neutral-850 p-4 rounded-lg hidden lg:flex flex-col justify-between font-mono z-20 backdrop-blur-md shadow-xl relative overflow-hidden">
               <div className={cn("absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2", hud.border)} />
               <div className={cn("absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2", hud.border)} />
               <div className={cn("absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2", hud.border)} />
@@ -1591,7 +1590,7 @@ export default function CardDetailPage() {
             </div>
 
             {/* Right Panel */}
-            <div className="absolute right-6 top-28 bottom-28 w-64 bg-neutral-950/45 border border-neutral-850 p-5 rounded-2xl hidden lg:flex flex-col justify-between font-mono z-20 backdrop-blur-md shadow-xl relative overflow-hidden">
+            <div className="absolute right-6 top-28 bottom-28 w-64 bg-neutral-950/45 border border-neutral-850 p-4 rounded-lg hidden lg:flex flex-col justify-between font-mono z-20 backdrop-blur-md shadow-xl relative overflow-hidden">
               <div className={cn("absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2", hud.border)} />
               <div className={cn("absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2", hud.border)} />
               <div className={cn("absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2", hud.border)} />

@@ -236,7 +236,7 @@ export function UserManagementClient({ initialUsers }: Props) {
   ]
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       {/* CSS Keyframes for mini slide-in drawer */}
       <style>{`
         @keyframes slideInRightMini {
@@ -263,83 +263,83 @@ export function UserManagementClient({ initialUsers }: Props) {
           placeholder="Cari user berdasarkan nama atau email..." 
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white text-emerald-950 placeholder-gray-400 border border-emerald-100/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 text-xs shadow-sm"
+          className="w-full pl-10 pr-4 py-2.5 bg-slate-900 text-white placeholder-gray-400 border border-emerald-500/15 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 text-xs shadow-sm"
         />
-        <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
       </div>
 
       {filteredUsers.length === 0 ? (
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-12 text-center text-gray-500 text-xs shadow-sm bg-batik">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-12 text-center text-slate-400 text-xs shadow-sm bg-batik">
           Tidak ada pengguna yang cocok dengan pencarian &quot;{searchQuery}&quot;
         </div>
       ) : (
         <>
           {/* Desktop Table Card Layout */}
-          <div className="hidden md:block bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm bg-batik">
+          <div className="hidden md:block bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm bg-batik">
             <div className="overflow-x-auto scrollbar-none">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="border-b border-emerald-100/20 text-left">
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Nama</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Email</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Role</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Level</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Saldo Utama</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Saldo Escrow</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider pr-4">Bergabung</th>
-                    <th className="pb-4 text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider text-right">Aksi</th>
+                  <tr className="border-b border-emerald-500/10 text-left">
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Nama</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Email</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Role</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Level</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Saldo Utama</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Saldo Escrow</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider pr-4">Bergabung</th>
+                    <th className="pb-4 text-[10px] font-extrabold text-white uppercase tracking-wider text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-emerald-50/30">
                   {filteredUsers.map((user) => (
-                    <tr key={user.id} className="hover:bg-emerald-50/20 transition-colors duration-150">
+                    <tr key={user.id} className="hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/20 transition-colors duration-150">
                       <td className="py-4 pr-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
+                          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
                             {user.name?.[0]?.toUpperCase() || 'U'}
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-[13px] font-extrabold text-emerald-950 leading-none">{user.name}</span>
+                            <span className="text-[13px] font-extrabold text-white leading-none">{user.name}</span>
                             {user.vipUntil && new Date(user.vipUntil) > new Date() && (
-                              <span className="mt-1 text-[8px] font-extrabold tracking-wider text-amber-600 uppercase flex items-center gap-0.5">
+                              <span className="mt-1 text-[8px] font-extrabold tracking-wider text-amber-400 uppercase flex items-center gap-0.5">
                                 <Crown size={8} className="fill-amber-600 shrink-0" /> VIP Aktif
                               </span>
                             )}
                             {user.isBanned && (
-                              <span className="mt-1 text-[8px] font-extrabold tracking-wider text-red-600 uppercase">
+                              <span className="mt-1 text-[8px] font-extrabold tracking-wider text-red-400 uppercase">
                                 🚫 Dibekukan
                               </span>
                             )}
                             {user.lockedAt && (
-                              <span className="mt-0.5 text-[8px] font-extrabold tracking-wider text-amber-600 uppercase">
+                              <span className="mt-0.5 text-[8px] font-extrabold tracking-wider text-amber-400 uppercase">
                                 🔒 Login Terkunci
                               </span>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-4 pr-4 text-[13px] font-semibold text-gray-600">{user.email}</td>
+                      <td className="py-4 pr-4 text-[13px] font-semibold text-slate-300">{user.email}</td>
                       <td className="py-4 pr-4">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[9px] font-extrabold border ${
                           user.role === 'ADMIN' 
-                            ? 'bg-red-50 text-red-600 border-red-100/30' 
-                            : 'bg-emerald-50 text-emerald-600 border-emerald-100/30'
+                            ? 'bg-red-500/100/100/100/100/100/10 text-red-400 border-red-500/20/30' 
+                            : 'bg-emerald-500/100/100/100/100/100/10 text-emerald-400 border-emerald-500/15'
                         }`}>
                           {user.role === 'ADMIN' ? 'Admin' : 'Member'}
                         </span>
                       </td>
                       <td className="py-4 pr-4">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-[10px] font-extrabold text-amber-600 bg-amber-500/10 shadow-sm shadow-amber-500/5">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-amber-400 bg-amber-500/100/100/100/100/100/100/10 shadow-sm shadow-amber-500/5">
                           {user.level?.name || "Newbie"}
                         </span>
                       </td>
-                      <td className="py-4 pr-4 text-[13px] font-black text-emerald-600">{formatCurrency(user.balance)}</td>
-                      <td className="py-4 pr-4 text-[13px] font-black text-amber-600">{formatCurrency(user.escrowBalance)}</td>
-                      <td className="py-4 pr-4 text-[11px] font-bold text-gray-400">{formatDate(user.createdAt)}</td>
+                      <td className="py-4 pr-4 text-[13px] font-black text-emerald-400">{formatCurrency(user.balance)}</td>
+                      <td className="py-4 pr-4 text-[13px] font-black text-amber-400">{formatCurrency(user.escrowBalance)}</td>
+                      <td className="py-4 pr-4 text-[11px] font-bold text-slate-500">{formatDate(user.createdAt)}</td>
                       <td className="py-4 text-right">
                         <button 
                           onClick={() => openModeration(user)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-50 text-slate-700 border border-slate-200/60 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200/60 transition-all cursor-pointer shadow-sm active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-white/5 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10 hover:text-emerald-400 hover:border-emerald-500/40/60 transition-all cursor-pointer shadow-sm active:scale-95"
                         >
                           <Sliders size={12} />
                           Tindak
@@ -355,72 +355,72 @@ export function UserManagementClient({ initialUsers }: Props) {
           {/* Mobile Stacked Cards Layout */}
           <div className="block md:hidden flex flex-col gap-3">
             {filteredUsers.map((user) => (
-              <div key={user.id} className="bg-white border border-emerald-100/40 rounded-2xl p-4 shadow-sm bg-batik flex flex-col gap-3">
+              <div key={user.id} className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm bg-batik flex flex-col gap-3">
                 {/* Header row: Name, created date, and role */}
                 <div className="flex justify-between items-center gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm shadow-emerald-500/10">
                       {user.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[13px] font-extrabold text-emerald-950 truncate leading-tight flex items-center gap-1.5">
+                      <p className="text-[13px] font-extrabold text-white truncate leading-tight flex items-center gap-1.5">
                         {user.name}
                         {user.vipUntil && new Date(user.vipUntil) > new Date() && (
-                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded flex items-center gap-0.5">
+                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-amber-500/100/100/100/100/100/15 text-amber-400 rounded flex items-center gap-0.5">
                             <Crown size={8} className="fill-amber-700 shrink-0" /> VIP
                           </span>
                         )}
                         {user.isBanned && (
-                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-red-100 text-red-600 rounded">
+                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-red-500/100/100/100/100/100/15 text-red-400 rounded">
                             BANNED
                           </span>
                         )}
                         {user.lockedAt && (
-                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded">
+                          <span className="text-[8px] font-extrabold px-1.5 py-0.5 bg-amber-500/100/100/100/100/100/15 text-amber-400 rounded">
                             🔒 LOCKED
                           </span>
                         )}
                       </p>
-                      <p className="text-[10px] text-gray-400 font-semibold mt-0.5">{formatDate(user.createdAt)}</p>
+                      <p className="text-[10px] text-slate-500 font-semibold mt-0.5">{formatDate(user.createdAt)}</p>
                     </div>
                   </div>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[9px] font-extrabold border shrink-0 ${
                     user.role === 'ADMIN' 
-                      ? 'bg-red-50 text-red-600 border-red-100/30' 
-                      : 'bg-emerald-50 text-emerald-600 border-emerald-100/30'
+                      ? 'bg-red-500/100/100/100/100/100/10 text-red-400 border-red-500/20/30' 
+                      : 'bg-emerald-500/100/100/100/100/100/10 text-emerald-400 border-emerald-500/15'
                   }`}>
                     {user.role === 'ADMIN' ? 'Admin' : 'Member'}
                   </span>
                 </div>
 
                 {/* Email Box */}
-                <div className="text-[11px] font-bold text-emerald-950 bg-[#f8fafc] border border-emerald-100/20 rounded-xl p-2 px-3 truncate select-all">
+                <div className="text-[11px] font-bold text-white bg-slate-900 border border-emerald-500/10 rounded-lg p-2 px-3 truncate select-all">
                   {user.email}
                 </div>
 
                 {/* Stats row: Level, balances */}
-                <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-emerald-100/20 text-center">
+                <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-emerald-500/10 text-center">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[8px] text-gray-400 font-extrabold uppercase tracking-wide">Level</span>
-                    <span className="text-[10px] font-extrabold text-amber-600">
+                    <span className="text-[8px] text-slate-500 font-extrabold uppercase tracking-wide">Level</span>
+                    <span className="text-[10px] font-extrabold text-amber-400">
                       {user.level?.name || "Newbie"}
                     </span>
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[8px] text-gray-400 font-extrabold uppercase tracking-wide">Saldo Utama</span>
-                    <span className="text-[11px] font-black text-emerald-600">{formatCurrency(user.balance)}</span>
+                    <span className="text-[8px] text-slate-500 font-extrabold uppercase tracking-wide">Saldo Utama</span>
+                    <span className="text-[11px] font-black text-emerald-400">{formatCurrency(user.balance)}</span>
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[8px] text-gray-400 font-extrabold uppercase tracking-wide">Saldo Escrow</span>
-                    <span className="text-[11px] font-black text-amber-600">{formatCurrency(user.escrowBalance)}</span>
+                    <span className="text-[8px] text-slate-500 font-extrabold uppercase tracking-wide">Saldo Escrow</span>
+                    <span className="text-[11px] font-black text-amber-400">{formatCurrency(user.escrowBalance)}</span>
                   </div>
                 </div>
 
                 {/* Mobile Manage Button */}
-                <div className="pt-2.5 border-t border-emerald-100/20">
+                <div className="pt-2.5 border-t border-emerald-500/10">
                   <button 
                     onClick={() => openModeration(user)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200/60 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200/60 transition-all cursor-pointer active:scale-95"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-white/5 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10 hover:text-emerald-400 hover:border-emerald-500/40/60 transition-all cursor-pointer active:scale-95"
                   >
                     <Sliders size={13} />
                     Tindak / Kelola Member
@@ -443,7 +443,7 @@ export function UserManagementClient({ initialUsers }: Props) {
 
           {/* MOBILE: Modal tengah layar */}
           <div 
-            className="sm:hidden fixed z-[999] bg-white rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.15)] flex flex-col overflow-hidden"
+            className="sm:hidden fixed z-[999] bg-slate-900 rounded-lg shadow-[0_16px_48px_rgba(0,0,0,0.15)] flex flex-col overflow-hidden"
             style={{
               width: 'calc(100% - 2rem)',
               left: '50%',
@@ -490,7 +490,7 @@ export function UserManagementClient({ initialUsers }: Props) {
 
           {/* DESKTOP: Drawer kanan (slide from right) */}
           <div 
-            className="hidden sm:flex fixed right-4 flex-col w-[250px] h-fit bg-white rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.08)] overflow-hidden border-none z-[999]"
+            className="hidden sm:flex fixed right-4 flex-col w-[250px] h-fit bg-slate-900 rounded-lg shadow-[0_12px_40px_rgba(0,0,0,0.08)] overflow-hidden border-none z-[999]"
             style={{ top: cardTop, animation: 'slideInRightMini 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards' }}
           >
             <ModerationCardContent
@@ -587,32 +587,32 @@ function ModerationCardContent({
   return (
     <>
       {/* Header */}
-      <div className="p-3 flex items-center justify-between select-none bg-slate-50/50">
+      <div className="p-3 flex items-center justify-between select-none bg-slate-900/50">
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center text-white text-[10px] font-extrabold shrink-0 shadow-sm">
             {selectedUser.name?.[0]?.toUpperCase()}
           </div>
           <div className="min-w-0">
-            <h3 className="text-[11px] font-extrabold text-slate-800 leading-none truncate flex items-center gap-1">
+            <h3 className="text-[11px] font-extrabold text-slate-200 leading-none truncate flex items-center gap-1">
               {selectedUser.name}
               {selectedUser.isBanned && (
-                <span className="text-[7px] font-black px-1 bg-red-100 text-red-600 rounded uppercase">Banned</span>
+                <span className="text-[7px] font-black px-1 bg-red-500/100/100/100/100/100/15 text-red-400 rounded uppercase">Banned</span>
               )}
             </h3>
-            <span className="text-[8.5px] text-gray-400 font-semibold block mt-0.5 truncate">{selectedUser.email}</span>
+            <span className="text-[8.5px] text-slate-500 font-semibold block mt-0.5 truncate">{selectedUser.email}</span>
           </div>
         </div>
         <button onClick={onClose} disabled={loading}
-          className="w-6 h-6 rounded-full hover:bg-slate-200 text-gray-400 flex items-center justify-center transition-all cursor-pointer border-none bg-transparent disabled:opacity-40">
+          className="w-6 h-6 rounded-full hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-all cursor-pointer border-none bg-transparent disabled:opacity-40">
           <X size={12} />
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap bg-slate-100/50 p-0.5 gap-0.5 select-none mx-2 rounded-lg mb-1">
+      <div className="flex flex-wrap bg-slate-700/50 p-0.5 gap-0.5 select-none mx-2 rounded-lg mb-1">
         {([
-          { id: 'warn',       label: 'Warn',   icon: ShieldAlert, activeColor: 'text-white bg-amber-500'  },
-          { id: 'fine',       label: 'Denda',  icon: Coins,       activeColor: 'text-white bg-red-500'    },
+          { id: 'warn',       label: 'Warn',   icon: ShieldAlert, activeColor: 'text-white bg-amber-500/100/100/100/100/100/100'  },
+          { id: 'fine',       label: 'Denda',  icon: Coins,       activeColor: 'text-white bg-red-500/100/100/100/100/100/100'    },
           { id: 'balance',    label: 'Saldo',  icon: PlusCircle,  activeColor: 'text-white bg-emerald-600'},
           { id: 'ban',        label: 'Blokir', icon: Ban,         activeColor: 'text-white bg-rose-500'   },
           { id: 'reputation', label: 'Peran',  icon: Sliders,     activeColor: 'text-white bg-emerald-600'},
@@ -623,7 +623,7 @@ function ModerationCardContent({
           return (
             <button key={tab.id} onClick={() => !loading && setActiveTab(tab.id)}
               className={`flex-1 flex items-center justify-center gap-0.5 py-1 rounded-md text-[8.5px] font-extrabold transition-all duration-150 border-none cursor-pointer ${
-                isActive ? tab.activeColor : 'bg-transparent text-gray-500 hover:text-slate-800 hover:bg-slate-200/50'
+                isActive ? tab.activeColor : 'bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-200/50'
               } ${loading ? 'pointer-events-none opacity-60' : ''}`}>
               <Icon size={10} />
               <span>{tab.label}</span>
@@ -639,24 +639,24 @@ function ModerationCardContent({
         {activeTab === 'warn' && (
           <div className="tab-content flex flex-col gap-2.5">
             <div className="flex flex-col gap-1">
-              <span className="text-[9px] font-bold text-gray-400 select-none">Pesan Peringatan</span>
+              <span className="text-[9px] font-bold text-slate-500 select-none">Pesan Peringatan</span>
               <textarea placeholder="Tulis alasan peringatan di sini..." value={warnMessage}
                 onChange={(e) => setWarnMessage(e.target.value)} disabled={loading} rows={2}
-                className="w-full p-2 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all resize-none border-none disabled:opacity-60" />
+                className="w-full p-2 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all resize-none border-none disabled:opacity-60" />
             </div>
             <div className="flex flex-col gap-1 select-none">
-              <span className="text-[7.5px] font-extrabold text-gray-400 uppercase tracking-wider">Opsi Cepat</span>
+              <span className="text-[7.5px] font-extrabold text-slate-500 uppercase tracking-wider">Opsi Cepat</span>
               <div className="flex flex-wrap gap-1">
                 {warningTemplates.map((tpl, i) => (
                   <button key={i} onClick={() => setWarnMessage(tpl.text)} disabled={loading}
-                    className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-amber-100 text-[8.5px] font-bold text-gray-500 hover:text-amber-700 cursor-pointer active:scale-95 transition-all border-none disabled:opacity-50">
+                    className="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-500/100/100/100/100/100/15 text-[8.5px] font-bold text-slate-400 hover:text-amber-400 cursor-pointer active:scale-95 transition-all border-none disabled:opacity-50">
                     {tpl.label}
                   </button>
                 ))}
               </div>
             </div>
             <button onClick={() => handleAction('WARN')} disabled={loading}
-              className="w-full py-1.5 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
+              className="w-full py-1.5 bg-amber-500/100/100/100/100/100/100 hover:bg-amber-600 disabled:bg-amber-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
               {loading ? <><Spinner /> Mengirim...</> : 'Kirim Peringatan'}
             </button>
           </div>
@@ -665,40 +665,40 @@ function ModerationCardContent({
         {/* FINE */}
         {activeTab === 'fine' && (
           <div className="tab-content flex flex-col gap-2.5">
-            <div className="flex justify-between items-center text-[9px] font-extrabold select-none bg-slate-50 p-1.5 rounded-lg">
-              <span className="text-gray-400">Saldo saat ini:</span>
-              <span className="text-emerald-600">{formatCurrency(selectedUser.balance)}</span>
+            <div className="flex justify-between items-center text-[9px] font-extrabold select-none bg-slate-900 p-1.5 rounded-lg">
+              <span className="text-slate-500">Saldo saat ini:</span>
+              <span className="text-emerald-400">{formatCurrency(selectedUser.balance)}</span>
             </div>
             <div className="flex flex-col gap-1.5">
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-bold text-gray-400">Nominal Denda</label>
+                <label className="text-[9px] font-bold text-slate-500">Nominal Denda</label>
                 <div className="relative">
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-gray-400 select-none">$</span>
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-500 select-none">$</span>
                   <input type="number" step="0.01" placeholder="Contoh: 10" value={fineAmount}
                     onChange={(e) => setFineAmount(e.target.value)} disabled={loading}
-                    className="w-full pl-6 pr-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60" />
+                    className="w-full pl-6 pr-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60" />
                 </div>
               </div>
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-bold text-gray-400">Keterangan Denda</label>
+                <label className="text-[9px] font-bold text-slate-500">Keterangan Denda</label>
                 <input type="text" placeholder="Alasan..." value={fineReason}
                   onChange={(e) => setFineReason(e.target.value)} disabled={loading}
-                  className="w-full px-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60" />
+                  className="w-full px-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60" />
               </div>
             </div>
             <div className="flex flex-col gap-1 select-none">
-              <span className="text-[7.5px] font-extrabold text-gray-400 uppercase tracking-wider">Opsi Cepat</span>
+              <span className="text-[7.5px] font-extrabold text-slate-500 uppercase tracking-wider">Opsi Cepat</span>
               <div className="flex flex-wrap gap-1">
                 {fineTemplates.map((tpl, i) => (
                   <button key={i} onClick={() => { setFineAmount(tpl.amount); setFineReason(tpl.reason) }} disabled={loading}
-                    className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-red-100 text-[8.5px] font-bold text-gray-500 hover:text-red-700 cursor-pointer active:scale-95 transition-all border-none disabled:opacity-50">
+                    className="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-red-500/100/100/100/100/100/100/100/100/100/100/15 text-[8.5px] font-bold text-slate-400 hover:text-red-400 cursor-pointer active:scale-95 transition-all border-none disabled:opacity-50">
                     {tpl.label}
                   </button>
                 ))}
               </div>
             </div>
             <button onClick={() => handleAction('FINE')} disabled={loading}
-              className="w-full py-1.5 bg-red-500 hover:bg-red-600 disabled:bg-red-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
+              className="w-full py-1.5 bg-red-500/100/100/100/100/100/100 hover:bg-red-600 disabled:bg-red-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
               {loading ? <><Spinner /> Memproses...</> : 'Terapkan Denda'}
             </button>
           </div>
@@ -708,13 +708,13 @@ function ModerationCardContent({
         {activeTab === 'ban' && (
           <div className="tab-content flex flex-col gap-2.5 select-none">
             {selectedUser.lockedAt && (
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-2">
-                <p className="text-[9px] font-extrabold text-amber-700 mb-1">🔒 Akun Terkunci</p>
-                <p className="text-[8px] text-amber-600 font-semibold leading-relaxed">
+              <div className="bg-amber-500/100/100/100/100/100/10 border border-amber-200 rounded-lg p-2">
+                <p className="text-[9px] font-extrabold text-amber-400 mb-1">🔒 Akun Terkunci</p>
+                <p className="text-[8px] text-amber-400 font-semibold leading-relaxed">
                   Login gagal {selectedUser.loginAttempts}x. Akun dikunci otomatis.
                 </p>
                 <button onClick={handleUnlockAccount} disabled={loading}
-                  className="mt-1.5 w-full py-1.5 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
+                  className="mt-1.5 w-full py-1.5 bg-amber-500/100/100/100/100/100/100 hover:bg-amber-600 disabled:bg-amber-400 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
                   {loading ? <><Spinner /> Membuka...</> : '🔓 Buka Kunci Akun'}
                 </button>
               </div>
@@ -725,12 +725,12 @@ function ModerationCardContent({
             <div className="flex flex-col gap-2">
               {selectedUser.isBanned ? (
                 <button onClick={() => handleAction('UNBAN')} disabled={loading}
-                  className="w-full py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500 text-white text-[10px] font-bold rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition-all border-none">
+                  className="w-full py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500/100/100/100/100/100/100 text-white text-[10px] font-bold rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition-all border-none">
                   {loading ? <><Spinner /> Memproses...</> : 'Buka Blokir Akun'}
                 </button>
               ) : (
                 <button onClick={() => handleAction('BAN')} disabled={loading}
-                  className="w-full py-1.5 bg-red-600 hover:bg-red-700 disabled:bg-red-500 text-white text-[10px] font-bold rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition-all border-none">
+                  className="w-full py-1.5 bg-red-600 hover:bg-red-700 disabled:bg-red-500/100/100/100/100/100/100 text-white text-[10px] font-bold rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition-all border-none">
                   {loading ? <><Spinner /> Memblokir...</> : 'Blokir Akun Pengguna'}
                 </button>
               )}
@@ -743,18 +743,18 @@ function ModerationCardContent({
           <div className="tab-content flex flex-col gap-2.5">
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-extrabold text-gray-400 uppercase tracking-wide select-none">Peran Akun</label>
+                <label className="text-[9px] font-extrabold text-slate-500 uppercase tracking-wide select-none">Peran Akun</label>
                 <select value={userRole} onChange={(e) => setUserRole(e.target.value)} disabled={loading}
-                  className="w-full p-1.5 bg-slate-100 text-slate-800 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
+                  className="w-full p-1.5 bg-slate-700 text-slate-200 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
                   <option value="USER">User / Member Biasa</option>
                   <option value="ADMIN">Administrator</option>
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="flex flex-col gap-0.5">
-                  <label className="text-[8px] font-extrabold text-gray-400 uppercase tracking-wide select-none">Rep Worker</label>
+                  <label className="text-[8px] font-extrabold text-slate-500 uppercase tracking-wide select-none">Rep Worker</label>
                   <select value={workRep} onChange={(e) => setWorkRep(e.target.value)} disabled={loading}
-                    className="w-full p-1.5 bg-slate-100 text-slate-800 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
+                    className="w-full p-1.5 bg-slate-700 text-slate-200 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
                     <option value="NEWBIE">Pemula</option>
                     <option value="ACTIVE">Aktif</option>
                     <option value="PROFESSIONAL">Pro</option>
@@ -762,9 +762,9 @@ function ModerationCardContent({
                   </select>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <label className="text-[8px] font-extrabold text-gray-400 uppercase tracking-wide select-none">Rep Adv</label>
+                  <label className="text-[8px] font-extrabold text-slate-500 uppercase tracking-wide select-none">Rep Adv</label>
                   <select value={advRep} onChange={(e) => setAdvRep(e.target.value)} disabled={loading}
-                    className="w-full p-1.5 bg-slate-100 text-slate-800 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
+                    className="w-full p-1.5 bg-slate-700 text-slate-200 rounded-lg text-[10px] font-semibold focus:outline-none cursor-pointer border-none disabled:opacity-60">
                     <option value="EXCELLENT">Excel</option>
                     <option value="GOOD">Baik</option>
                     <option value="NORMAL">Normal</option>
@@ -774,7 +774,7 @@ function ModerationCardContent({
               </div>
             </div>
             <button onClick={() => handleAction('REPUTATION')} disabled={loading}
-              className="w-full py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
+              className="w-full py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500/100/100/100/100/100/100 text-white text-[10px] font-bold rounded-lg cursor-pointer transition-all border-none flex items-center justify-center gap-1.5">
               {loading ? <><Spinner /> Menyimpan...</> : 'Simpan Perubahan'}
             </button>
           </div>
@@ -783,16 +783,16 @@ function ModerationCardContent({
         {/* BALANCE */}
         {activeTab === 'balance' && (
           <div className="tab-content flex flex-col gap-2.5">
-            <div className="flex justify-between items-center text-[9px] font-extrabold select-none bg-slate-50 p-1.5 rounded-lg">
-              <span className="text-gray-400">Saldo saat ini:</span>
-              <span className="text-emerald-600">{formatCurrency(selectedUser.balance)}</span>
+            <div className="flex justify-between items-center text-[9px] font-extrabold select-none bg-slate-900 p-1.5 rounded-lg">
+              <span className="text-slate-500">Saldo saat ini:</span>
+              <span className="text-emerald-400">{formatCurrency(selectedUser.balance)}</span>
             </div>
             
             <div className="flex flex-col gap-1.5">
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-bold text-gray-400">Nominal Tambah Saldo</label>
+                <label className="text-[9px] font-bold text-slate-500">Nominal Tambah Saldo</label>
                 <div className="relative">
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-gray-400 select-none">$</span>
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-500 select-none">$</span>
                   <input 
                     type="number" 
                     step="0.01"
@@ -800,25 +800,25 @@ function ModerationCardContent({
                     value={addBalanceAmount}
                     onChange={(e) => setAddBalanceAmount(e.target.value)} 
                     disabled={loading}
-                    className="w-full pl-5 pr-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60" 
+                    className="w-full pl-5 pr-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60" 
                   />
                 </div>
               </div>
               
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-bold text-gray-400">Keterangan / Alasan</label>
+                <label className="text-[9px] font-bold text-slate-500">Keterangan / Alasan</label>
                 <input 
                   type="text" 
                   placeholder="Contoh: Bonus pengerjaan" 
                   value={addBalanceReason}
                   onChange={(e) => setAddBalanceReason(e.target.value)} 
                   disabled={loading}
-                  className="w-full px-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60" 
+                  className="w-full px-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60" 
                 />
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <label className="text-[9px] font-bold text-gray-400">Kode OTP Keamanan</label>
+                <label className="text-[9px] font-bold text-slate-500">Kode OTP Keamanan</label>
                 <div className="flex gap-1.5">
                   <input 
                     type="text" 
@@ -827,13 +827,13 @@ function ModerationCardContent({
                     value={addBalanceOtp}
                     onChange={(e) => setAddBalanceOtp(e.target.value)} 
                     disabled={loading}
-                    className="flex-1 px-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60 text-center tracking-[2px] font-extrabold" 
+                    className="flex-1 px-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60 text-center tracking-[2px] font-extrabold" 
                   />
                   <button
                     type="button"
                     onClick={handleSendOtp}
                     disabled={loading || sendingOtp || otpCooldown > 0}
-                    className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 text-white disabled:text-gray-400 font-bold text-[9px] transition-all shrink-0 border-none cursor-pointer flex items-center justify-center min-w-[75px]"
+                    className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 text-white disabled:text-slate-500 font-bold text-[9px] transition-all shrink-0 border-none cursor-pointer flex items-center justify-center min-w-[75px]"
                   >
                     {sendingOtp ? (
                       <Spinner />
@@ -861,14 +861,14 @@ function ModerationCardContent({
         {activeTab === 'password' && (
           <div className="tab-content flex flex-col gap-2.5">
             <div className="flex flex-col gap-1">
-              <span className="text-[9px] font-bold text-gray-400 select-none">Password Baru</span>
+              <span className="text-[9px] font-bold text-slate-500 select-none">Password Baru</span>
               <input 
                 type="text" 
                 placeholder="Minimal 8 karakter..." 
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)} 
                 disabled={loading}
-                className="w-full px-2 py-1.5 bg-slate-100 text-slate-800 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-50 text-[10px] transition-all border-none disabled:opacity-60" 
+                className="w-full px-2 py-1.5 bg-slate-700 text-slate-200 placeholder-gray-400 rounded-lg focus:outline-none focus:bg-slate-900 text-[10px] transition-all border-none disabled:opacity-60" 
               />
             </div>
             <button 

@@ -326,10 +326,10 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
     if (!showChat) return null
 
     return (
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col h-[320px]">
+      <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm flex flex-col h-[320px]">
         <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 shrink-0 flex items-center justify-between">
           <span>Chat Pemain</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/100/100/100/100/100/100 animate-ping" />
         </h3>
 
         {/* Messages list */}
@@ -350,10 +350,10 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
                     {chat.senderName}
                   </span>
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3 py-1.5 text-[11px] shadow-sm leading-relaxed break-words ${
+                    className={`max-w-[85%] rounded-lg px-3 py-1.5 text-[11px] shadow-sm leading-relaxed break-words ${
                       isSelf
                         ? "bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-tr-none"
-                        : "bg-slate-100 text-slate-700 rounded-tl-none"
+                        : "bg-slate-700 text-slate-300 rounded-tl-none"
                     }`}
                   >
                     {chat.message}
@@ -379,12 +379,12 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
             placeholder="Ketik pesan..."
             disabled={sendingChat}
             maxLength={200}
-            className="flex-1 px-3 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 disabled:opacity-60 transition-colors"
+            className="flex-1 px-3 py-1.5 text-[11px] bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:border-emerald-500 disabled:opacity-60 transition-colors"
           />
           <button
             type="submit"
             disabled={sendingChat || !chatMessage.trim()}
-            className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold text-[11px] rounded-xl shadow-sm transition-all cursor-pointer border-none flex items-center justify-center"
+            className="px-3 py-1.5 bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold text-[11px] rounded-lg shadow-sm transition-all cursor-pointer border-none flex items-center justify-center"
           >
             Kirim
           </button>
@@ -752,9 +752,9 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
     return (
       <div 
-        className={`relative flex items-center justify-center mx-auto rounded-xl border-2 border-slate-700 bg-gradient-to-br from-white to-slate-100 shadow-[inset_0_2px_4px_rgba(255,255,255,0.8),0_4px_6px_rgba(0,0,0,0.1)] transition-all select-none p-1.5 ${
+        className={`relative flex items-center justify-center mx-auto rounded-lg border-2 border-slate-700 bg-gradient-to-br from-white to-slate-100 shadow-[inset_0_2px_4px_rgba(255,255,255,0.8),0_4px_6px_rgba(0,0,0,0.1)] transition-all select-none p-1.5 ${
           isRolling 
-            ? "animate-dice-shake border-emerald-500 bg-emerald-50" 
+            ? "animate-dice-shake border-emerald-500 bg-emerald-500/100/100/100/100/100/10" 
             : "hover:scale-105"
         }`} 
         style={{ 
@@ -770,7 +770,7 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
             <div key={idx} className="flex items-center justify-center">
               {pips.includes(idx) ? (
                 <div 
-                  className={`rounded-full bg-slate-800 shadow-inner transition-colors duration-200 ${
+                  className={`rounded-full bg-slate-900 shadow-inner transition-colors duration-200 ${
                     isRolling ? "bg-emerald-600" : ""
                   }`} 
                   style={{ 
@@ -805,28 +805,28 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
       <div className="mb-4">
         <Link
           href="/dashboard/game/ulartangga"
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-600 no-underline transition-colors"
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-400 no-underline transition-colors"
         >
           <ArrowLeft size={13} />
           Kembali ke Lobby
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* ── BOARD COLUMN ── */}
         <div className="lg:col-span-2 space-y-4">
           {/* Status bar */}
-          <div className="bg-white border border-slate-200 rounded-2xl px-5 py-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-slate-900 border border-white/5 rounded-lg px-5 py-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+              <div className="w-9 h-9 rounded-lg bg-emerald-500/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                 <Smartphone size={18} />
               </div>
               <div>
-                <p className="text-[13px] font-bold text-slate-800">
+                <p className="text-[13px] font-bold text-slate-200">
                   Taruhan: {formatCurrency(parseFloat(match.wagerAmount))}
                 </p>
                 <p className="text-[10px] text-slate-400 mt-0.5">
-                  Pot: <span className="text-emerald-600 font-semibold">{formatCurrency(parseFloat(match.wagerAmount) * 2 * 0.9)}</span>
+                  Pot: <span className="text-emerald-400 font-semibold">{formatCurrency(parseFloat(match.wagerAmount) * 2 * 0.9)}</span>
                   <span className="ml-1 text-slate-300">(komisi 10%)</span>
                 </p>
               </div>
@@ -837,17 +837,17 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
                 Papan acak
               </span>
               {match.status === "WAITING" && (
-                <span className="text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full uppercase tracking-wider animate-pulse">
+                <span className="text-[9px] font-bold text-amber-400 bg-amber-500/100/100/100/100/100/10 border border-amber-200 px-2.5 py-1 rounded-full uppercase tracking-wider animate-pulse">
                   Menunggu Lawan
                 </span>
               )}
               {match.status === "PLAYING" && (
-                <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/100/100/100/100/100/10 border border-emerald-200 px-2.5 py-1 rounded-full uppercase tracking-wider">
                   Sedang Berlangsung
                 </span>
               )}
               {match.status === "FINISHED" && (
-                <span className="text-[9px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-[9px] font-bold text-slate-500 bg-slate-700 border border-white/5 px-2.5 py-1 rounded-full uppercase tracking-wider">
                   Selesai
                 </span>
               )}
@@ -861,7 +861,7 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
             Pawn positions are computed as multiples of 10%, which would be wrong
             if any padding or inter-cell gap shifted the grid origin.
           */}
-          <div className="relative aspect-square w-full lg:max-w-[500px] lg:mx-auto border-2 border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <div className="relative aspect-square w-full lg:max-w-[500px] lg:mx-auto border-2 border-white/5 rounded-lg overflow-hidden shadow-sm">
             {/* Cell grid — absolute inset-0, no gap, so every cell = exactly 10% */}
             <div className="absolute inset-0 grid grid-cols-10 grid-rows-10">
               {cells.map((cell) => {
@@ -870,15 +870,15 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
                 const hasLadder = isLadderBottom(cell)
                 const hasSnake  = isSnakeHead(cell)
 
-                let bg = cell % 2 === 0 ? "bg-slate-50" : "bg-white"
+                let bg = cell % 2 === 0 ? "bg-slate-900" : "bg-slate-900"
                 let textColor = "text-slate-400"
                 // Use box-shadow border trick to avoid layout shifts
                 let extra = "shadow-[inset_0_0_0_0.5px_rgba(226,232,240,1)]"
 
-                if (isStart)  { bg = "bg-emerald-50";  textColor = "text-emerald-600"; extra = "shadow-[inset_0_0_0_0.5px_rgba(167,243,208,1)]" }
-                if (isFinish) { bg = "bg-amber-50";    textColor = "text-amber-600";   extra = "shadow-[inset_0_0_0_0.5px_rgba(252,211,77,1)]" }
-                if (hasLadder && !isStart && !isFinish) { bg = "bg-emerald-50/70"; textColor = "text-emerald-500" }
-                if (hasSnake  && !isStart && !isFinish) { bg = "bg-red-50/70";     textColor = "text-red-400" }
+                if (isStart)  { bg = "bg-emerald-500/100/100/100/100/100/10";  textColor = "text-emerald-400"; extra = "shadow-[inset_0_0_0_0.5px_rgba(167,243,208,1)]" }
+                if (isFinish) { bg = "bg-amber-500/100/100/100/100/100/10";    textColor = "text-amber-400";   extra = "shadow-[inset_0_0_0_0.5px_rgba(252,211,77,1)]" }
+                if (hasLadder && !isStart && !isFinish) { bg = "bg-emerald-500/100/100/100/100/100/10/70"; textColor = "text-emerald-500" }
+                if (hasSnake  && !isStart && !isFinish) { bg = "bg-red-500/100/100/100/100/100/10/70";     textColor = "text-red-400" }
 
                 return (
                   <div
@@ -960,11 +960,11 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
         {/* Mobile Controller Card (directly below board, visible on mobile/tablet) */}
         {match.status === "PLAYING" && (
-          <div className="block lg:hidden bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div className="block lg:hidden bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm space-y-3">
             <div className="flex items-center gap-4">
               {/* Left Side: 3D Dice */}
               <div 
-                className="shrink-0 flex items-center justify-center p-2 bg-slate-50 border border-slate-100 rounded-xl" 
+                className="shrink-0 flex items-center justify-center p-2 bg-slate-900 border border-white/5 rounded-lg" 
                 style={{ 
                   width: "76px", 
                   height: "76px", 
@@ -979,11 +979,11 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
               <div className="flex-1 min-w-0">
                 {isCurrentTurn ? (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] text-emerald-600 font-bold">Giliran Anda</p>
+                    <p className="text-[11px] text-emerald-400 font-bold">Giliran Anda</p>
                     <button
                       onClick={handleRollDice}
                       disabled={rolling || botRolling}
-                      className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white font-bold text-[13px] rounded-xl shadow-sm transition-all cursor-pointer border-none uppercase tracking-wide flex items-center justify-center gap-1.5"
+                      className="w-full py-2.5 bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 disabled:opacity-60 text-white font-bold text-[13px] rounded-lg shadow-sm transition-all cursor-pointer border-none uppercase tracking-wide flex items-center justify-center gap-1.5"
                     >
                       {rolling ? "Mengocok..." : "Lempar Dadu"}
                     </button>
@@ -991,14 +991,14 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
                 ) : botRolling ? (
                   <div className="space-y-1.5">
                     <p className="text-[11px] text-blue-500 font-bold animate-pulse">Bot sedang mengocok...</p>
-                    <div className="w-full py-2 bg-blue-50 border border-blue-100 text-blue-400 text-center font-semibold text-[11px] rounded-xl">
+                    <div className="w-full py-2 bg-blue-500/100/100/100/100/100/10 border border-blue-500/20 text-blue-400 text-center font-semibold text-[11px] rounded-lg">
                       Tunggu giliran Anda
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-1.5">
                     <p className="text-[11px] text-slate-400 font-semibold">Menunggu giliran</p>
-                    <div className="w-full py-2 bg-slate-50 border border-slate-100 text-slate-400 text-center font-semibold text-[11px] rounded-xl truncate">
+                    <div className="w-full py-2 bg-slate-900 border border-white/5 text-slate-400 text-center font-semibold text-[11px] rounded-lg truncate">
                       {opponent?.name} sedang bermain
                     </div>
                   </div>
@@ -1006,9 +1006,9 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+            <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
               <span className="text-slate-400">
-                Dadu terakhir: <span className="font-bold text-slate-700">{fakeDice}</span>
+                Dadu terakhir: <span className="font-bold text-slate-300">{fakeDice}</span>
               </span>
               <button
                 onClick={handleForfeit}
@@ -1028,18 +1028,18 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
         {/* ── SIDEBAR ── */}
         <div className="lg:col-span-1 space-y-4">
           {/* Player status card */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm space-y-3">
             <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Status Pemain</h3>
 
             {/* P1 */}
-            <div className={`flex items-center gap-2.5 p-2.5 rounded-xl transition-all ${
+            <div className={`flex items-center gap-2.5 p-2.5 rounded-lg transition-all ${
               match.currentTurnId === match.creatorId && match.status === "PLAYING"
-                ? "bg-red-50 border border-red-200"
-                : "bg-slate-50 border border-slate-100"
+                ? "bg-red-500/100/100/100/100/100/10 border border-red-200"
+                : "bg-slate-900 border border-white/5"
             }`}>
-              <div className="w-6 h-6 rounded-full bg-red-100 border border-red-200 text-red-600 flex items-center justify-center text-[9px] font-black shrink-0">P1</div>
+              <div className="w-6 h-6 rounded-full bg-red-500/100/100/100/100/100/15 border border-red-200 text-red-400 flex items-center justify-center text-[9px] font-black shrink-0">P1</div>
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold text-slate-700 truncate">{match.creator.name}</p>
+                <p className="text-[11px] font-bold text-slate-300 truncate">{match.creator.name}</p>
                 <p className="text-[9px] text-slate-400">Petak <span className="font-bold text-slate-600">{match.creatorPos}</span></p>
               </div>
               {match.currentTurnId === match.creatorId && match.status === "PLAYING" && (
@@ -1048,15 +1048,15 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
             </div>
 
             {/* P2 */}
-            <div className={`flex items-center gap-2.5 p-2.5 rounded-xl transition-all ${
+            <div className={`flex items-center gap-2.5 p-2.5 rounded-lg transition-all ${
               match.currentTurnId === match.joinerId && match.status === "PLAYING"
-                ? "bg-blue-50 border border-blue-200"
-                : "bg-slate-50 border border-slate-100"
+                ? "bg-blue-500/100/100/100/100/100/10 border border-blue-200"
+                : "bg-slate-900 border border-white/5"
             }`}>
-              <div className="w-6 h-6 rounded-full bg-blue-100 border border-blue-200 text-blue-600 flex items-center justify-center text-[9px] font-black shrink-0">P2</div>
+              <div className="w-6 h-6 rounded-full bg-blue-500/100/100/100/100/100/15 border border-blue-200 text-blue-400 flex items-center justify-center text-[9px] font-black shrink-0">P2</div>
               {match.joiner ? (
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold text-slate-700 truncate">{match.joiner.name}</p>
+                  <p className="text-[11px] font-bold text-slate-300 truncate">{match.joiner.name}</p>
                   <p className="text-[9px] text-slate-400">Petak <span className="font-bold text-slate-600">{match.joinerPos}</span></p>
                 </div>
               ) : (
@@ -1070,13 +1070,13 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
           {/* Waiting card */}
           {match.status === "WAITING" && match.creatorId === currentUserId && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3 text-center">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm space-y-3 text-center">
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 Tantangan aktif di lobby. Menunggu member lain bergabung dan mengunci taruhan.
               </p>
               <button
                 onClick={handleCancel}
-                className="w-full py-2 bg-slate-50 hover:bg-red-50 hover:text-red-600 border border-slate-200 hover:border-red-200 text-slate-500 font-bold text-[11px] rounded-xl transition-all cursor-pointer"
+                className="w-full py-2 bg-slate-900 hover:bg-red-500/100/100/100/100/100/100/100/100/100/100/100/10 hover:text-red-400 border border-white/5 hover:border-red-200 text-slate-500 font-bold text-[11px] rounded-lg transition-all cursor-pointer"
               >
                 Batalkan Tantangan
               </button>
@@ -1085,7 +1085,7 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
           {/* Dice / roll card */}
           {match.status === "PLAYING" && (
-            <div className="hidden lg:block bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <div className="hidden lg:block bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm space-y-3">
               <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">Lempar Dadu</h3>
 
               <div className="flex justify-center py-2">
@@ -1094,11 +1094,11 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
               {isCurrentTurn ? (
                 <div className="space-y-2">
-                  <p className="text-[10px] text-emerald-600 font-semibold text-center">Giliran Anda</p>
+                  <p className="text-[10px] text-emerald-400 font-semibold text-center">Giliran Anda</p>
                   <button
                     onClick={handleRollDice}
                     disabled={rolling || botRolling}
-                    className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white font-bold text-[12px] rounded-xl shadow-sm transition-all cursor-pointer border-none uppercase tracking-wide"
+                    className="w-full py-2.5 bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 disabled:opacity-60 text-white font-bold text-[12px] rounded-lg shadow-sm transition-all cursor-pointer border-none uppercase tracking-wide"
                   >
                     {rolling ? "Mengocok..." : "Lempar Dadu"}
                   </button>
@@ -1106,23 +1106,23 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
               ) : botRolling ? (
                 <div className="text-center space-y-1.5">
                   <p className="text-[10px] text-blue-500 font-semibold animate-pulse">Bot sedang mengocok...</p>
-                  <div className="w-full py-2 bg-blue-50 border border-blue-100 text-blue-400 font-semibold text-[10px] rounded-xl">
+                  <div className="w-full py-2 bg-blue-500/100/100/100/100/100/10 border border-blue-500/20 text-blue-400 font-semibold text-[10px] rounded-lg">
                     Tunggu giliran Anda berikutnya
                   </div>
                 </div>
               ) : (
                 <div className="text-center space-y-1.5">
                   <p className="text-[10px] text-slate-400 font-semibold">Menunggu giliran</p>
-                  <div className="w-full py-2 bg-slate-50 border border-slate-100 text-slate-400 font-semibold text-[10px] rounded-xl">
+                  <div className="w-full py-2 bg-slate-900 border border-white/5 text-slate-400 font-semibold text-[10px] rounded-lg">
                     {opponent?.name} sedang bermain
                   </div>
                 </div>
               )}
 
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-2 border-t border-white/5">
                 <button
                   onClick={handleForfeit}
-                  className="w-full py-2 bg-slate-50 hover:bg-red-50 hover:text-red-600 border border-slate-200 hover:border-red-200 text-slate-500 font-bold text-[11px] rounded-xl transition-all cursor-pointer"
+                  className="w-full py-2 bg-slate-900 hover:bg-red-500/100/100/100/100/100/100/100/100/100/100/100/10 hover:text-red-400 border border-white/5 hover:border-red-200 text-slate-500 font-bold text-[11px] rounded-lg transition-all cursor-pointer"
                 >
                   Menyerah
                 </button>
@@ -1132,19 +1132,19 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
           {/* Finished card */}
           {match.status === "FINISHED" && (
-            <div className="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm space-y-3 text-center">
-              <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-500 mx-auto">
+            <div className="bg-slate-900 border border-amber-200 rounded-lg p-4 shadow-sm space-y-3 text-center">
+              <div className="w-12 h-12 rounded-full bg-amber-500/100/100/100/100/100/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mx-auto">
                 <Trophy size={22} />
               </div>
               <div>
-                <p className="text-[12px] font-bold text-slate-700">Pertandingan Selesai</p>
+                <p className="text-[12px] font-bold text-slate-300">Pertandingan Selesai</p>
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Juara: <span className="font-bold text-slate-800">{match.winner?.name}</span>
+                  Juara: <span className="font-bold text-slate-200">{match.winner?.name}</span>
                 </p>
               </div>
               <Link
                 href="/dashboard/game/ulartangga"
-                className="block w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] rounded-xl transition-all text-center no-underline shadow-sm uppercase tracking-wide"
+                className="block w-full py-2.5 bg-amber-500/100/100/100/100/100/100 hover:bg-amber-600 text-white font-bold text-[11px] rounded-lg transition-all text-center no-underline shadow-sm uppercase tracking-wide"
               >
                 Kembali ke Lobby
               </Link>
@@ -1158,7 +1158,7 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
 
           {/* Move log */}
           {match.status !== "WAITING" && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm space-y-2">
               <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Log Pergerakan</h3>
               <div className="max-h-[160px] overflow-y-auto space-y-1.5 pr-1">
                 {logs.length === 0 ? (
@@ -1167,14 +1167,14 @@ export default function UlarTanggaPlay({ params }: { params: Promise<{ id: strin
                   logs.map((log: { userId: string; message: string }, index: number) => {
                     const isSelf = log.userId === currentUserId
                     const isP2   = match.joinerId === log.userId
-                    const nameColor = isSelf ? "text-red-500" : isP2 ? "text-blue-500" : "text-emerald-600"
+                    const nameColor = isSelf ? "text-red-500" : isP2 ? "text-blue-500" : "text-emerald-400"
                     const name = isSelf
                       ? "Anda"
                       : match.creatorId === log.userId
                       ? match.creator.name
                       : match.joiner?.name
                     return (
-                      <div key={index} className="text-[9.5px] leading-relaxed flex gap-1.5 pb-1.5 border-b border-slate-50 last:border-0">
+                      <div key={index} className="text-[9.5px] leading-relaxed flex gap-1.5 pb-1.5 border-b border-white/5 last:border-0">
                         <span className={`font-bold shrink-0 ${nameColor}`}>[{name}]</span>
                         <span className="text-slate-500">{log.message}</span>
                       </div>

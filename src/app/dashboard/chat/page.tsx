@@ -266,7 +266,7 @@ export default function ChatPage() {
   return (
     <div 
       style={{ height: viewportHeight }}
-      className="fixed top-0 left-0 w-full bg-[#f8fafc] z-[9999] flex flex-col overflow-hidden"
+      className="fixed top-0 left-0 w-full bg-slate-900 z-[9999] flex flex-col overflow-hidden"
     >
       {/* Header ala WhatsApp */}
       <div className="px-4 py-3 bg-emerald-600 flex justify-between items-center select-none text-white shadow-sm shrink-0">
@@ -274,7 +274,7 @@ export default function ChatPage() {
           {/* Tombol Kembali */}
           <button 
             onClick={() => router.push("/dashboard")} 
-            className="p-1.5 hover:bg-white/10 rounded-full transition-colors text-white border-none cursor-pointer flex items-center justify-center shrink-0"
+            className="p-1.5 hover:bg-slate-700/10 rounded-full transition-colors text-white border-none cursor-pointer flex items-center justify-center shrink-0"
             title="Kembali ke Dashboard"
           >
             <ArrowLeft size={18} strokeWidth={2.5} />
@@ -297,7 +297,7 @@ export default function ChatPage() {
       <div className="relative w-full z-[100] h-0 shrink-0">
         {pullDistance > 0 && (
           <div 
-            className="absolute top-3 left-1/2 -translate-x-1/2 bg-white text-emerald-600 shadow-md border border-slate-200/50 rounded-full px-3 py-1.5 flex items-center gap-1.5 text-[10px] font-bold select-none pointer-events-none transition-all duration-75"
+            className="absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-emerald-400 shadow-md border border-white/5 rounded-full px-3 py-1.5 flex items-center gap-1.5 text-[10px] font-bold select-none pointer-events-none transition-all duration-75"
             style={{ 
               transform: `translate(-50%, ${pullDistance * 0.4}px) scale(${Math.min(0.75 + pullDistance / 180, 1)})`,
               opacity: Math.min(pullDistance / 45, 1)
@@ -320,7 +320,7 @@ export default function ChatPage() {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-[#f8fafc] relative transition-transform duration-75 origin-top"
+        className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-slate-900 relative transition-transform duration-75 origin-top"
         style={{ 
           transform: pullDistance > 0 ? `translateY(${pullDistance}px)` : 'none'
         }}
@@ -328,12 +328,12 @@ export default function ChatPage() {
         {loading ? (
           <div className="flex flex-col gap-3 py-10 select-none">
             {Array(3).fill(0).map((_, i) => (
-              <div key={i} className="skeleton h-14 rounded-2xl bg-slate-100"></div>
+              <div key={i} className="skeleton h-14 rounded-lg bg-slate-700"></div>
             ))}
           </div>
         ) : messages.length === 0 ? (
           <div className="py-20 text-center select-none">
-            <p className="text-xs text-gray-400 font-semibold">Belum ada pesan. Mulai obrolan pertama!</p>
+            <p className="text-xs text-slate-500 font-semibold">Belum ada pesan. Mulai obrolan pertama!</p>
           </div>
         ) : (
           messages.map((m) => {
@@ -350,7 +350,7 @@ export default function ChatPage() {
                   <img 
                     src={m.avatar} 
                     alt={m.userName} 
-                    className="w-7 h-7 rounded-full border border-slate-200/50 object-cover shrink-0 select-none mt-1 cursor-pointer hover:opacity-80 transition-opacity"
+                    className="w-7 h-7 rounded-full border border-white/5 object-cover shrink-0 select-none mt-1 cursor-pointer hover:opacity-80 transition-opacity"
                     onClick={() => setZoomImageUrl(m.avatar)}
                   />
                 )}
@@ -360,11 +360,11 @@ export default function ChatPage() {
                   {/* Header: Name and Role Badge */}
                   {!isSelf && (
                     <div className="flex items-center gap-1.5 text-[9px] justify-start px-1">
-                      <span className="font-extrabold text-slate-700">{m.userName}</span>
+                      <span className="font-extrabold text-slate-300">{m.userName}</span>
                       <span className={`px-1 py-0.2 rounded text-[7px] font-black tracking-wider flex items-center gap-0.5 uppercase ${
                         m.userRole === "ADMIN" 
-                          ? 'bg-red-50 text-red-500' 
-                          : 'bg-slate-100 text-emerald-600'
+                          ? 'bg-red-500/100/100/100/100/100/10 text-red-500' 
+                          : 'bg-slate-700 text-emerald-400'
                       }`}>
                         {m.userRole === "ADMIN" && <Shield size={6} />}
                         {m.userRole === "ADMIN" ? 'Admin' : 'Member'}
@@ -374,10 +374,10 @@ export default function ChatPage() {
 
                   {/* Chat Bubble */}
                   <div 
-                    className={`rounded-2xl p-2.5 px-3.5 text-xs leading-relaxed flex flex-col shadow-sm border transition-all ${
+                    className={`rounded-lg p-2.5 px-3.5 text-xs leading-relaxed flex flex-col shadow-sm border transition-all ${
                       isSelf 
                         ? 'bg-emerald-600 text-white border-none rounded-tr-none' 
-                        : 'bg-white text-gray-800 border-slate-200/50 rounded-tl-none'
+                        : 'bg-slate-900 text-slate-200 border-white/5 rounded-tl-none'
                     } ${session?.user?.role === "ADMIN" ? "cursor-pointer select-none active:scale-[0.98]" : ""}`}
                     onTouchStart={() => handlePressStart(m.id)}
                     onTouchEnd={handlePressEnd}
@@ -388,7 +388,7 @@ export default function ChatPage() {
                   >
                     <div className="break-words font-medium text-[12.5px]">{m.text}</div>
                     <div className={`text-[8px] text-right mt-1 font-bold ${
-                      isSelf ? 'text-slate-200' : 'text-gray-400'
+                      isSelf ? 'text-slate-200' : 'text-slate-500'
                     }`}>
                       {formatTime(m.createdAt)}
                     </div>
@@ -401,10 +401,10 @@ export default function ChatPage() {
       </div>
 
       {/* Footer Input Form ala WhatsApp */}
-      <form onSubmit={handleSendMessage} className="p-3 bg-white border-t border-slate-200/50 flex items-center gap-2 shrink-0">
+      <form onSubmit={handleSendMessage} className="p-3 bg-slate-900 border-t border-white/5 flex items-center gap-2 shrink-0">
         <input 
           type="text" 
-          className="flex-1 px-4 py-2.5 bg-[#f8fafc] text-gray-800 placeholder-gray-400 border border-slate-200/50 rounded-full focus:outline-none focus:ring-1 focus:ring-emerald-500 text-xs h-10 transition-all font-medium"
+          className="flex-1 px-4 py-2.5 bg-slate-900 text-slate-200 placeholder-gray-400 border border-white/5 rounded-full focus:outline-none focus:ring-1 focus:ring-emerald-500 text-xs h-10 transition-all font-medium"
           placeholder="Ketik pesan..." 
           value={typedMessage}
           onChange={(e) => setTypedMessage(e.target.value)}
@@ -420,8 +420,8 @@ export default function ChatPage() {
       {/* Delete Confirmation Modal (Admin Only) */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[10005] animate-fade-in px-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-100 flex flex-col gap-4">
-            <h3 className="text-sm font-black text-slate-900 tracking-tight">Hapus Pesan untuk Semua?</h3>
+          <div className="bg-slate-900 rounded-lg p-4 max-w-sm w-full shadow-2xl border border-white/5 flex flex-col gap-4">
+            <h3 className="text-sm font-black text-slate-100 tracking-tight">Hapus Pesan untuk Semua?</h3>
             <p className="text-xs text-slate-500 font-semibold leading-relaxed">
               Tindakan ini akan menghapus pesan ini secara permanen dari riwayat chat obrolan global untuk semua anggota.
             </p>
@@ -432,14 +432,14 @@ export default function ChatPage() {
                   setShowDeleteModal(false)
                   setSelectedMessageId(null)
                 }}
-                className="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 rounded-xl transition-colors border-none cursor-pointer bg-transparent animate-pulse-slow"
+                className="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-900 rounded-lg transition-colors border-none cursor-pointer bg-transparent animate-pulse-slow"
               >
                 Batal
               </button>
               <button 
                 type="button" 
                 onClick={handleDeleteMessage}
-                className="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors border-none cursor-pointer shadow-sm"
+                className="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors border-none cursor-pointer shadow-sm"
               >
                 Hapus untuk Semua
               </button>
@@ -456,14 +456,14 @@ export default function ChatPage() {
         >
           <button 
             onClick={() => setZoomImageUrl(null)}
-            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors border-none cursor-pointer flex items-center justify-center"
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-slate-700/20 text-white rounded-full transition-colors border-none cursor-pointer flex items-center justify-center"
           >
             <X size={20} />
           </button>
           <img 
             src={zoomImageUrl} 
             alt="Profile Zoom" 
-            className="max-w-[90%] max-h-[85%] rounded-3xl shadow-2xl border border-white/10 object-contain transition-all duration-300 ease-out scale-100 hover:scale-105"
+            className="max-w-[90%] max-h-[85%] rounded-lg shadow-2xl border border-white/5 object-contain transition-all duration-300 ease-out scale-100 hover:scale-105"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

@@ -107,7 +107,7 @@ function NavGroup({
   return (
     <div className="flex flex-col gap-0.5">
       {!isCollapsed && (
-        <div className="text-[9px] font-extrabold tracking-widest text-emerald-800/40 uppercase pt-4 pb-1.5 px-3">
+        <div className="text-[9px] font-extrabold tracking-widest text-emerald-300/40 uppercase pt-4 pb-1.5 px-3">
           {title}
         </div>
       )}
@@ -130,11 +130,11 @@ function NavGroup({
             href={item.href}
             onClick={onLinkClick}
             className={cn(
-              "flex items-center rounded-xl font-semibold text-[13px] transition-all cursor-pointer group relative",
+              "flex items-center rounded-lg font-semibold text-[13px] transition-all cursor-pointer group relative",
               isCollapsed ? "justify-center p-2.5 mx-1" : "p-2.5 px-3 gap-3",
               active 
-                ? "bg-emerald-50 text-emerald-600 font-bold border border-emerald-100/30" 
-                : "text-gray-500 hover:bg-emerald-50/40 hover:text-emerald-600"
+                ? "bg-emerald-500/100/100/100/100/100/10 text-emerald-400 font-bold border border-emerald-500/15" 
+                : "text-slate-400 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/40 hover:text-emerald-400"
             )}
           >
             <Icon 
@@ -142,16 +142,16 @@ function NavGroup({
               strokeWidth={active ? 2.5 : 1.8} 
               className={cn(
                 "shrink-0 transition-colors",
-                active ? "text-emerald-600" : "text-gray-400 group-hover:text-emerald-600"
+                active ? "text-emerald-400" : "text-slate-500 group-hover:text-emerald-400"
               )} 
             />
             {!isCollapsed && <span>{item.label}</span>}
             
             {badgeCount > 0 && (
               isCollapsed ? (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 border border-white animate-pulse" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500/100/100/100/100/100/100 border border-white animate-pulse" />
               ) : (
-                <span className="ml-auto w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+                <span className="ml-auto w-2 h-2 rounded-full bg-red-500/100/100/100/100/100/100 animate-pulse shrink-0" />
               )
             )}
           </Link>
@@ -216,7 +216,7 @@ export function Sidebar() {
                     onClick={() => { toast.dismiss(t.id); router.push('/admin/ingress-verification'); }}
                     className="cursor-pointer flex flex-col gap-1 p-1"
                   >
-                    <span className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <span className="font-extrabold text-xs text-slate-100 flex items-center gap-1.5">
                       💳 Top Up Baru Masuk!
                     </span>
                     <span className="text-[10px] text-slate-500 font-semibold leading-relaxed">
@@ -232,7 +232,7 @@ export function Sidebar() {
                     onClick={() => { toast.dismiss(t.id); router.push('/admin/egress-processing'); }}
                     className="cursor-pointer flex flex-col gap-1 p-1"
                   >
-                    <span className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <span className="font-extrabold text-xs text-slate-100 flex items-center gap-1.5">
                       💸 Tarik Dana Baru!
                     </span>
                     <span className="text-[10px] text-slate-500 font-semibold leading-relaxed">
@@ -248,7 +248,7 @@ export function Sidebar() {
                     onClick={() => { toast.dismiss(t.id); router.push('/admin/queue-manager'); }}
                     className="cursor-pointer flex flex-col gap-1 p-1"
                   >
-                    <span className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <span className="font-extrabold text-xs text-slate-100 flex items-center gap-1.5">
                       📝 Tugas Baru Butuh Review!
                     </span>
                     <span className="text-[10px] text-slate-500 font-semibold leading-relaxed">
@@ -264,7 +264,7 @@ export function Sidebar() {
                     onClick={() => { toast.dismiss(t.id); router.push('/admin/ticket-resolution'); }}
                     className="cursor-pointer flex flex-col gap-1 p-1"
                   >
-                    <span className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <span className="font-extrabold text-xs text-slate-100 flex items-center gap-1.5">
                       ⚖️ Banding Baru Diajukan!
                     </span>
                     <span className="text-[10px] text-slate-500 font-semibold leading-relaxed">
@@ -288,7 +288,7 @@ export function Sidebar() {
   }, [userId, router])
 
   const sidebarClasses = cn(
-    "fixed top-14 bottom-0 left-0 bg-white border-r border-emerald-100/40 flex flex-col z-[200] shadow-[4px_0_20px_rgba(16,185,129,0.04)] transition-all duration-200 overflow-y-auto overflow-x-hidden",
+    "fixed top-14 bottom-0 left-0 bg-slate-950 border-r border-white/5 flex flex-col z-[200] shadow-sm transition-all duration-200 overflow-y-auto overflow-x-hidden",
     isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
     isCollapsed ? "md:w-[72px]" : "md:w-[240px]",
     "w-[240px]"
@@ -302,7 +302,7 @@ export function Sidebar() {
           <Link 
             href="/dashboard/profile" 
             className={cn(
-              "flex items-center rounded-xl no-underline transition-all shadow-[0_2px_8px_rgba(16,185,129,0.03)] bg-emerald-50 hover:bg-emerald-100/50",
+              "flex items-center rounded-lg no-underline transition-all shadow-[0_2px_8px_rgba(16,185,129,0.03)] bg-emerald-500/100/100/100/100/100/10 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/15/50",
               isCollapsed ? "p-2.5 justify-center w-9 h-9" : "p-2.5 gap-2.5 w-full"
             )}
             onClick={closeMobile}
@@ -321,8 +321,8 @@ export function Sidebar() {
             {!isCollapsed && (
               <>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[12px] font-bold truncate text-emerald-950">{session.user.name}</div>
-                  <div className="text-[9px] font-semibold text-gray-500 mt-0.5 flex items-center gap-1">
+                  <div className="text-[12px] font-bold truncate text-white">{session.user.name}</div>
+                  <div className="text-[9px] font-semibold text-slate-400 mt-0.5 flex items-center gap-1">
                     {session.user.role === 'ADMIN' ? (
                       'Admin'
                     ) : profile?.isVip ? (
@@ -334,7 +334,7 @@ export function Sidebar() {
                     )}
                   </div>
                 </div>
-                <ChevronRight size={13} className="text-emerald-600 shrink-0" />
+                <ChevronRight size={13} className="text-emerald-400 shrink-0" />
               </>
             )}
           </Link>
@@ -360,16 +360,16 @@ export function Sidebar() {
           </>
         )}
         
-        <div className={cn("h-px bg-emerald-100/50 my-2 mx-1", isCollapsed ? "hidden" : "")} />
+        <div className={cn("h-px bg-emerald-500/100/100/100/100/100/15/50 my-2 mx-1", isCollapsed ? "hidden" : "")} />
         
         <button
           onClick={() => { signOut({ callbackUrl: '/login' }); closeMobile() }}
           className={cn(
-            "flex items-center rounded-xl font-semibold text-[13px] transition-all cursor-pointer text-red-500 hover:bg-red-50 hover:text-red-600 group",
+            "flex items-center rounded-lg font-semibold text-[13px] transition-all cursor-pointer text-red-500 hover:bg-red-500/100/100/100/100/100/100/100/100/100/100/100/10 hover:text-red-400 group",
             isCollapsed ? "justify-center p-2.5 mx-1" : "p-2.5 px-3 gap-3"
           )}
         >
-          <LogOut size={15} strokeWidth={1.8} className="shrink-0 text-red-400 group-hover:text-red-600" />
+          <LogOut size={15} strokeWidth={1.8} className="shrink-0 text-red-400 group-hover:text-red-400" />
           {!isCollapsed && <span>Keluar</span>}
         </button>
       </nav>

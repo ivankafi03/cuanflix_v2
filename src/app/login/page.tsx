@@ -268,8 +268,8 @@ function LoginFormContent() {
     finally { setLoading(false) }
   }
 
-  const inputClass = "w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs h-11 transition-all outline-none border"
-  const inputStyle = { background: '#f8fafc', color: '#0f172a', borderColor: '#e2e8f0', fontSize: '13px' }
+  const inputClass = "w-full pl-10 pr-4 py-2.5 rounded-lg text-xs h-11 transition-all outline-none border"
+  const inputStyle = { background: '#0f172a', color: '#ffffff', borderColor: 'rgba(255,255,255,0.06)', fontSize: '13px' }
   const inputFocusStyle = { outline: 'none' }
   const labelStyle = { fontSize: '10px', fontWeight: 700, color: '#6b7280', textTransform: 'uppercase' as const, letterSpacing: '0.8px', marginBottom: '5px', display: 'block', paddingLeft: '4px' }
 
@@ -285,10 +285,10 @@ function LoginFormContent() {
         : null))
 
   return (
-    <div className="flat-no-shadow" style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+    <div className="flat-no-shadow" style={{ minHeight: '100vh', background: '#080b11', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap'); input:focus { border-color: #10b981 !important; box-shadow: 0 0 0 3px rgba(16,185,129,0.15) !important; } @keyframes slideUp { from { transform: translate(-50%, 40px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }`}</style>
 
-      <div style={{ width: '100%', maxWidth: '400px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '28px 24px', boxShadow: '0 8px 32px rgba(16,185,129,0.12)' }}>
+      <div style={{ width: '100%', maxWidth: '400px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', padding: '28px 24px', boxShadow: '0 8px 32px rgba(16,185,129,0.12)' }}>
 
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -296,13 +296,13 @@ function LoginFormContent() {
             <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'linear-gradient(135deg,#10b981,#059669)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Coins size={18} color="white" strokeWidth={2} />
             </div>
-            <span style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a' }}>CuanFlix</span>
+            <span style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>CuanFlix</span>
           </div>
           <p style={{ fontSize: '11px', color: '#6b7280', fontWeight: 600 }}>Kerjakan Tugas & Dapatkan Penghasilan</p>
         </div>
 
         {/* Tab switcher */}
-        <div style={{ display: 'flex', background: '#f1f5f9', padding: '4px', borderRadius: '8px', marginBottom: '20px', border: '1px solid #e2e8f0' }}>
+        <div style={{ display: 'flex', background: '#1e293b', padding: '4px', borderRadius: '8px', marginBottom: '20px', border: '1px solid rgba(255,255,255,0.06)' }}>
           {(['login', 'register'] as const).map(tab => (
             <button key={tab}
                onClick={() => { setActiveTab(tab); setErrors({}) }}
@@ -335,10 +335,10 @@ function LoginFormContent() {
             boxShadow: '0 4px 12px rgba(16, 185, 129, 0.05)'
           }}>
             <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
-              <Gift size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+              <Gift size={18} className="text-emerald-400 shrink-0 mt-0.5" />
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '12px', fontWeight: 800, color: '#065f46' }}>Bonus Saldo Siap Cair!</span>
-                <span style={{ fontSize: '11px', color: '#0f172a', fontWeight: 650, lineHeight: '1.45', marginTop: '2px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 800, color: '#a7f3d0' }}>Bonus Saldo Siap Cair!</span>
+                <span style={{ fontSize: '11px', color: '#ffffff', fontWeight: 650, lineHeight: '1.45', marginTop: '2px' }}>
                   Dapatkan saldo awal <strong style={{ color: '#059669', fontWeight: 900 }}>{formatCurrency(signupBonus)}</strong> gratis tanpa deposit, langsung masuk akun & siap dicairkan!
                 </span>
                 {activeTab !== 'register' && (
@@ -388,20 +388,20 @@ function LoginFormContent() {
 
         {/* Verification Success banner */}
         {verifiedParam === "true" && (
-          <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '10px 14px', marginBottom: '16px', color: '#047857', fontSize: '12px', fontWeight: 600 }}>
+          <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '10px 14px', marginBottom: '16px', color: '#047857', fontSize: '12px', fontWeight: 600 }}>
              Email berhasil diverifikasi! Silakan masuk ke akun Anda.
           </div>
         )}
 
         {/* Locked Account Banner */}
         {isLocked && (
-          <div style={{ background: '#fef3c7', border: '1.5px solid #fbbf24', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
+          <div style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1.5px solid #fbbf24', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
             <p style={{ fontSize: '13px', fontWeight: 800, color: '#92400e', marginBottom: '4px' }}>🔒 Akun Terkunci</p>
             <p style={{ fontSize: '11px', color: '#78350f', fontWeight: 600, lineHeight: '1.5', marginBottom: '10px' }}>
               Akun ini telah dikunci karena terlalu banyak percobaan login yang salah.
             </p>
             {unlockSuccess ? (
-              <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '8px 10px', color: '#047857', fontSize: '11px', fontWeight: 700 }}>
+              <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '8px 10px', color: '#047857', fontSize: '11px', fontWeight: 700 }}>
                 ✓ Tiket permohonan buka kunci berhasil dikirim ke Admin! Silakan tunggu konfirmasi.
               </div>
             ) : (
@@ -416,7 +416,7 @@ function LoginFormContent() {
                     fontSize: '11px',
                     borderRadius: '8px',
                     border: '1px solid #d1d5db',
-                    background: '#ffffff',
+                    background: '#080b11',
                     color: '#1f2937',
                     resize: 'none',
                     height: '50px',
@@ -450,7 +450,7 @@ function LoginFormContent() {
 
         {/* Wrong password warning with attempt counter */}
         {isWrongPassword && (
-          <div style={{ background: attemptsLeft === 1 ? '#fff1f2' : '#fff7ed', border: `1.5px solid ${attemptsLeft === 1 ? '#fda4af' : '#fdba74'}`, borderRadius: '10px', padding: '12px 14px', marginBottom: '16px' }}>
+          <div style={{ background: attemptsLeft === 1 ? '#fff1f2' : 'rgba(249, 115, 22, 0.08)', border: `1.5px solid ${attemptsLeft === 1 ? '#fda4af' : '#fdba74'}`, borderRadius: '10px', padding: '12px 14px', marginBottom: '16px' }}>
             <p style={{ fontSize: '12px', fontWeight: 800, color: attemptsLeft === 1 ? '#be123c' : '#c2410c', marginBottom: '2px' }}>
               {attemptsLeft === 1 ? '⚠️ Peringatan Terakhir!' : '⚠️ Password Salah'}
             </p>
@@ -464,7 +464,7 @@ function LoginFormContent() {
 
         {/* Error banner */}
         {displayedError && (
-          <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '8px', padding: '10px 14px', marginBottom: '16px', color: '#dc2626', fontSize: '12px', fontWeight: 600 }}>
+          <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid #fca5a5', borderRadius: '8px', padding: '10px 14px', marginBottom: '16px', color: '#dc2626', fontSize: '12px', fontWeight: 600 }}>
              {displayedError}
           </div>
         )}
@@ -485,7 +485,7 @@ function LoginFormContent() {
                     }
                   }}
                   onBlur={() => checkEmailLock(loginForm.email)}
-                  style={{ ...inputStyle, width: '100%', paddingLeft: '36px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: '1.5px solid #e2e8f0', background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit' }} />
+                  style={{ ...inputStyle, width: '100%', paddingLeft: '36px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: '1.5px solid rgba(255,255,255,0.08)', background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit' }} />
               </div>
             </div>
 
@@ -495,7 +495,7 @@ function LoginFormContent() {
                 <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
                 <input id="login_password" type={showPw ? 'text' : 'password'} placeholder="Password kamu" required value={loginForm.password}
                   onChange={e => setLoginForm(p => ({ ...p, password: e.target.value }))}
-                  style={{ ...inputStyle, width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: '1.5px solid #e2e8f0', background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit' }} />
+                  style={{ ...inputStyle, width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: '1.5px solid rgba(255,255,255,0.08)', background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit' }} />
                 <button type="button" onClick={() => setShowPw(v => !v)}
                   style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#e2e8f0', padding: 0 }}>
                   {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -533,12 +533,12 @@ function LoginFormContent() {
               style={{
                 width: '100%',
                 padding: '11px',
-                background: 'white',
-                color: '#0f172a',
+                background: '#0f172a',
+                color: '#ffffff',
                 fontWeight: 700,
                 fontSize: '13px',
                 borderRadius: '8px',
-                border: '1.5px solid #e2e8f0',
+                border: '1.5px solid rgba(255,255,255,0.08)',
                 cursor: loading ? 'not-allowed' : 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -590,11 +590,11 @@ function LoginFormContent() {
                 <div key={field.key}>
                   <label style={labelStyle}>{field.label}</label>
                   <div style={{ position: 'relative' }}>
-                    <Icon size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                    <Icon size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                     <input id={field.key} type={field.type} placeholder={field.placeholder} required
                       value={(registerForm as any)[field.key]}
                       onChange={e => setRegisterForm(p => ({ ...p, [field.key]: e.target.value }))}
-                      style={{ width: '100%', paddingLeft: '36px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors[field.key] ? '#fca5a5' : '#e2e8f0'}`, background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
+                      style={{ width: '100%', paddingLeft: '36px', paddingRight: '14px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors[field.key] ? '#fca5a5' : 'rgba(255,255,255,0.06)'}`, background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
                   </div>
                   {errors[field.key] && <p style={{ fontSize: '10px', color: '#dc2626', fontWeight: 700, marginTop: '3px', paddingLeft: '4px' }}>{errors[field.key]}</p>}
                 </div>
@@ -604,12 +604,12 @@ function LoginFormContent() {
             <div>
               <label style={labelStyle}>Password</label>
               <div style={{ position: 'relative' }}>
-                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                 <input id="password" type={showPw ? 'text' : 'password'} placeholder="Min. 8 karakter" required value={registerForm.password}
                   onChange={e => setRegisterForm(p => ({ ...p, password: e.target.value }))}
-                  style={{ width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors.password ? '#fca5a5' : '#e2e8f0'}`, background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
+                  style={{ width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors.password ? '#fca5a5' : 'rgba(255,255,255,0.06)'}`, background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
                 <button type="button" onClick={() => setShowPw(v => !v)}
-                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#e2e8f0', padding: 0 }}>
+                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: 0 }}>
                   {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -619,12 +619,12 @@ function LoginFormContent() {
             <div>
               <label style={labelStyle}>Ulangi Password</label>
               <div style={{ position: 'relative' }}>
-                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                 <input id="confirmPassword" type={showPw2 ? 'text' : 'password'} placeholder="Ulangi password" required value={registerForm.confirmPassword}
                   onChange={e => setRegisterForm(p => ({ ...p, confirmPassword: e.target.value }))}
-                  style={{ width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors.confirmPassword ? '#fca5a5' : '#e2e8f0'}`, background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
+                  style={{ width: '100%', paddingLeft: '36px', paddingRight: '40px', paddingTop: '10px', paddingBottom: '10px', borderRadius: '8px', border: `1.5px solid ${errors.confirmPassword ? '#fca5a5' : 'rgba(255,255,255,0.06)'}`, background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
                 <button type="button" onClick={() => setShowPw2(v => !v)}
-                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#e2e8f0', padding: 0 }}>
+                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: 0 }}>
                   {showPw2 ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -635,7 +635,7 @@ function LoginFormContent() {
               <label style={labelStyle}>Kode Referral <span style={{ fontWeight: 500, textTransform: 'none' }}>(opsional)</span></label>
               <input id="referralCode" type="text" placeholder="Masukkan kode referral" value={registerForm.referralCode}
                 onChange={e => setRegisterForm(p => ({ ...p, referralCode: e.target.value.toUpperCase() }))}
-                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: errors.referralCode ? '1.5px solid #fca5a5' : '1.5px solid #e2e8f0', background: '#f8fafc', color: '#0f172a', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
+                style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: errors.referralCode ? '1.5px solid #fca5a5' : '1.5px solid rgba(255,255,255,0.06)', background: '#0f172a', color: '#ffffff', fontSize: '13px', boxSizing: 'border-box' as const, outline: 'none', fontFamily: 'inherit' }} />
               {errors.referralCode && <p style={{ fontSize: '10px', color: '#dc2626', fontWeight: 700, marginTop: '3px', paddingLeft: '4px' }}>{errors.referralCode}</p>}
             </div>
 
@@ -669,12 +669,12 @@ function LoginFormContent() {
               style={{
                 width: '100%',
                 padding: '11px',
-                background: 'white',
-                color: '#0f172a',
+                background: '#0f172a',
+                color: '#ffffff',
                 fontWeight: 700,
                 fontSize: '13px',
                 borderRadius: '8px',
-                border: '1.5px solid #e2e8f0',
+                border: '1.5px solid rgba(255,255,255,0.08)',
                 cursor: loading ? 'not-allowed' : 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -714,7 +714,7 @@ function LoginFormContent() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a' }}>
         <p style={{ fontSize: '14px', fontWeight: 600, color: '#10b981' }}>Memuat halaman...</p>
       </div>
     }>

@@ -163,23 +163,23 @@ export default function AdminWatchVideoPage() {
   )
 
   return (
-    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-4 sm:p-4 max-w-7xl mx-auto space-y-6">
       
       {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-5 rounded-2xl border border-emerald-100/30 shadow-sm">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-900 p-4 rounded-lg border border-emerald-500/15 shadow-sm">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-emerald-950 flex items-center gap-2">
-            <Video className="text-emerald-600 shrink-0" size={24} />
+          <h1 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+            <Video className="text-emerald-400 shrink-0" size={24} />
             Manajemen Katalog Film
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
+          <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
             Gunakan panel ini untuk mencari film dari TMDB atau sinkronisasi feed film secara massal dari Blogspot MussMov21.
           </p>
         </div>
         <button
           onClick={handleSyncBlogspot}
           disabled={syncingBlogspot}
-          className="flex items-center justify-center gap-2 no-underline px-5 py-3 rounded-xl font-bold text-sm transition-all bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 disabled:opacity-50"
+          className="flex items-center justify-center gap-2 no-underline px-5 py-3 rounded-lg font-bold text-sm transition-all bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 disabled:opacity-50"
         >
           <RefreshCw className={`shrink-0 ${syncingBlogspot ? 'animate-spin' : ''}`} size={16} />
           {syncingBlogspot ? 'Sinkronisasi Blogspot...' : 'Sinkronkan dari Blogspot'}
@@ -188,47 +188,47 @@ export default function AdminWatchVideoPage() {
 
       {/* METRIC ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100/30 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        <div className="bg-slate-900 p-4 rounded-lg border border-emerald-500/15 shadow-sm flex items-center gap-4">
+          <div className="w-12 h-12 rounded-lg bg-emerald-500/100/100/100/100/10 text-emerald-400 flex items-center justify-center shrink-0">
             <Film size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-emerald-950">{movies.length}</div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Total Film CuanFlix</div>
+            <div className="text-2xl font-black text-white">{movies.length}</div>
+            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Film CuanFlix</div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100/30 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        <div className="bg-slate-900 p-4 rounded-lg border border-emerald-500/15 shadow-sm flex items-center gap-4">
+          <div className="w-12 h-12 rounded-lg bg-emerald-500/100/100/100/100/10 text-emerald-400 flex items-center justify-center shrink-0">
             <Award size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-emerald-950 font-sans">
+            <div className="text-2xl font-black text-white font-sans">
               {Array.from(new Set(movies.map(m => m.quality).filter(Boolean))).join(', ') || 'HD'}
             </div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Kualitas Player</div>
+            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Kualitas Player</div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100/30 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        <div className="bg-slate-900 p-4 rounded-lg border border-emerald-500/15 shadow-sm flex items-center gap-4">
+          <div className="w-12 h-12 rounded-lg bg-emerald-500/100/100/100/100/10 text-emerald-400 flex items-center justify-center shrink-0">
             <LinkIcon size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-emerald-950">TMDB API + VidSrc</div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Sumber Stream Utama</div>
+            <div className="text-2xl font-black text-white">TMDB API + VidSrc</div>
+            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Sumber Stream Utama</div>
           </div>
         </div>
       </div>
 
       {/* TMDB SEARCH SECTION */}
-      <div className="bg-white p-6 rounded-2xl border border-emerald-100/30 shadow-sm space-y-4">
+      <div className="bg-slate-900 p-4 rounded-lg border border-emerald-500/15 shadow-sm space-y-4">
         <div>
-          <h2 className="text-base font-bold text-emerald-950 flex items-center gap-2">
-            <Search size={18} className="text-emerald-600" />
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <Search size={18} className="text-emerald-400" />
             Cari Film Baru dari TMDB
           </h2>
-          <p className="text-xs text-gray-500 font-medium">
+          <p className="text-xs text-slate-400 font-medium">
             Masukkan judul film yang ingin Anda tambahkan ke katalog CuanFlix. Data poster, aktor, sutradara, genre, dan IMDB ID (untuk player) akan diimpor secara otomatis.
           </p>
         </div>
@@ -239,12 +239,12 @@ export default function AdminWatchVideoPage() {
             placeholder="Contoh: The Avengers, Interstellar, Spiderman..."
             value={tmdbQuery}
             onChange={(e) => setTmdbQuery(e.target.value)}
-            className="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl border border-gray-200 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+            className="flex-1 px-4 py-2.5 text-sm font-semibold rounded-lg border border-white/5 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
           />
           <button
             type="submit"
             disabled={searchingTmdb}
-            className="px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-2 shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30"
+            className="px-5 py-2.5 rounded-lg font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-2 shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30"
           >
             {searchingTmdb ? <RefreshCw className="animate-spin shrink-0" size={16} /> : <Search className="shrink-0" size={16} />}
             Cari Film
@@ -253,25 +253,25 @@ export default function AdminWatchVideoPage() {
 
         {/* Search Results Display */}
         {tmdbResults.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-100 max-h-[400px] overflow-y-auto pr-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-white/5 max-h-[400px] overflow-y-auto pr-2">
             {tmdbResults.map((result) => (
-              <div key={result.tmdbId} className="flex gap-3 bg-emerald-50/20 p-3 rounded-xl border border-emerald-100/10">
+              <div key={result.tmdbId} className="flex gap-3 bg-emerald-500/100/100/100/100/10/20 p-3 rounded-lg border border-emerald-500/20/10">
                 {result.posterPath ? (
                   <img
                     src={result.posterPath}
                     alt={result.title}
-                    className="w-16 h-24 object-cover rounded-lg shadow-sm bg-gray-100 shrink-0 border border-emerald-100/20"
+                    className="w-16 h-24 object-cover rounded-lg shadow-sm bg-slate-700 shrink-0 border border-emerald-500/10"
                   />
                 ) : (
-                  <div className="w-16 h-24 bg-emerald-50 rounded-lg flex items-center justify-center shrink-0 border border-emerald-100/20">
+                  <div className="w-16 h-24 bg-emerald-500/100/100/100/100/10 rounded-lg flex items-center justify-center shrink-0 border border-emerald-500/10">
                     <Film className="text-emerald-500" size={20} />
                   </div>
                 )}
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div>
-                    <h4 className="font-extrabold text-sm text-emerald-950 truncate">{result.title}</h4>
-                    <p className="text-[10px] text-gray-400 font-bold mt-0.5">{result.releaseDate || 'Tahun N/A'}</p>
-                    <p className="text-[11px] text-gray-500 line-clamp-2 mt-1">{result.overview || 'Tidak ada deskripsi.'}</p>
+                    <h4 className="font-extrabold text-sm text-white truncate">{result.title}</h4>
+                    <p className="text-[10px] text-slate-500 font-bold mt-0.5">{result.releaseDate || 'Tahun N/A'}</p>
+                    <p className="text-[11px] text-slate-400 line-clamp-2 mt-1">{result.overview || 'Tidak ada deskripsi.'}</p>
                   </div>
                   <button
                     onClick={() => handleAddMovie(result.tmdbId)}
@@ -289,31 +289,31 @@ export default function AdminWatchVideoPage() {
       </div>
 
       {/* FILTER & LIST TABLE SECTION */}
-      <div className="bg-white rounded-2xl border border-emerald-100/30 shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-emerald-100/20 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
-          <h2 className="text-base font-bold text-emerald-950">Daftar Film Tersimpan</h2>
+      <div className="bg-slate-900 rounded-lg border border-emerald-500/15 shadow-sm overflow-hidden">
+        <div className="p-4 border-b border-emerald-500/10 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <h2 className="text-base font-bold text-white">Daftar Film Tersimpan</h2>
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 shrink-0" size={16} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 shrink-0" size={16} />
             <input
               type="text"
               placeholder="Cari judul, genre, aktor..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-sm font-semibold rounded-xl border border-gray-200 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              className="w-full pl-10 pr-4 py-2 text-sm font-semibold rounded-lg border border-white/5 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-12 gap-3">
-            <RefreshCw className="animate-spin text-emerald-600 shrink-0" size={32} />
-            <span className="text-sm text-gray-500 font-semibold">Memuat database film...</span>
+            <RefreshCw className="animate-spin text-emerald-400 shrink-0" size={32} />
+            <span className="text-sm text-slate-400 font-semibold">Memuat database film...</span>
           </div>
         ) : filteredMovies.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <Film className="text-gray-300 mb-3 shrink-0" size={48} />
-            <h3 className="text-sm font-extrabold text-gray-700">Katalog Film Kosong</h3>
-            <p className="text-xs text-gray-400 max-w-sm px-4 mt-1">
+            <h3 className="text-sm font-extrabold text-slate-300">Katalog Film Kosong</h3>
+            <p className="text-xs text-slate-500 max-w-sm px-4 mt-1">
               {searchQuery ? "Tidak ada hasil pencarian yang cocok." : "Belum ada film yang disimpan. Cari dan tambahkan film di atas."}
             </p>
           </div>
@@ -321,7 +321,7 @@ export default function AdminWatchVideoPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="bg-emerald-50/40 text-[10px] sm:text-[11px] font-black uppercase text-emerald-800/80 tracking-wider">
+                <tr className="bg-emerald-500/100/100/100/100/10/40 text-[10px] sm:text-[11px] font-black uppercase text-emerald-300/80 tracking-wider">
                   <th className="p-4 pl-6">Info Film</th>
                   <th className="p-4">Detail</th>
                   <th className="p-4">Kualitas & Durasi</th>
@@ -329,44 +329,44 @@ export default function AdminWatchVideoPage() {
                   <th className="p-4 pr-6 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-50 text-[12px] sm:text-[13px] font-semibold text-gray-600">
+              <tbody className="divide-y divide-emerald-50 text-[12px] sm:text-[13px] font-semibold text-slate-300">
                 {filteredMovies.map((movie) => (
-                  <tr key={movie.id} className="hover:bg-emerald-50/10 transition-colors">
+                  <tr key={movie.id} className="hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/10/10 transition-colors">
                     <td className="p-4 pl-6">
                       <div className="flex items-center gap-3">
                         {movie.thumbnail ? (
                           <img 
                             src={movie.thumbnail} 
                             alt={movie.title} 
-                            className="w-12 h-16 object-cover rounded-lg shadow-sm bg-gray-100 shrink-0 border border-emerald-100/20"
+                            className="w-12 h-16 object-cover rounded-lg shadow-sm bg-slate-700 shrink-0 border border-emerald-500/10"
                           />
                         ) : (
-                          <div className="w-12 h-16 bg-emerald-50 rounded-lg flex items-center justify-center shrink-0 border border-emerald-100/20">
+                          <div className="w-12 h-16 bg-emerald-500/100/100/100/100/10 rounded-lg flex items-center justify-center shrink-0 border border-emerald-500/10">
                             <Film className="text-emerald-500" size={20} />
                           </div>
                         )}
                         <div className="min-w-0">
-                          <div className="font-extrabold text-emerald-950 truncate max-w-[200px] sm:max-w-[280px]">
+                          <div className="font-extrabold text-white truncate max-w-[200px] sm:max-w-[280px]">
                             {movie.title}
                           </div>
-                          <div className="text-[10px] text-gray-400 truncate max-w-[200px] mt-0.5">
+                          <div className="text-[10px] text-slate-500 truncate max-w-[200px] mt-0.5">
                             {movie.genre}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="flex flex-col gap-1 text-[11px] text-gray-500">
-                        <div className="truncate max-w-[200px]"><span className="font-extrabold text-emerald-950">Sutradara:</span> {movie.director || '-'}</div>
-                        <div className="truncate max-w-[200px]"><span className="font-extrabold text-emerald-950">Aktor:</span> {movie.actors || '-'}</div>
+                      <div className="flex flex-col gap-1 text-[11px] text-slate-400">
+                        <div className="truncate max-w-[200px]"><span className="font-extrabold text-white">Sutradara:</span> {movie.director || '-'}</div>
+                        <div className="truncate max-w-[200px]"><span className="font-extrabold text-white">Aktor:</span> {movie.actors || '-'}</div>
                       </div>
                     </td>
                     <td className="p-4">
                       <div className="flex flex-col gap-1 text-[11px]">
-                        <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-black w-fit uppercase">
+                        <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/100/100/100/100/10 px-2 py-0.5 rounded font-black w-fit uppercase">
                           {movie.quality || 'HD'}
                         </span>
-                        <span className="text-gray-400 font-medium">
+                        <span className="text-slate-500 font-medium">
                           {movie.duration || '-'}
                         </span>
                       </div>
@@ -377,7 +377,7 @@ export default function AdminWatchVideoPage() {
                           href={`https://www.imdb.com/title/${movie.imdbId}`} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-amber-600 hover:text-amber-700 underline truncate max-w-[150px] inline-flex items-center gap-1 font-bold"
+                          className="text-amber-400 hover:text-amber-400 underline truncate max-w-[150px] inline-flex items-center gap-1 font-bold"
                         >
                           IMDB <ExternalLink size={12} />
                         </a>
@@ -386,18 +386,18 @@ export default function AdminWatchVideoPage() {
                           href={movie.blogspotUrl} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-emerald-600 hover:text-emerald-700 underline truncate max-w-[150px] inline-flex items-center gap-1 font-bold"
+                          className="text-emerald-400 hover:text-emerald-400 underline truncate max-w-[150px] inline-flex items-center gap-1 font-bold"
                         >
                           Blogspot <ExternalLink size={12} />
                         </a>
                       ) : (
-                        <span className="text-gray-400 font-medium">-</span>
+                        <span className="text-slate-500 font-medium">-</span>
                       )}
                     </td>
                     <td className="p-4 pr-6 text-right">
                       <button
                         onClick={() => handleDelete(movie.id)}
-                        className="p-2 rounded-xl text-red-500 hover:bg-red-50 transition-colors inline-flex items-center justify-center"
+                        className="p-2 rounded-lg text-red-500 hover:bg-red-500/100/100/100/100/100/100/100/100/100/10 transition-colors inline-flex items-center justify-center"
                         title="Hapus Film"
                       >
                         <Trash2 size={16} />

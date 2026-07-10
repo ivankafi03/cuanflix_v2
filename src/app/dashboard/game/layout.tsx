@@ -16,7 +16,7 @@ export default function GameLayout({ children }: { children: ReactNode }) {
   if (isSubpage) {
     return (
       <GameProvider>
-        <div className="w-full text-slate-900 game-light-theme-layout">
+        <div className="w-full text-slate-100 game-light-theme-layout">
           {children}
         </div>
       </GameProvider>
@@ -26,7 +26,7 @@ export default function GameLayout({ children }: { children: ReactNode }) {
   // Lobby gets the full wrapper (since it's not a subpage but needs the layout style context)
   return (
     <GameProvider>
-      <div className="w-full min-h-screen bg-[#f8fafc] text-slate-900 p-2 sm:p-4 md:p-6 game-light-theme-layout">
+      <div className="w-full min-h-screen bg-transparent text-slate-100 p-2 sm:p-4 md:p-4 game-light-theme-layout">
         {children}
       </div>
     </GameProvider>

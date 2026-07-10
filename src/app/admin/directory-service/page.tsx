@@ -40,8 +40,8 @@ export default async function AdminUsersPage() {
     <div className="w-full max-w-6xl mx-auto pb-20 animate-fade-in">
       {/* Header */}
       <div className="mb-6 select-none">
-        <h1 className="text-xl font-extrabold text-emerald-950 tracking-tight">Manajemen User</h1>
-        <p className="text-[13px] text-gray-500 mt-1 font-medium">Daftar semua pengguna yang terdaftar di platform CuanFlix V2.</p>
+        <h1 className="text-xl font-extrabold text-white tracking-tight">Manajemen User</h1>
+        <p className="text-[13px] text-slate-400 mt-1 font-medium">Daftar semua pengguna yang terdaftar di platform CuanFlix V2.</p>
       </div>
 
       {/* Client Component Search & Lists */}

@@ -105,8 +105,8 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 gap-3">
-        <Loader2 size={32} className="animate-spin text-emerald-600" />
-        <span className="text-xs font-bold text-gray-500">Memuat detail produk...</span>
+        <Loader2 size={32} className="animate-spin text-emerald-400" />
+        <span className="text-xs font-bold text-slate-400">Memuat detail produk...</span>
       </div>
     )
   }
@@ -114,12 +114,12 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   if (!listing) {
     return (
       <div className="text-center py-16 px-4 max-w-md mx-auto">
-        <div className="text-gray-400 flex justify-center mb-4">
+        <div className="text-slate-500 flex justify-center mb-4">
           <ShoppingBag size={64} className="stroke-[1.5]" />
         </div>
-        <h3 className="text-base font-bold text-emerald-950 mb-2">Produk Tidak Ditemukan</h3>
-        <p className="text-xs text-gray-500 mb-6">Produk digital ini tidak terdaftar, telah habis, atau dihapus oleh penjual.</p>
-        <Link href="/dashboard/marketplace" className="inline-flex items-center gap-2 px-4 py-2 border border-emerald-100/40 rounded-xl text-xs font-bold text-emerald-950 bg-white hover:bg-emerald-50 transition-all no-underline">
+        <h3 className="text-base font-bold text-white mb-2">Produk Tidak Ditemukan</h3>
+        <p className="text-xs text-slate-400 mb-6">Produk digital ini tidak terdaftar, telah habis, atau dihapus oleh penjual.</p>
+        <Link href="/dashboard/marketplace" className="inline-flex items-center gap-2 px-4 py-2 border border-emerald-500/15 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10 transition-all no-underline">
           <ArrowLeft size={14} /> Kembali ke Marketplace
         </Link>
       </div>
@@ -135,7 +135,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
     <>
       {/* Breadcrumb */}
       <div className="mb-6">
-        <Link href="/dashboard/marketplace" className="text-xs font-bold text-gray-500 hover:text-emerald-950 transition-colors flex items-center gap-1.5 no-underline">
+        <Link href="/dashboard/marketplace" className="text-xs font-bold text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 no-underline">
           <ArrowLeft size={14} />
           <span>Kembali ke Marketplace</span>
         </Link>
@@ -143,26 +143,26 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
       {purchaseSuccess ? (
         /* Purchase Success View */
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto shadow-md animate-in fade-in zoom-in-95 duration-200">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 max-w-2xl mx-auto shadow-md animate-in fade-in zoom-in-95 duration-200">
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mb-4 shadow-inner">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500/100/100/100/100/100/15 text-emerald-400 mb-4 shadow-inner">
               <CheckCircle size={32} />
             </div>
-            <h1 className="text-lg sm:text-xl font-black text-emerald-950 tracking-tight leading-none mb-2">
+            <h1 className="text-lg sm:text-xl font-black text-white tracking-tight leading-none mb-2">
               Pembelian Sukses dilakukan!
             </h1>
-            <p className="text-xs text-gray-500 leading-normal">
-              Order ID: <strong className="text-emerald-700 font-extrabold">{orderId}</strong>. Saldo Anda telah dipotong sebesar {formatCurrency(price)}.
+            <p className="text-xs text-slate-400 leading-normal">
+              Order ID: <strong className="text-emerald-400 font-extrabold">{orderId}</strong>. Saldo Anda telah dipotong sebesar {formatCurrency(price)}.
             </p>
           </div>
 
           {/* Alert Call */}
-          <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100/40 flex gap-3 items-start mb-6">
-            <Sparkles size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-emerald-500/100/100/100/100/100/10 rounded-lg border border-emerald-500/15 flex gap-3 items-start mb-6">
+            <Sparkles size={18} className="text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-xs font-bold text-emerald-900 mb-1">Penting: Cara Klaim Produk Digital Anda</h3>
-              <p className="text-[11px] text-emerald-800 font-semibold leading-relaxed">
-                Silakan hubungi penjual (<strong className="text-emerald-950">{listing.seller?.name}</strong>) menggunakan informasi kontak di bawah. Copy rincian instruksi ini agar mempermudah penjual memproses serah terima.
+              <h3 className="text-xs font-bold text-emerald-200 mb-1">Penting: Cara Klaim Produk Digital Anda</h3>
+              <p className="text-[11px] text-emerald-300 font-semibold leading-relaxed">
+                Silakan hubungi penjual (<strong className="text-white">{listing.seller?.name}</strong>) menggunakan informasi kontak di bawah. Copy rincian instruksi ini agar mempermudah penjual memproses serah terima.
               </p>
             </div>
           </div>
@@ -170,30 +170,30 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
           {/* Delivery Info Box */}
           <div className="mb-6">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-[11px] font-bold text-emerald-950">Detail & Kontak Pengiriman Penjual:</span>
+              <span className="text-[11px] font-bold text-white">Detail & Kontak Pengiriman Penjual:</span>
               <button 
                 onClick={handleCopyInstructions}
-                className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50/50 p-1 px-2.5 rounded-lg border border-emerald-100/30 cursor-pointer"
+                className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 hover:text-emerald-400 bg-emerald-500/100/100/100/100/100/10/50 p-1 px-2.5 rounded-lg border border-emerald-500/15 cursor-pointer"
               >
                 <Clipboard size={11} /> Salin Rincian
               </button>
             </div>
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs font-semibold text-gray-600 leading-relaxed whitespace-pre-wrap select-text">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 text-xs font-semibold text-slate-300 leading-relaxed whitespace-pre-wrap select-text">
               {listing.description}
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-100">
+          <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/5">
             <Link 
               href="/dashboard/wallet"
-              className="flex-1 text-center py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-500 hover:bg-gray-50 no-underline transition-all"
+              className="flex-1 text-center py-2.5 rounded-lg border border-white/5 text-xs font-bold text-slate-400 hover:bg-slate-900 no-underline transition-all"
             >
               Cek Transaksi Wallet
             </Link>
             <Link 
               href="/dashboard/marketplace"
-              className="flex-1 text-center py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-extrabold no-underline shadow-md transition-all"
+              className="flex-1 text-center py-2.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-extrabold no-underline shadow-md transition-all"
             >
               Belanja Lagi
             </Link>
@@ -201,14 +201,14 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
         </div>
       ) : (
         /* Standard Listing Details View */
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           
           {/* Main Details (left, takes 2 cols) */}
-          <div className="md:col-span-2 bg-white border border-emerald-100/40 rounded-2xl p-6 shadow-sm flex flex-col gap-6">
+          <div className="md:col-span-2 bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm flex flex-col gap-4">
             
             {/* Image & Header */}
             <div>
-              <div className="w-full aspect-video bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden relative mb-4 flex items-center justify-center">
+              <div className="w-full aspect-video bg-slate-900 border border-white/5 rounded-lg overflow-hidden relative mb-4 flex items-center justify-center">
                 {listing.imageUrl ? (
                   <img src={listing.imageUrl} alt={listing.title} className="w-full h-full object-cover" />
                 ) : (
@@ -220,21 +220,21 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
                 
                 {/* Category tag */}
                 <div className="absolute top-3 left-3">
-                  <span className="inline-block text-[9px] font-extrabold px-3 py-1 rounded-full border border-black/5 bg-white/95 backdrop-blur-[2px] shadow-sm text-emerald-700">
+                  <span className="inline-block text-[9px] font-extrabold px-3 py-1 rounded-full border border-black/5 bg-white/95 backdrop-blur-[2px] shadow-sm text-emerald-400">
                     {categoryLabels[listing.category] || listing.category}
                   </span>
                 </div>
               </div>
 
-              <h1 className="text-base sm:text-lg font-black text-emerald-950 leading-snug">{listing.title}</h1>
+              <h1 className="text-base sm:text-lg font-black text-white leading-snug">{listing.title}</h1>
             </div>
 
             <hr className="border-emerald-50" />
 
             {/* Seller and Rating */}
-            <div className="grid grid-cols-2 gap-4 bg-gray-50 rounded-xl p-4 border border-gray-100 select-none">
+            <div className="grid grid-cols-2 gap-4 bg-slate-900 rounded-lg p-4 border border-white/5 select-none">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xs shrink-0 overflow-hidden">
+                <div className="w-9 h-9 rounded-full bg-emerald-500/100/100/100/100/100/15 text-emerald-400 flex items-center justify-center font-black text-xs shrink-0 overflow-hidden">
                   {listing.seller?.avatar ? (
                     <img src={listing.seller.avatar} alt={listing.seller?.name} className="w-full h-full object-cover" />
                   ) : (
@@ -242,32 +242,32 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
                   )}
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[8px] text-gray-400 font-extrabold tracking-wider uppercase">Penjual</span>
-                  <span className="block text-xs font-extrabold text-emerald-950 truncate">{listing.seller?.name}</span>
+                  <span className="block text-[8px] text-slate-500 font-extrabold tracking-wider uppercase">Penjual</span>
+                  <span className="block text-xs font-extrabold text-white truncate">{listing.seller?.name}</span>
                 </div>
               </div>
               <div className="flex flex-col justify-center">
-                <span className="block text-[8px] text-gray-400 font-extrabold tracking-wider uppercase">Terjual</span>
-                <span className="block text-xs font-extrabold text-emerald-950">{listing.soldCount} Produk</span>
+                <span className="block text-[8px] text-slate-500 font-extrabold tracking-wider uppercase">Terjual</span>
+                <span className="block text-xs font-extrabold text-white">{listing.soldCount} Produk</span>
               </div>
             </div>
 
             {/* Description & Instruction */}
             <div>
-              <h3 className="text-xs font-extrabold text-emerald-950 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <h3 className="text-xs font-extrabold text-white uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                 <Info size={14} /> Detail Deskripsi & Informasi Produk
               </h3>
-              <div className="bg-gray-50/50 border border-gray-200/60 rounded-xl p-4 text-xs font-semibold text-gray-600 leading-relaxed whitespace-pre-wrap">
+              <div className="bg-slate-900/50 border border-white/5 rounded-lg p-4 text-xs font-semibold text-slate-300 leading-relaxed whitespace-pre-wrap">
                 {listing.description}
               </div>
             </div>
 
             {/* Secure Shopping Info */}
-            <div className="p-4 bg-emerald-50/50 border border-emerald-100/40 rounded-xl flex gap-3 items-start select-none">
-              <ShieldCheck className="text-emerald-600 shrink-0 mt-0.5" size={16} />
+            <div className="p-4 bg-emerald-500/100/100/100/100/100/10/50 border border-emerald-500/15 rounded-lg flex gap-3 items-start select-none">
+              <ShieldCheck className="text-emerald-400 shrink-0 mt-0.5" size={16} />
               <div>
-                <h4 className="text-[11px] font-bold text-emerald-900 mb-0.5">Garansi Keamanan Platform</h4>
-                <p className="text-[10px] text-emerald-800 font-medium leading-relaxed">
+                <h4 className="text-[11px] font-bold text-emerald-200 mb-0.5">Garansi Keamanan Platform</h4>
+                <p className="text-[10px] text-emerald-300 font-medium leading-relaxed">
                   Kami memastikan saldo Anda terpotong secara instan dan aman. Catatan transaksi dan detail instruksi penjual didokumentasikan sepenuhnya oleh CuanFlix.
                 </p>
               </div>
@@ -276,26 +276,26 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Action Box (right, takes 1 col) */}
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm flex flex-col gap-4 select-none">
-            <h3 className="text-xs font-extrabold text-emerald-950 uppercase tracking-wider">Rincian Pembelian</h3>
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm flex flex-col gap-4 select-none">
+            <h3 className="text-xs font-extrabold text-white uppercase tracking-wider">Rincian Pembelian</h3>
             
             {/* Price Box */}
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-100/30">
-              <span className="block text-[8.5px] text-emerald-800 font-extrabold tracking-wider uppercase mb-1">Harga Produk</span>
-              <span className="text-xl font-black text-emerald-600">{formatCurrency(price)}</span>
+            <div className="p-4 rounded-lg bg-emerald-500/100/100/100/100/100/10 border border-emerald-500/15">
+              <span className="block text-[8.5px] text-emerald-300 font-extrabold tracking-wider uppercase mb-1">Harga Produk</span>
+              <span className="text-xl font-black text-emerald-400">{formatCurrency(price)}</span>
             </div>
 
             {/* Stock and Wallet Details */}
             <div className="flex flex-col gap-2.5 text-xs border-y border-emerald-50 py-3.5 my-1">
               <div className="flex justify-between font-bold">
-                <span className="text-gray-400">Ketersediaan</span>
-                <span className={cn(isOutOfStock ? "text-red-500" : "text-emerald-600")}>
+                <span className="text-slate-500">Ketersediaan</span>
+                <span className={cn(isOutOfStock ? "text-red-500" : "text-emerald-400")}>
                   {isOutOfStock ? "Habis" : `${listing.stock} Stok Tersedia`}
                 </span>
               </div>
               <div className="flex justify-between font-bold">
-                <span className="text-gray-400">Saldo Dompet Anda</span>
-                <span className={cn(isBalanceEnough ? "text-emerald-600" : "text-red-500")}>
+                <span className="text-slate-500">Saldo Dompet Anda</span>
+                <span className={cn(isBalanceEnough ? "text-emerald-400" : "text-red-500")}>
                   {formatCurrency(userBalance)}
                 </span>
               </div>
@@ -303,23 +303,23 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
             {/* Action Buttons based on context */}
             {isOwnProduct ? (
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-center text-xs">
-                <p className="font-extrabold text-amber-700 mb-1">Produk Anda Sendiri</p>
-                <p className="text-[10px] text-gray-500 font-semibold leading-relaxed">
+              <div className="bg-amber-500/100/100/100/100/100/10 border border-amber-200 rounded-lg p-3.5 text-center text-xs">
+                <p className="font-extrabold text-amber-400 mb-1">Produk Anda Sendiri</p>
+                <p className="text-[10px] text-slate-400 font-semibold leading-relaxed">
                   Anda adalah pemilik dari produk digital ini dan tidak dapat membelinya sendiri.
                 </p>
               </div>
             ) : isOutOfStock ? (
               <button 
                 disabled 
-                className="w-full py-3 bg-gray-100 text-gray-400 font-extrabold rounded-xl text-xs cursor-not-allowed"
+                className="w-full py-3 bg-slate-700 text-slate-500 font-extrabold rounded-lg text-xs cursor-not-allowed"
               >
                 Stok Habis
               </button>
             ) : (
               <button
                 onClick={() => setConfirmModal(true)}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-md text-xs active:scale-95 transition-all cursor-pointer text-center"
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg shadow-md text-xs active:scale-95 transition-all cursor-pointer text-center"
               >
                 Beli Sekarang
               </button>
@@ -327,15 +327,15 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
             {/* Warning Message if Balance is insufficient */}
             {!isOwnProduct && !isOutOfStock && !isBalanceEnough && (
-              <div className="p-3 bg-red-50 rounded-xl border border-red-100 flex gap-2 items-start">
-                <AlertCircle size={14} className="text-red-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-red-500/100/100/100/100/100/10 rounded-lg border border-red-500/20 flex gap-2 items-start">
+                <AlertCircle size={14} className="text-red-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-[10px] text-red-700 font-bold leading-normal">
+                  <p className="text-[10px] text-red-400 font-bold leading-normal">
                     Saldo Anda tidak mencukupi untuk membeli produk ini.
                   </p>
                   <Link 
                     href="/dashboard/topup" 
-                    className="text-[9.5px] font-black text-red-600 hover:text-red-800 underline block mt-1"
+                    className="text-[9.5px] font-black text-red-400 hover:text-red-800 underline block mt-1"
                   >
                     Lakukan Top Up Sekarang &rarr;
                   </Link>
@@ -350,33 +350,33 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
       {/* Confirmation Modal */}
       {confirmModal && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[999] flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-sm rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 border border-emerald-100/40 p-5 select-none">
+          <div className="bg-slate-900 w-full max-w-sm rounded-lg shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 border border-emerald-500/15 p-4 select-none">
             <div className="text-center mb-4">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 mb-3 shadow-inner">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/100/100/100/100/100/10 text-emerald-400 mb-3 shadow-inner">
                 <ShoppingBag size={24} />
               </div>
-              <h2 className="text-sm font-bold text-emerald-950 mb-1">Konfirmasi Pembelian</h2>
-              <p className="text-[10px] text-gray-500 leading-normal max-w-xs mx-auto">
-                Apakah Anda yakin ingin membeli produk <strong className="text-emerald-900">{listing.title}</strong>? Saldo Anda akan dikurangi secara instan.
+              <h2 className="text-sm font-bold text-white mb-1">Konfirmasi Pembelian</h2>
+              <p className="text-[10px] text-slate-400 leading-normal max-w-xs mx-auto">
+                Apakah Anda yakin ingin membeli produk <strong className="text-emerald-200">{listing.title}</strong>? Saldo Anda akan dikurangi secara instan.
               </p>
             </div>
 
-            <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100 flex justify-between items-center text-xs font-bold mb-5">
-              <span className="text-gray-400">Total Pembayaran</span>
-              <span className="text-emerald-600">{formatCurrency(price)}</span>
+            <div className="bg-slate-900 rounded-lg p-3.5 border border-white/5 flex justify-between items-center text-xs font-bold mb-5">
+              <span className="text-slate-500">Total Pembayaran</span>
+              <span className="text-emerald-400">{formatCurrency(price)}</span>
             </div>
 
             <div className="flex gap-3">
               <button
                 onClick={() => setConfirmModal(false)}
-                className="flex-1 py-2.5 rounded-xl border border-[#e2e8f0] text-xs font-bold text-gray-500 hover:bg-gray-50 cursor-pointer"
+                className="flex-1 py-2.5 rounded-lg border border-white/5 text-xs font-bold text-slate-400 hover:bg-slate-900 cursor-pointer"
               >
                 Batal
               </button>
               <button
                 onClick={handleBuyProduct}
                 disabled={isPurchasing || !isBalanceEnough}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isPurchasing ? (
                   <>

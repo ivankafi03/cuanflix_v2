@@ -55,7 +55,7 @@ export function FloatingChatButton() {
       <span className="absolute inset-0 rounded-full bg-[#0f172a]/20 animate-ping group-hover:animate-none"></span>
       <MessageSquare size={20} strokeWidth={2.2} className="relative z-10 shrink-0" />
       {unreadCount > 0 && (
-        <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-red-500 text-white text-[8px] font-black rounded-full flex items-center justify-center border border-white animate-pulse">
+        <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-red-500/100/100/100/100/100/100 text-white text-[8px] font-black rounded-full flex items-center justify-center border border-white animate-pulse">
           {unreadCount}
         </span>
       )}

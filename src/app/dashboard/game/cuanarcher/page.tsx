@@ -593,11 +593,11 @@ export default function CuanArcherPage() {
   return (
     <div className="w-full max-w-4xl mx-auto pb-8 select-none">
       {/* ── Header ── */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-emerald-950/50 to-slate-950 border border-emerald-500/20 rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-2xl mb-5 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-emerald-950/50 to-slate-950 border border-emerald-500/20 rounded-lg px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-2xl mb-5 flex items-center justify-between gap-2 sm:gap-4">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.1),transparent_60%)] pointer-events-none" />
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button onClick={() => { stopGame(); router.push("/dashboard/game") }}
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer border border-slate-700/40 shrink-0">
+            className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer border border-slate-700/40 shrink-0">
             <ArrowLeft size={15} />
           </button>
           <div className="min-w-0">
@@ -608,29 +608,29 @@ export default function CuanArcherPage() {
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div className="bg-slate-900/80 border border-slate-700/40 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
+          <div className="bg-slate-900/80 border border-slate-700/40 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
             <BatteryCharging size={12} className="text-emerald-400 shrink-0" />
             <span className="text-xs font-bold tabular-nums leading-none">{localEnergy}</span>
             <span className="text-[9px] sm:text-[10px] text-emerald-400 leading-none">/ {config?.energyMax}</span>
           </div>
           <button onClick={() => setAudioEnabled(!audioEnabled)}
-            className="p-2 rounded-xl bg-slate-800/80 text-emerald-400 hover:bg-slate-700 transition-colors cursor-pointer shrink-0">
+            className="p-2 rounded-lg bg-slate-900/80 text-emerald-400 hover:bg-slate-700 transition-colors cursor-pointer shrink-0">
             {audioEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
           </button>
         </div>
       </div>
 
       {/* ── Game Area ── */}
-      <div className="relative bg-slate-950 border border-slate-800/60 rounded-2xl overflow-hidden shadow-2xl min-h-[520px] flex flex-col">
+      <div className="relative bg-slate-950 border border-slate-800/60 rounded-lg overflow-hidden shadow-2xl min-h-[520px] flex flex-col">
 
         {/* ── Lobby ── */}
         {!isPlaying && !modalType && (
-          <div className="flex flex-col items-center justify-center py-16 px-6 gap-6">
+          <div className="flex flex-col items-center justify-center py-16 px-6 gap-4">
             <div className="relative">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-xl shadow-emerald-500/30">
-                <Target size={42} className="text-slate-800" />
+              <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-xl shadow-emerald-500/30">
+                <Target size={42} className="text-slate-200" />
               </div>
-              <div className="absolute -inset-2 rounded-3xl bg-emerald-500/10 blur-xl pointer-events-none" />
+              <div className="absolute -inset-2 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 blur-xl pointer-events-none" />
             </div>
             <div className="text-center max-w-sm">
               <h2 className="text-xl font-black text-white mb-2">Cuan Archer</h2>
@@ -645,14 +645,14 @@ export default function CuanArcherPage() {
                 { label: "Maks Skor", val: "70/panah" },
                 { label: "Bonus Zona", val: "Setiap 4 panah" },
               ].map(item => (
-                <div key={item.label} className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                <div key={item.label} className="bg-slate-900 border border-white/5 rounded-lg p-3 text-center">
                   <p className="text-[8px] text-emerald-650 font-extrabold uppercase tracking-wider">{item.label}</p>
-                  <p className="text-xs font-black text-slate-800 mt-1">{item.val}</p>
+                  <p className="text-xs font-black text-slate-200 mt-1">{item.val}</p>
                 </div>
               ))}
             </div>
             <button onClick={initGame}
-              className="px-10 py-3.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-2xl hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-emerald-500/20 cursor-pointer text-sm uppercase tracking-wider">
+              className="px-10 py-3.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-emerald-500/20 cursor-pointer text-sm uppercase tracking-wider">
               Mulai Main
             </button>
           </div>
@@ -663,19 +663,19 @@ export default function CuanArcherPage() {
           <div className="flex flex-col items-center gap-3 p-4">
             {/* HUD */}
             <div className="flex items-center justify-between w-full max-w-2xl gap-2">
-              <div className="flex items-center gap-1.5 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5">
+              <div className="flex items-center gap-1.5 bg-slate-900/80 border border-slate-800 rounded-lg px-3 py-1.5">
                 <Target size={12} className="text-emerald-400" />
                 <span className="text-sm font-black text-white tabular-nums">{arrowsLeftUI}</span>
                 <span className="text-[9px] text-slate-500">panah</span>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-sky-950/60 border border-sky-500/20 rounded-xl px-3 py-1.5">
+              <div className="flex items-center gap-1.5 bg-sky-950/60 border border-sky-500/20 rounded-lg px-3 py-1.5">
                 <Wind size={11} className="text-sky-400" />
                 <Navigation size={10} className="text-sky-300" style={{ transform: `rotate(${windAngle}rad)` }} />
                 <span className="text-[11px] font-bold text-sky-300">{windSpeed} m/s</span>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5">
+              <div className="flex items-center gap-1.5 bg-slate-900/80 border border-slate-800 rounded-lg px-3 py-1.5">
                 <Trophy size={12} className="text-amber-400" />
                 <span className="text-sm font-black text-white tabular-nums">{scoreUI}</span>
               </div>
@@ -686,9 +686,9 @@ export default function CuanArcherPage() {
               {chargeLevelUI > 0 && (
                 <div className="flex-1 flex items-center gap-2">
                   <span className={`text-[9px] font-black uppercase tracking-wider ${chargeColor}`}>Daya</span>
-                  <div className="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${chargeLevelUI > 0.8 ? "bg-red-500" : chargeLevelUI > 0.5 ? "bg-amber-400" : "bg-emerald-400"}`}
+                      className={`h-full rounded-full transition-all ${chargeLevelUI > 0.8 ? "bg-red-500/100/100/100/100/100/100" : chargeLevelUI > 0.5 ? "bg-amber-400" : "bg-emerald-400"}`}
                       style={{ width: `${chargeLevelUI * 100}%` }}
                     />
                   </div>
@@ -714,7 +714,7 @@ export default function CuanArcherPage() {
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
-              className="rounded-2xl w-full max-w-2xl aspect-square cursor-crosshair touch-none border border-emerald-800/20 shadow-2xl shadow-black/60"
+              className="rounded-lg w-full max-w-2xl aspect-square cursor-crosshair touch-none border border-emerald-800/20 shadow-2xl shadow-black/60"
             />
             <p className="text-[9px] text-slate-600 font-medium">Arahkan ke target · Tahan klik untuk charge · Lepas untuk tembak</p>
           </div>
@@ -722,9 +722,9 @@ export default function CuanArcherPage() {
 
         {/* ── Modal: Panah Habis ── */}
         {modalType === "revive" && (
-          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-6 z-10 backdrop-blur-sm">
-            <div className="bg-slate-900 border border-emerald-700/40 rounded-3xl p-7 text-center max-w-xs w-full shadow-2xl">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4">
+          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-4 z-10 backdrop-blur-sm">
+            <div className="bg-slate-900 border border-emerald-700/40 rounded-lg p-7 text-center max-w-xs w-full shadow-2xl">
+              <div className="w-14 h-14 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4">
                 <Target size={28} className="text-emerald-400" />
               </div>
               <h3 className="text-base font-black text-white mb-1">Panah Habis!</h3>
@@ -732,7 +732,7 @@ export default function CuanArcherPage() {
               <p className="text-[10px] text-slate-500 mb-5">Tonton 1 iklan untuk mendapat <span className="text-emerald-400 font-bold">+5 Panah</span> gratis!</p>
               {refillState === "idle" && (
                 <>
-                  <button onClick={triggerRevive} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-xl text-sm mb-2.5 cursor-pointer hover:opacity-90">Lanjut +5 Panah</button>
+                  <button onClick={triggerRevive} className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg text-sm mb-2.5 cursor-pointer hover:opacity-90">Lanjut +5 Panah</button>
                   <button onClick={() => handleSubmitScore(pendingScore)} className="w-full py-2 text-[11px] text-slate-400 cursor-pointer hover:text-slate-300">Selesai dan Simpan Skor</button>
                 </>
               )}
@@ -743,17 +743,17 @@ export default function CuanArcherPage() {
 
         {/* ── Modal: Hasil ── */}
         {modalType === "gameover" && gameResult && (
-          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-6 z-10 backdrop-blur-sm">
-            <div className="bg-slate-900 border border-amber-500/25 rounded-3xl p-7 text-center max-w-xs w-full shadow-2xl">
+          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-4 z-10 backdrop-blur-sm">
+            <div className="bg-slate-900 border border-amber-500/25 rounded-lg p-7 text-center max-w-xs w-full shadow-2xl">
               <Trophy size={44} className="text-amber-400 mx-auto mb-3" />
               <h3 className="text-base font-black text-white mb-1">Hasil Permainan</h3>
               <p className="text-[10px] text-slate-400 mb-5 leading-relaxed">{gameResult.message}</p>
               <div className="grid grid-cols-2 gap-3 mb-5">
-                <div className="bg-slate-800/80 rounded-xl p-3">
+                <div className="bg-slate-900/80 rounded-lg p-3">
                   <p className="text-[8px] text-slate-500 uppercase tracking-wider mb-1">Skor Akhir</p>
                   <p className="text-xl font-black text-white">{gameResult.score}</p>
                 </div>
-                <div className="bg-slate-800/80 rounded-xl p-3">
+                <div className="bg-slate-900/80 rounded-lg p-3">
                   <p className="text-[8px] text-slate-500 uppercase tracking-wider mb-1">Hadiah</p>
                   <p className="text-sm font-black text-amber-400">{formatCurrency(gameResult.reward)}</p>
                 </div>
@@ -765,7 +765,7 @@ export default function CuanArcherPage() {
                   }
                   setModalType(null); setIsPlaying(false)
                 }}
-                className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-xl text-sm mb-2 cursor-pointer hover:opacity-90">
+                className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg text-sm mb-2 cursor-pointer hover:opacity-90">
                 Main Lagi
               </button>
               <button onClick={() => router.push("/dashboard/game")}
@@ -778,10 +778,10 @@ export default function CuanArcherPage() {
 
         {/* ── Modal: Energi Habis ── */}
         {modalType === "no_energy" && (
-          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-6 z-10 backdrop-blur-sm">
-            <div className="bg-slate-900 border border-emerald-500/30 rounded-3xl p-7 text-center max-w-xs w-full shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-              <div className="absolute -top-10 -left-10 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4">
+          <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-4 z-10 backdrop-blur-sm">
+            <div className="bg-slate-900 border border-emerald-500/30 rounded-lg p-7 text-center max-w-xs w-full shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              <div className="absolute -top-10 -left-10 w-24 h-24 bg-emerald-500/100/100/100/100/100/100/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="w-14 h-14 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-4">
                 <Zap size={28} className="text-emerald-400" />
               </div>
               <h3 className="text-base font-black text-white mb-2 uppercase tracking-wide">Energi Habis!</h3>
@@ -790,7 +790,7 @@ export default function CuanArcherPage() {
               </p>
               <button
                 onClick={() => router.push("/dashboard/game/refill")}
-                className="w-full py-3 bg-gradient-to-r from-emerald-400 to-emerald-600 text-white font-black rounded-xl text-xs uppercase tracking-wider mb-2.5 cursor-pointer hover:opacity-95 shadow-md shadow-emerald-500/20"
+                className="w-full py-3 bg-gradient-to-r from-emerald-400 to-emerald-600 text-white font-black rounded-lg text-xs uppercase tracking-wider mb-2.5 cursor-pointer hover:opacity-95 shadow-md shadow-emerald-500/20"
               >
                 Isi Energi Sekarang
               </button>

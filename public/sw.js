@@ -31,8 +31,9 @@ self.addEventListener('fetch', (event) => {
   // Hanya cache GET requests
   if (event.request.method !== 'GET') return
 
-  // Jangan cache API requests
+  // Hanya tangani request yang menuju ke origin kita sendiri (bypass Google OAuth dll)
   const url = new URL(event.request.url)
+  if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api/')) return
 
   event.respondWith(

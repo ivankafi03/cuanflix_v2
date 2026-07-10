@@ -28,32 +28,32 @@ export default async function SubmissionsPage() {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-lg font-extrabold text-[#0f172a] tracking-tight">Hasil Kerja Saya</h1>
-        <p className="text-sm text-[#6b7280] mt-1">Daftar tugas yang telah Anda kerjakan beserta status pembayarannya.</p>
+        <h1 className="text-lg font-extrabold text-slate-200 tracking-tight">Hasil Kerja Saya</h1>
+        <p className="text-sm text-slate-400 mt-1">Daftar tugas yang telah Anda kerjakan beserta status pembayarannya.</p>
       </div>
 
       {submissions.length === 0 ? (
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-12 text-center select-none shadow-sm max-w-md mx-auto">
-          <div className="text-[#6b7280] flex justify-center mb-4">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-12 text-center select-none shadow-sm max-w-md mx-auto">
+          <div className="text-slate-400 flex justify-center mb-4">
             <FolderKanban size={48} />
           </div>
-          <h3 className="text-base font-bold text-[#0f172a] mb-1">Belum ada tugas dikerjakan</h3>
-          <p className="text-sm text-[#6b7280] mb-6">
+          <h3 className="text-base font-bold text-slate-200 mb-1">Belum ada tugas dikerjakan</h3>
+          <p className="text-sm text-slate-400 mb-6">
             Anda belum pernah mengirimkan bukti tugas. Mulai cari tugas dan dapatkan cuan!
           </p>
           <Link 
             href="/dashboard/tasks" 
-            className="inline-flex items-center px-4 py-2 bg-[#0f172a] hover:bg-neutral-800 text-white font-bold rounded-xl text-xs shadow-sm transition-colors no-underline border-none"
+            className="inline-flex items-center px-4 py-2 bg-[#0f172a] hover:bg-neutral-800 text-white font-bold rounded-lg text-xs shadow-sm transition-colors no-underline border-none"
           >
             Cari Tugas Sekarang
           </Link>
         </div>
       ) : (
-        <div className="bg-white border border-emerald-100/40 rounded-2xl shadow-sm overflow-hidden select-none">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg shadow-sm overflow-hidden select-none">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-emerald-100/30 text-[#9ca3af] font-extrabold uppercase tracking-wider bg-emerald-50/30">
+                <tr className="border-b border-emerald-500/15 text-[#9ca3af] font-extrabold uppercase tracking-wider bg-emerald-500/100/100/100/100/100/10/30">
                   <th className="py-3 px-4">Tugas</th>
                   <th className="py-3 px-4">Kategori</th>
                   <th className="py-3 px-4">Bayaran</th>
@@ -62,30 +62,30 @@ export default async function SubmissionsPage() {
                   <th className="py-3 px-4">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-100/30">
+              <tbody className="divide-y divide-white/5/30">
                 {submissions.map((sub) => {
                   return (
-                    <tr key={sub.id} className="hover:bg-[#f8fafc] transition-colors">
-                      <td className="py-4 px-4 font-bold text-[#0f172a] max-w-[240px] truncate">
+                    <tr key={sub.id} className="hover:bg-slate-900 transition-colors">
+                      <td className="py-4 px-4 font-bold text-slate-200 max-w-[240px] truncate">
                         <div className="flex items-center gap-2.5">
                           <span className="text-sm shrink-0">{getTaskCategoryIcon(sub.task.category)}</span>
                           <span className="truncate">{sub.task.title}</span>
                         </div>
                       </td>
-                      <td className="py-4 px-4 text-[#6b7280] font-medium">
+                      <td className="py-4 px-4 text-slate-400 font-medium">
                         {getTaskCategoryLabel(sub.task.category)}
                       </td>
                       <td className="py-4 px-4 font-extrabold text-[#059669]">
                         {formatCurrency(Number(sub.task.pricePerWorker))}
                       </td>
-                      <td className="py-4 px-4 text-[#6b7280] font-medium">
+                      <td className="py-4 px-4 text-slate-400 font-medium">
                         {sub.submittedAt ? formatDateTime(sub.submittedAt) : "-"}
                       </td>
                       <td className="py-4 px-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                          sub.status === "APPROVED" || sub.status === "APPEAL_APPROVED" ? "bg-[#e2e8f0] text-[#059669]" :
-                          sub.status === "REJECTED" || sub.status === "APPEAL_REJECTED" ? "bg-[#fee2e2] text-[#c5221f]" :
-                          sub.status === "APPEALING" ? "bg-[#e2e8f0] text-[#059669]" : "bg-[#fef3c7] text-[#b06000]"
+                          sub.status === "APPROVED" || sub.status === "APPEAL_APPROVED" ? "bg-slate-900 text-[#059669]" :
+                          sub.status === "REJECTED" || sub.status === "APPEAL_REJECTED" ? "bg-red-500/100/100/100/10 text-red-400" :
+                          sub.status === "APPEALING" ? "bg-slate-900 text-[#059669]" : "bg-amber-500/100/100/100/10 text-amber-500"
                         }`}>
                           {sub.status === "PENDING" ? "Menunggu" :
                            sub.status === "APPROVED" ? "Selesai" :
@@ -97,7 +97,7 @@ export default async function SubmissionsPage() {
                       <td className="py-4 px-4">
                         <Link 
                           href={`/dashboard/tasks/${sub.taskId}`} 
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-emerald-100/40 rounded-xl text-[10px] font-bold text-[#0f172a] hover:text-[#059669] hover:border-[#059669] transition-colors no-underline bg-white"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-emerald-500/15 rounded-lg text-[10px] font-bold text-slate-200 hover:text-[#059669] hover:border-[#059669] transition-colors no-underline bg-slate-900"
                         >
                           <Eye size={10} />
                           <span>Detail</span>

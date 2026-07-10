@@ -507,16 +507,16 @@ export default function CuanCrashPage() {
     <div className="w-full pb-24 px-2 sm:px-4">
       {/* Header Area */}
       {gameState === "idle" && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 select-none bg-white border border-slate-200/80 shadow-md rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 select-none bg-slate-900 border border-white/5 shadow-md rounded-lg p-4 sm:p-4">
           <div className="flex items-center gap-3">
             <button 
               onClick={() => { GameAudio.playClick(); router.push("/dashboard/game") }}
-              className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors cursor-pointer border-none"
+              className="w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-200 flex items-center justify-center text-slate-300 transition-colors cursor-pointer border-none"
             >
               <ArrowLeft size={18} />
             </button>
             <div>
-              <h1 className="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+              <h1 className="text-base sm:text-lg font-black text-slate-200 uppercase tracking-wider flex items-center gap-2">
                 <Zap className="text-amber-500 fill-amber-500 animate-pulse" size={20} />
                 Cuan Crash
               </h1>
@@ -526,17 +526,17 @@ export default function CuanCrashPage() {
 
           {/* Energy & Audio controls */}
           <div className="flex items-center gap-3 w-full sm:w-auto">
-            <div className="flex-1 sm:flex-initial flex items-center gap-2 bg-emerald-50 border border-emerald-100/50 rounded-xl px-3 py-1.5 min-w-[90px]">
+            <div className="flex-1 sm:flex-initial flex items-center gap-2 bg-emerald-500/100/100/100/100/100/10 border border-white/5 rounded-lg px-3 py-1.5 min-w-[90px]">
               <BatteryCharging size={16} className="text-emerald-500 shrink-0" />
               <div>
-                <p className="text-[7.5px] font-black text-emerald-600 uppercase tracking-wider">Energi</p>
-                <p className="text-xs font-black text-slate-700 leading-none mt-0.5">{localEnergy}</p>
+                <p className="text-[7.5px] font-black text-emerald-400 uppercase tracking-wider">Energi</p>
+                <p className="text-xs font-black text-slate-300 leading-none mt-0.5">{localEnergy}</p>
               </div>
             </div>
 
             <button
               onClick={() => setAudioEnabled(!audioEnabled)}
-              className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border-none text-slate-650 flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-200 border-none text-slate-650 flex items-center justify-center shrink-0 cursor-pointer"
             >
               {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
             </button>
@@ -545,30 +545,30 @@ export default function CuanCrashPage() {
       )}
 
       {/* Main Game Screen */}
-      <div className={`w-full max-w-4xl mx-auto text-slate-800 transition-all duration-300 ${gameState !== "idle" ? 'bg-transparent border-none shadow-none p-0' : 'bg-white border border-slate-200/80 shadow-xl rounded-3xl p-5 md:p-6'}`}>
+      <div className={`w-full max-w-4xl mx-auto text-slate-200 transition-all duration-300 ${gameState !== "idle" ? 'bg-transparent border-none shadow-none p-0' : 'bg-slate-900 border border-white/5 shadow-xl rounded-lg p-4 md:p-4'}`}>
         {gameState === "idle" ? (
           /* Landing Screen */
           <div className="flex flex-col items-center justify-center py-12 text-center select-none">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 mb-6">
+            <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 mb-6">
               <Flame size={40} className="animate-bounce" />
             </div>
 
-            <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest">Cuan Crash</h2>
+            <h2 className="text-lg font-black text-slate-200 uppercase tracking-widest">Cuan Crash</h2>
             <p className="text-xs text-slate-500 max-w-sm font-semibold mt-2.5 leading-relaxed">
               Tarik keuntungan dari kenaikan multiplier roket emas secepat mungkin! Semakin lama roket terbang, semakin besar keuntungan Anda, tetapi jika ia meledak sebelum Anda mengambil cuan, poin Anda hangus!
             </p>
 
             <div className="grid grid-cols-2 gap-4 max-w-xs w-full mt-8 mb-8">
-              <div className="bg-slate-50 border border-slate-100 p-3 rounded-xl text-center">
+              <div className="bg-slate-900 border border-white/5 p-3 rounded-lg text-center">
                 <span className="text-[8px] font-black uppercase text-slate-400 tracking-wider">Biaya Energi</span>
-                <p className="text-sm font-black text-slate-700 mt-1 flex items-center justify-center gap-1">
+                <p className="text-sm font-black text-slate-300 mt-1 flex items-center justify-center gap-1">
                   <Zap size={13} className="text-emerald-500 fill-emerald-500" />
                   {config?.crashEnergyCost ?? 10}
                 </p>
               </div>
-              <div className="bg-slate-50 border border-slate-100 p-3 rounded-xl text-center">
+              <div className="bg-slate-900 border border-white/5 p-3 rounded-lg text-center">
                 <span className="text-[8px] font-black uppercase text-slate-400 tracking-wider">Rasio Reward</span>
-                <p className="text-sm font-black text-emerald-600 mt-1 flex items-center justify-center gap-0.5">
+                <p className="text-sm font-black text-emerald-400 mt-1 flex items-center justify-center gap-0.5">
                   <Coins size={13} />
                   {formatCurrency(Math.floor(100 / (config?.crashRatio ?? 10)))}/100 skor
                 </p>
@@ -577,7 +577,7 @@ export default function CuanCrashPage() {
 
             <button
               onClick={handleStartFlight}
-              className="px-8 py-3 rounded-2xl font-black text-[12px] uppercase tracking-widest transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 active:scale-98 cursor-pointer border-none"
+              className="px-8 py-3 rounded-lg font-black text-[12px] uppercase tracking-widest transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 active:scale-98 cursor-pointer border-none"
             >
               Luncurkan Roket
             </button>
@@ -591,29 +591,29 @@ export default function CuanCrashPage() {
               <div className="flex items-center gap-2">
                 <button 
                   onClick={() => { GameAudio.playClick(); router.push("/dashboard/game") }}
-                  className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors border-none cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-200 flex items-center justify-center text-slate-300 transition-colors border-none cursor-pointer"
                   title="Kembali ke Lobby"
                 >
                   <ArrowLeft size={18} />
                 </button>
-                <div className="bg-slate-100 px-3 py-1.5 rounded-xl text-center">
+                <div className="bg-slate-700 px-3 py-1.5 rounded-lg text-center">
                   <span className="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider block">Multiplier</span>
-                  <span className={`text-sm font-black transition-colors ${gameState === 'flying' ? 'text-amber-600' : 'text-slate-700'}`}>
+                  <span className={`text-sm font-black transition-colors ${gameState === 'flying' ? 'text-amber-400' : 'text-slate-300'}`}>
                     {(isNaN(multiplier) ? 1.00 : multiplier).toFixed(2)}x
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="bg-emerald-50 border border-emerald-100/50 px-4 py-1.5 rounded-xl text-right">
-                  <span className="text-[8.5px] font-bold text-emerald-600 uppercase tracking-wider block">Estimasi Skor</span>
-                  <span className="text-sm font-black text-emerald-700">
+                <div className="bg-emerald-500/100/100/100/100/100/10 border border-white/5 px-4 py-1.5 rounded-lg text-right">
+                  <span className="text-[8.5px] font-bold text-emerald-400 uppercase tracking-wider block">Estimasi Skor</span>
+                  <span className="text-sm font-black text-emerald-400">
                     {Math.floor((isNaN(multiplier) ? 1.00 : multiplier) * 100)}
                   </span>
                 </div>
                 <button
                   onClick={() => setAudioEnabled(!audioEnabled)}
-                  className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border-none text-slate-650 flex items-center justify-center cursor-pointer shrink-0"
+                  className="w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-200 border-none text-slate-650 flex items-center justify-center cursor-pointer shrink-0"
                 >
                   {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
                 </button>
@@ -621,7 +621,7 @@ export default function CuanCrashPage() {
             </div>
 
             {/* Canvas Screen */}
-            <div className="w-full border border-slate-250 bg-slate-900 rounded-3xl overflow-hidden shadow-inner flex justify-center relative aspect-[4/3]">
+            <div className="w-full border border-slate-250 bg-slate-900 rounded-lg overflow-hidden shadow-inner flex justify-center relative aspect-[4/3]">
               <canvas
                 ref={canvasRef}
                 width={640}
@@ -635,7 +635,7 @@ export default function CuanCrashPage() {
               {gameState === "flying" && (
                 <button
                   onClick={handleCashOut}
-                  className="px-12 py-4 rounded-2xl font-black text-[14px] uppercase tracking-widest transition-all bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-xl active:scale-95 cursor-pointer border-none flex items-center gap-2"
+                  className="px-12 py-4 rounded-lg font-black text-[14px] uppercase tracking-widest transition-all bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-xl active:scale-95 cursor-pointer border-none flex items-center gap-2"
                 >
                   <Coins size={18} />
                   AMBIL CUAN
@@ -646,7 +646,7 @@ export default function CuanCrashPage() {
                 <button
                   disabled={submittingRef.current}
                   onClick={handleStartFlight}
-                  className="px-12 py-4 rounded-2xl font-black text-[12px] uppercase tracking-widest transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20 hover:shadow-lg active:scale-95 cursor-pointer border-none flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-12 py-4 rounded-lg font-black text-[12px] uppercase tracking-widest transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20 hover:shadow-lg active:scale-95 cursor-pointer border-none flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Play size={16} />
                   Terbang Lagi
@@ -664,25 +664,25 @@ export default function CuanCrashPage() {
       {/* Adsterra Revive Modal */}
       {modalType === "revive" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in select-none">
-          <div className="w-full max-w-sm bg-white border border-slate-250 rounded-3xl p-6 shadow-2xl text-center flex flex-col items-center">
+          <div className="w-full max-w-sm bg-slate-900 border border-slate-250 rounded-lg p-4 shadow-2xl text-center flex flex-col items-center">
             
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-4 animate-pulse">
+            <div className="w-14 h-14 rounded-full bg-emerald-500/100/100/100/100/100/100/10 flex items-center justify-center text-emerald-500 mb-4 animate-pulse">
               <Shield size={28} />
             </div>
 
-            <h3 className="text-base font-black text-slate-800 uppercase tracking-wider">Roket Meledak!</h3>
+            <h3 className="text-base font-black text-slate-200 uppercase tracking-wider">Roket Meledak!</h3>
             <p className="text-[11px] text-slate-500 font-semibold mt-1">
               Gunakan Perisai Darurat untuk melanjutkan penerbangan dari multiplier terakhir secara aman selama 3 detik!
             </p>
 
-            <div className="my-5 w-full bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col gap-2.5">
+            <div className="my-5 w-full bg-slate-900 border border-white/5 rounded-lg p-4 flex flex-col gap-2.5">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold text-slate-400">Multiplier Terakhir</span>
-                <span className="font-black text-slate-700">{(isNaN(multiplier) ? 1.00 : multiplier).toFixed(2)}x</span>
+                <span className="font-black text-slate-300">{(isNaN(multiplier) ? 1.00 : multiplier).toFixed(2)}x</span>
               </div>
-              <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-2.5">
+              <div className="flex justify-between items-center text-xs border-t border-white/5 pt-2.5">
                 <span className="font-bold text-slate-400">Proteksi Perisai</span>
-                <span className="font-black text-emerald-600">3 Detik Aman</span>
+                <span className="font-black text-emerald-400">3 Detik Aman</span>
               </div>
             </div>
 
@@ -690,14 +690,14 @@ export default function CuanCrashPage() {
               {refillState === "cooldown" ? (
                 <button
                   disabled
-                  className="w-full py-2.5 rounded-xl font-black text-[12px] uppercase tracking-wider bg-slate-100 text-slate-400 border-none cursor-not-allowed"
+                  className="w-full py-2.5 rounded-lg font-black text-[12px] uppercase tracking-wider bg-slate-700 text-slate-400 border-none cursor-not-allowed"
                 >
                   Menghubungkan sponsor ({cooldownLeft}s)
                 </button>
               ) : (
                 <button
                   onClick={triggerRevive}
-                  className="w-full py-2.5 rounded-xl font-black text-[12px] uppercase tracking-wider bg-gradient-to-r from-emerald-500 to-emerald-600 text-white transition-all shadow-md shadow-emerald-500/20 hover:shadow-lg cursor-pointer border-none flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 rounded-lg font-black text-[12px] uppercase tracking-wider bg-gradient-to-r from-emerald-500 to-emerald-600 text-white transition-all shadow-md shadow-emerald-500/20 hover:shadow-lg cursor-pointer border-none flex items-center justify-center gap-1.5"
                 >
                   <Shield size={14} />
                   Aktifkan Perisai Sponsor
@@ -707,7 +707,7 @@ export default function CuanCrashPage() {
               <button
                 disabled={refillState === "cooldown"}
                 onClick={() => { GameAudio.playClick(); setModalType(null); handleSubmitScore(0) }}
-                className="w-full py-2.5 rounded-xl font-black text-[10.5px] uppercase tracking-wider bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer border-none disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-2.5 rounded-lg font-black text-[10.5px] uppercase tracking-wider bg-slate-700 hover:bg-slate-200 text-slate-300 transition-all cursor-pointer border-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Tidak, Simpan Poin 0
               </button>
@@ -720,38 +720,38 @@ export default function CuanCrashPage() {
       {/* Game Over Modal */}
       {modalType === "gameover" && gameResult && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in select-none">
-          <div className="w-full max-w-sm bg-white border border-slate-250 rounded-3xl p-6 shadow-2xl text-center flex flex-col items-center">
+          <div className="w-full max-w-sm bg-slate-900 border border-slate-250 rounded-lg p-4 shadow-2xl text-center flex flex-col items-center">
             
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-4 animate-bounce">
+            <div className="w-14 h-14 rounded-full bg-emerald-500/100/100/100/100/100/100/10 flex items-center justify-center text-emerald-500 mb-4 animate-bounce">
               <Trophy size={28} />
             </div>
 
-            <h3 className="text-base font-black text-slate-800 uppercase tracking-wider">Permainan Selesai</h3>
+            <h3 className="text-base font-black text-slate-200 uppercase tracking-wider">Permainan Selesai</h3>
             <p className="text-[11px] text-slate-500 font-semibold mt-1">{gameResult.message}</p>
 
-            <div className="my-5 w-full bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col gap-2.5">
+            <div className="my-5 w-full bg-slate-900 border border-white/5 rounded-lg p-4 flex flex-col gap-2.5">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold text-slate-400">Multiplier Cash Out</span>
-                <span className="font-black text-slate-700">{(score / 100).toFixed(2)}x</span>
+                <span className="font-black text-slate-300">{(score / 100).toFixed(2)}x</span>
               </div>
-              <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-2.5">
+              <div className="flex justify-between items-center text-xs border-t border-white/5 pt-2.5">
                 <span className="font-bold text-slate-400">Skor Akhir</span>
-                <span className="font-black text-slate-700">{score}</span>
+                <span className="font-black text-slate-300">{score}</span>
               </div>
-              <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-2.5">
+              <div className="flex justify-between items-center text-xs border-t border-white/5 pt-2.5">
                 <span className="font-bold text-slate-400">Dollar Diperoleh</span>
-                <span className="font-black text-emerald-600">+{formatCurrency(gameResult.reward)}</span>
+                <span className="font-black text-emerald-400">+{formatCurrency(gameResult.reward)}</span>
               </div>
-              <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-2.5">
+              <div className="flex justify-between items-center text-xs border-t border-white/5 pt-2.5">
                 <span className="font-bold text-slate-400">XP Diperoleh</span>
-                <span className="font-black text-violet-600">+{gameResult.xp} XP</span>
+                <span className="font-black text-violet-400">+{gameResult.xp} XP</span>
               </div>
             </div>
 
             <div className="flex gap-3 w-full">
               <button
                 onClick={() => { GameAudio.playClick(); router.push("/dashboard/game") }}
-                className="flex-1 py-2.5 rounded-xl font-black text-[10.5px] uppercase tracking-wider bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer border-none"
+                className="flex-1 py-2.5 rounded-lg font-black text-[10.5px] uppercase tracking-wider bg-slate-700 hover:bg-slate-200 text-slate-300 transition-all cursor-pointer border-none"
               >
                 Kembali
               </button>
@@ -763,7 +763,7 @@ export default function CuanCrashPage() {
                   }
                   handleStartFlight()
                 }}
-                className="flex-1 py-2.5 rounded-xl font-black text-[10.5px] uppercase tracking-wider bg-gradient-to-r from-emerald-500 to-emerald-600 text-white transition-all shadow-md shadow-emerald-500/20 hover:shadow-lg cursor-pointer border-none"
+                className="flex-1 py-2.5 rounded-lg font-black text-[10.5px] uppercase tracking-wider bg-gradient-to-r from-emerald-500 to-emerald-600 text-white transition-all shadow-md shadow-emerald-500/20 hover:shadow-lg cursor-pointer border-none"
               >
                 Main Lagi
               </button>

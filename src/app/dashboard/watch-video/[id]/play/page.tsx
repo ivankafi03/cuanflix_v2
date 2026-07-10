@@ -248,7 +248,7 @@ export default function MoviePlayerPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-3">
         <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin shrink-0" />
-        <span className="text-sm text-gray-500 font-semibold">Menyiapkan pemutar video CuanFlix...</span>
+        <span className="text-sm text-slate-400 font-semibold">Menyiapkan pemutar video CuanFlix...</span>
       </div>
     )
   }
@@ -256,23 +256,23 @@ export default function MoviePlayerPage() {
   if (!movie) return null
 
   return (
-    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6 select-none">
+    <div className="p-4 sm:p-4 max-w-5xl mx-auto space-y-6 select-none">
       
       {/* BACK NAVIGATION */}
       <Link 
         href={`/dashboard/watch-video/${movie.id}`}
-        className="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 no-underline font-bold text-xs sm:text-sm transition-colors"
+        className="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 no-underline font-bold text-xs sm:text-sm transition-colors"
       >
         <ArrowLeft size={16} />
         Kembali ke Detail Film
       </Link>
 
       {/* GOOGLE DRIVE REDIRECT CARD (Premium Glassmorphic Style, No Emojis) */}
-      <div className="bg-slate-950 text-white rounded-3xl border border-emerald-500/10 p-6 sm:p-10 shadow-xl relative overflow-hidden">
+      <div className="bg-slate-950 text-white rounded-lg border border-emerald-500/10 p-4 sm:p-10 shadow-xl relative overflow-hidden">
         {/* Background glow decoration */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-emerald-500/100/100/100/100/100/100/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-8 max-w-3xl mx-auto">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-4 sm:gap-4 max-w-3xl mx-auto">
           {/* Movie Poster Thumbnail (with 3D Tilt & Mobile Sway Effect) */}
           {movie.thumbnail && (
             <div className="w-36 sm:w-44 shrink-0 flex justify-center">
@@ -290,7 +290,7 @@ export default function MoviePlayerPage() {
                 }
               `}} />
               <div 
-                className={`w-full rounded-2xl overflow-hidden border border-emerald-500/20 shadow-lg cursor-pointer ${
+                className={`w-full rounded-lg overflow-hidden border border-emerald-500/20 shadow-lg cursor-pointer ${
                   !isHovered ? 'idle-sway-animate' : ''
                 }`}
                 style={isHovered ? tiltStyle : { transition: "transform 0.5s ease" }}
@@ -310,13 +310,13 @@ export default function MoviePlayerPage() {
           )}
 
           <div className="flex-1 text-center md:text-left space-y-4">
-            <div className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+            <div className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-emerald-500/100/100/100/100/100/100/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
               Pemutaran Film Eksternal
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
               {movie.title}
             </h2>
-            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed font-semibold">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-semibold">
               Untuk kualitas streaming terbaik tanpa kendala pemutaran, Anda akan diarahkan langsung ke Google Drive resmi kami.
             </p>
             
@@ -326,7 +326,7 @@ export default function MoviePlayerPage() {
                   href={`https://vidsrc.to/embed/movie/${movie.imdbId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all no-underline w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg font-black text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all no-underline w-full sm:w-auto"
                 >
                   <Play size={15} className="fill-white" />
                   Mulai Nonton Film
@@ -336,19 +336,19 @@ export default function MoviePlayerPage() {
                   href={decodedVideoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all no-underline w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg font-black text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all no-underline w-full sm:w-auto"
                 >
                   <Play size={15} className="fill-white" />
                   Tonton di Google Drive
                 </a>
               ) : (
-                <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-3.5 text-red-400 text-xs font-bold w-full">
+                <div className="bg-red-500/100/100/100/100/100/100/10 border border-red-500/20 rounded-lg p-3.5 text-red-400 text-xs font-bold w-full">
                   Link streaming Google Drive belum tersedia untuk film ini. Silakan hubungi admin.
                 </div>
               )}
             </div>
             
-            <p className="text-[10px] text-gray-500 font-bold">
+            <p className="text-[10px] text-slate-400 font-bold">
               Setelah selesai menonton, silakan kembali ke halaman ini untuk mengklaim saldo reward menonton Anda.
             </p>
           </div>
@@ -357,12 +357,12 @@ export default function MoviePlayerPage() {
 
       {/* DAILY WATCH REWARD CLAIM CARD (No Emojis) */}
       {movie.isVip && (
-        <div className="bg-white rounded-3xl border border-emerald-100/30 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="bg-slate-900 rounded-lg border border-emerald-500/15 p-4 sm:p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-xs sm:text-sm font-black text-emerald-950 uppercase tracking-wide">
+            <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide">
               Hadiah Nonton Film Harian
             </h3>
-            <p className="text-[10px] sm:text-xs text-gray-500 font-semibold leading-relaxed">
+            <p className="text-[10px] sm:text-xs text-slate-400 font-semibold leading-relaxed">
               {movie.hasClaimedToday 
                 ? "Hadiah menonton hari ini sudah diklaim. Kembali lagi besok untuk mengklaim reward Anda berikutnya."
                 : "Anda berhak mengklaim reward menonton film hari ini ke saldo akun Anda."}
@@ -373,7 +373,7 @@ export default function MoviePlayerPage() {
             <button
               onClick={handleClaimReward}
               disabled={claimingReward}
-              className="px-6 py-3 rounded-2xl font-black text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-md shadow-emerald-600/15 shrink-0"
+              className="px-6 py-3 rounded-lg font-black text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-md shadow-emerald-600/15 shrink-0"
             >
               {claimingReward ? "Memproses..." : "Klaim Saldo Nonton Film"}
             </button>
@@ -383,9 +383,9 @@ export default function MoviePlayerPage() {
 
       {/* SHARE TO EARN CARD (No Emojis, USD display) */}
       {movie.isVip && userProfile && (
-        <div className="bg-gradient-to-br from-emerald-950 to-emerald-900 text-white rounded-3xl border border-amber-400/10 p-5 sm:p-6 shadow-md space-y-4">
+        <div className="bg-gradient-to-br from-emerald-950 to-emerald-900 text-white rounded-lg border border-amber-400/10 p-4 sm:p-4 shadow-md space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-amber-500/100/100/100/100/100/100/10 border border-amber-400/20 flex items-center justify-center text-amber-400 shrink-0">
               <Share2 size={20} />
             </div>
             <div>
@@ -398,7 +398,7 @@ export default function MoviePlayerPage() {
             </div>
           </div>
           
-          <div className="flex gap-2 bg-emerald-900/50 p-2.5 rounded-2xl border border-emerald-800">
+          <div className="flex gap-2 bg-emerald-900/50 p-2.5 rounded-lg border border-emerald-800">
             <input
               type="text"
               readOnly
@@ -407,7 +407,7 @@ export default function MoviePlayerPage() {
             />
             <button
               onClick={handleCopyLink}
-              className="px-4 py-2 rounded-xl text-xs font-black bg-amber-400 hover:bg-amber-500 text-emerald-950 flex items-center gap-1.5 shrink-0 transition-all active:scale-[0.95]"
+              className="px-4 py-2 rounded-lg text-xs font-black bg-amber-400 hover:bg-amber-500/100/100/100/100/100/100 text-white flex items-center gap-1.5 shrink-0 transition-all active:scale-[0.95]"
             >
               {copied ? <Check size={13} /> : <Copy size={13} />}
               {copied ? "Disalin!" : "Salin Link"}

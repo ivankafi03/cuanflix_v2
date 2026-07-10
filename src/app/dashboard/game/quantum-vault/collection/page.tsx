@@ -1278,7 +1278,7 @@ const CollectionCard = React.memo(({ card, qty, onClick }: { card: CardDef; qty:
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "quantum-collection-card relative rounded-xl overflow-hidden transition-transform transition-shadow duration-300 aspect-[0.703] cursor-pointer shadow-md group hover:-translate-y-2 hover:shadow-2xl flex flex-col select-none border bg-slate-950",
+        "quantum-collection-card relative rounded-lg overflow-hidden transition-transform transition-shadow duration-300 aspect-[0.703] cursor-pointer shadow-md group hover:-translate-y-2 hover:shadow-2xl flex flex-col select-none border bg-slate-950",
         owned ? card.borderColor : "border-neutral-800"
       )}
       style={{
@@ -1298,7 +1298,7 @@ const CollectionCard = React.memo(({ card, qty, onClick }: { card: CardDef; qty:
       )}
       {/* Quantity badge overlay */}
       {owned && (
-        <span className="absolute top-3.5 right-3.5 px-2 py-0.5 bg-slate-950/80 rounded text-[10px] font-black text-white border border-white/10 font-mono z-10 font-sans">
+        <span className="absolute top-3.5 right-3.5 px-2 py-0.5 bg-slate-950/80 rounded text-[10px] font-black text-white border border-white/5 font-mono z-10 font-sans">
           x{qty}
         </span>
       )}
@@ -1329,15 +1329,15 @@ const getHUDStyles = (rarity: string) => {
     case 'COMMON':
       return {
         text: 'text-slate-400',
-        border: 'border-slate-500/25',
+        border: 'border-white/50/25',
         borderHover: 'hover:border-slate-400/50',
-        borderFocus: 'border-slate-500',
-        bg: 'bg-slate-950/40',
+        borderFocus: 'border-white/50',
+        bg: 'bg-slate-900',
         glow: 'rgba(148, 163, 184, 0.4)',
         glowClass: 'shadow-[0_0_15px_rgba(148,163,184,0.15)] shadow-slate-500/20',
         gridLine: 'rgba(148, 163, 184, 0.08)',
-        radarCircle: 'border-slate-500/10',
-        radarCircleDashed: 'border-slate-500/15',
+        radarCircle: 'border-white/50/10',
+        radarCircleDashed: 'border-white/50/15',
         scanline: 'bg-slate-400/35 shadow-[0_0_10px_rgba(148,163,184,0.8)]',
         color: '#94a3b8',
         pulse: 'bg-slate-400',
@@ -1456,7 +1456,7 @@ export default function CollectionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4">
         <Loader2 className="w-10 h-10 animate-spin text-[#10b981] mb-2" />
         <span className="text-xs text-neutral-500 font-bold uppercase tracking-wider font-mono">Loading Collection Vault...</span>
       </div>
@@ -1464,13 +1464,12 @@ export default function CollectionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 px-1 py-3 sm:px-3 sm:py-5 md:px-6 md:py-8 font-sans relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/batik-pattern.png')] bg-repeat opacity-[0.02] pointer-events-none mix-blend-multiply" />
+    <div className="min-h-screen bg-transparent text-slate-200 px-1 py-3 sm:px-3 sm:py-5 md:px-6 md:py-8 font-sans relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Navigation & Header Card */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 shadow-sm border border-slate-100/60 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-4 sm:mb-6">
+        <div className="bg-transparent p-1 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-4 mb-4 sm:mb-6">
           <div className="space-y-1">
             <Link 
               href="/dashboard/game/quantum-vault"
@@ -1479,7 +1478,7 @@ export default function CollectionPage() {
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
               <span>Kembali ke Gacha Vault</span>
             </Link>
-            <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-black text-slate-100 tracking-tight flex items-center gap-2.5">
               <Layers className="w-8 h-8 text-[#10b981]" />
               <span>Quantum Vault Collection</span>
             </h1>
@@ -1487,12 +1486,12 @@ export default function CollectionPage() {
           </div>
 
           {/* Stats Bar */}
-          <div className="flex flex-wrap gap-4 items-center bg-slate-50/50 border border-slate-150 rounded-2xl p-4 self-start md:self-auto">
-            <div className="flex flex-col border-r border-slate-200 pr-4">
+          <div className="flex flex-wrap gap-4 items-center bg-black/25 border border-white/5 rounded-lg p-4 self-start md:self-auto">
+            <div className="flex flex-col border-r border-white/5 pr-4">
               <span className="text-[9px] text-neutral-400 font-bold uppercase tracking-wider font-mono">Quantum Score</span>
               <span className="text-lg font-black text-[#10b981] font-mono">{userStatus?.quantumScore || 0}</span>
             </div>
-            <div className="flex flex-col border-r border-slate-200 pr-4">
+            <div className="flex flex-col border-r border-white/5 pr-4">
               <span className="text-[9px] text-neutral-400 font-bold uppercase tracking-wider font-mono">Pecahan Shard</span>
               <span className="text-lg font-black text-indigo-500 font-mono flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-indigo-400" />
@@ -1501,24 +1500,24 @@ export default function CollectionPage() {
             </div>
             <div className="flex flex-col">
               <span className="text-[9px] text-neutral-400 font-bold uppercase tracking-wider font-mono">Progress Album</span>
-              <span className="text-xs font-black text-slate-800 font-mono">{albumProgressCount} / 14 Elemen ({albumPercentage}%)</span>
+              <span className="text-xs font-black text-slate-200 font-mono">{albumProgressCount} / 14 Elemen ({albumPercentage}%)</span>
             </div>
           </div>
         </div>
 
         {/* Album Progress Banner */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 mb-4 sm:mb-6 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 shadow-sm">
+        <div className="bg-slate-900 border border-white/5 rounded-t-md rounded-b-none md:rounded-md p-3.5 sm:p-4 md:p-4 mb-1.5 sm:mb-6 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-4 shadow-sm">
           <div className="flex items-center gap-4 text-left w-full md:w-auto">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#10b981] shrink-0">
+            <div className="w-12 h-12 rounded-lg bg-emerald-500/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center text-[#10b981] shrink-0">
               <Trophy className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Penukaran Album Quantum Vault</h3>
+              <h3 className="text-base font-bold text-slate-100">Penukaran Album Quantum Vault</h3>
               <p className="text-xs text-neutral-500 mt-0.5">Kumpulkan ke-14 elemen album (Common &rarr; Legendary) untuk menukarkannya dengan **$15.00 Saldo + 30 Hari VIP Pass**!</p>
             </div>
           </div>
           <div className="w-full md:w-80 flex flex-col items-end gap-2">
-            <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+            <div className="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden border border-white/5">
               <div 
                 className="h-full bg-gradient-to-r from-[#10b981] to-[#00e5ff] rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
                 style={{ width: `${albumPercentage}%` }}
@@ -1529,7 +1528,7 @@ export default function CollectionPage() {
         </div>
 
         {/* Cards Grid Grouped by Rarity */}
-        <div className="space-y-6 sm:space-y-8">
+        <div className="flex flex-col gap-1.5 md:gap-6 sm:space-y-8">
           {(['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] as const).map((rarity) => {
             const cards = CARDS_LIST.filter(c => c.rarity === rarity)
             if (cards.length === 0) return null
@@ -1541,7 +1540,7 @@ export default function CollectionPage() {
               COMMON: { chapter: "CHAPTER I", title: "COMMON CORES", desc: "Energi dasar penopang makrokosmos. Sederhana, kokoh, dan tangguh.", textClass: "text-slate-500", borderClass: "border-t-slate-400", dotClass: "bg-slate-400 text-slate-400/40" },
               RARE: { chapter: "CHAPTER II", title: "ELEMENTAL MATRICES", desc: "Formasi kristal bertekanan tinggi yang memancarkan getaran ionik aktif.", textClass: "text-cyan-500", borderClass: "border-t-cyan-500", dotClass: "bg-cyan-500 text-cyan-500/40" },
               EPIC: { chapter: "CHAPTER III", title: "MYSTICAL NEXUSES", desc: "Titik temu aliran sihir purba yang memiliki kekuatan restorasi dan manipulasi pertahanan.", textClass: "text-purple-500", borderClass: "border-t-purple-500", dotClass: "bg-purple-500 text-purple-500/40" },
-              LEGENDARY: { chapter: "CHAPTER IV", title: "COSMIC PROTOCOLS", desc: "Mahkota konstelasi bintang yang tersusun dari debu nebula dan materi gelap.", textClass: "text-amber-500", borderClass: "border-t-amber-500", dotClass: "bg-amber-500 text-amber-500/40" },
+              LEGENDARY: { chapter: "CHAPTER IV", title: "COSMIC PROTOCOLS", desc: "Mahkota konstelasi bintang yang tersusun dari debu nebula dan materi gelap.", textClass: "text-amber-500", borderClass: "border-t-amber-500", dotClass: "bg-amber-500/100/100/100/100/100/100 text-amber-500/40" },
               MYTHIC: { 
                 chapter: "CHAPTER V", 
                 title: isMythicDisguised ? "CLASSIFIED PROTOCOL" : "QUANTUM SINGULARITIES", 
@@ -1552,16 +1551,18 @@ export default function CollectionPage() {
               }
             }[rarity]
 
+            const roundedClass = rarity === 'MYTHIC' ? 'rounded-t-none rounded-b-md md:rounded-md' : 'rounded-none md:rounded-md'
             return (
               <div 
                 key={rarity} 
                 className={cn(
-                  "bg-white rounded-2xl sm:rounded-3xl p-2 sm:p-4.5 md:p-5.5 shadow-sm border-t-4 space-y-2.5 sm:space-y-3.5 md:space-y-4.5",
+                  "bg-slate-900 border border-white/5 p-2 sm:p-4.5 md:p-4.5 shadow-sm border-t-4 space-y-2.5 sm:space-y-3.5 md:space-y-4.5",
+                  roundedClass,
                   info.borderClass
                 )}
               >
                 {/* Rarity Group Header (Sub Bab) */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-white/5 pb-2.5">
                   <div className="flex items-center gap-2.5">
                     <span className={cn(
                       "w-2.5 h-5 rounded-full shadow-[0_0_8px_currentColor]",

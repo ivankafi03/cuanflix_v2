@@ -103,35 +103,35 @@ export default function MemberWatchVideoCatalogPage() {
   const featuredMovie = filteredMovies.find(m => m.title.toLowerCase().includes("anak kunti")) || getFeaturedIndonesianMovie(filteredMovies) || filteredMovies[0] || movies[0]
 
   return (
-    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-8 select-none">
+    <div className="p-4 sm:p-4 max-w-7xl mx-auto space-y-8 select-none">
       
       {/* HEADER ROW */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-emerald-950 -tracking-[0.5px]">
+          <h1 className="text-xl sm:text-2xl font-black text-white -tracking-[0.5px]">
             CuanFlix Cinema
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 font-semibold mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-400 font-semibold mt-0.5">
             Tonton ribuan film favorit gratis tanpa lag dan iklan pop-up mengganggu.
           </p>
         </div>
 
         {/* SEARCH BOX */}
         <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 shrink-0" size={16} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 shrink-0" size={16} />
           <input
             type="text"
             placeholder="Cari judul film, aktor, atau sinopsis..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-bold rounded-2xl border border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+            className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-bold rounded-lg border border-white/5 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
           />
         </div>
       </div>
 
       {/* FEATURED MOVIE HERO CARD */}
       {featuredMovie && !searchQuery && selectedGenre === "Semua" && (
-        <div className="relative rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[360px] md:min-h-[400px] w-full bg-slate-950 border border-emerald-500/10 shadow-lg group flex flex-col justify-end">
+        <div className="relative rounded-lg overflow-hidden min-h-[320px] sm:min-h-[360px] md:min-h-[400px] w-full bg-slate-950 border border-emerald-500/10 shadow-lg group flex flex-col justify-end">
           
           {/* Backdrop Image - fills the entire card container */}
           {featuredMovie.thumbnail && (
@@ -147,8 +147,8 @@ export default function MemberWatchVideoCatalogPage() {
           )}
 
           {/* Hero Content - overlays the bottom-left corner of the card */}
-          <div className="relative p-6 sm:p-8 md:p-10 flex flex-col justify-end max-w-xl space-y-3.5 z-10 text-white w-full">
-            <div className="bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full w-fit flex items-center gap-1.5 text-emerald-400 font-bold text-[9px] tracking-wider uppercase">
+          <div className="relative p-4 sm:p-4 md:p-10 flex flex-col justify-end max-w-xl space-y-3.5 z-10 text-white w-full">
+            <div className="bg-emerald-500/100/100/100/100/100/100/10 border border-emerald-500/20 px-2.5 py-1 rounded-full w-fit flex items-center gap-1.5 text-emerald-400 font-bold text-[9px] tracking-wider uppercase">
               <Flame size={10} className="fill-emerald-400" />
               Rekomendasi Utama Hari Ini
             </div>
@@ -156,7 +156,7 @@ export default function MemberWatchVideoCatalogPage() {
               {featuredMovie.title}
             </h2>
             <div className="flex flex-wrap items-center gap-2.5 text-[10px] sm:text-xs text-gray-300 font-bold">
-              <span className="bg-emerald-500 text-white px-2 py-0.5 rounded font-black text-[10px]">
+              <span className="bg-emerald-500/100/100/100/100/100/100 text-white px-2 py-0.5 rounded font-black text-[10px]">
                 {featuredMovie.quality || 'HD'}
               </span>
               <span>•</span>
@@ -170,7 +170,7 @@ export default function MemberWatchVideoCatalogPage() {
             <div className="pt-2">
               <Link 
                 href={`/dashboard/watch-video/${featuredMovie.id}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/15 hover:shadow-emerald-500/25 hover:-translate-y-0.5 transition-all no-underline w-fit"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-extrabold text-xs bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/15 hover:shadow-emerald-500/25 hover:-translate-y-0.5 transition-all no-underline w-fit"
               >
                 <Play size={14} className="fill-white" />
                 Tonton Sekarang
@@ -183,7 +183,7 @@ export default function MemberWatchVideoCatalogPage() {
 
       {/* GENRES FILTER SLIDER */}
       <div className="space-y-3">
-        <h3 className="text-xs sm:text-sm font-black text-emerald-950 flex items-center gap-1.5">
+        <h3 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
           <Film size={15} />
           Pilih Kategori Film
         </h3>
@@ -192,10 +192,10 @@ export default function MemberWatchVideoCatalogPage() {
             <button
               key={genre}
               onClick={() => setSelectedGenre(genre)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 select-none ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shrink-0 select-none ${
                 selectedGenre === genre
-                  ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/15"
-                  : "bg-white text-gray-500 border border-gray-100 hover:bg-emerald-50/30 hover:text-emerald-600"
+                  ? "bg-emerald-500/100/100/100/100/100/100 text-white shadow-md shadow-emerald-500/15"
+                  : "bg-slate-900 text-slate-400 border border-white/5 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/30 hover:text-emerald-400"
               }`}
             >
               {genre}
@@ -207,34 +207,34 @@ export default function MemberWatchVideoCatalogPage() {
       {/* MOVIES GRID */}
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="text-xs sm:text-sm font-black text-emerald-950">
+          <h3 className="text-xs sm:text-sm font-black text-white">
             {selectedGenre === "Semua" ? "Koleksi Film Terbaru" : `Genre: ${selectedGenre}`}
           </h3>
-          <span className="text-[11px] font-bold text-gray-400">
+          <span className="text-[11px] font-bold text-slate-500">
             {filteredMovies.length} Film Ditemukan
           </span>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-6">
+          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-4">
             {Array.from({ length: 12 }).map((_, idx) => (
               <div key={idx} className="flex flex-col gap-1.5 animate-pulse">
-                <div className="aspect-[2/3] w-full bg-gray-100 rounded-2xl" />
-                <div className="h-3 w-3/4 bg-gray-100 rounded" />
-                <div className="h-2.5 w-1/2 bg-gray-100 rounded" />
+                <div className="aspect-[2/3] w-full bg-slate-700 rounded-lg" />
+                <div className="h-3 w-3/4 bg-slate-700 rounded" />
+                <div className="h-2.5 w-1/2 bg-slate-700 rounded" />
               </div>
             ))}
           </div>
         ) : filteredMovies.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-emerald-100/20 text-center shadow-sm">
+          <div className="flex flex-col items-center justify-center py-20 bg-slate-900 rounded-lg border border-emerald-500/10 text-center shadow-sm">
             <Film className="text-gray-300 mb-2 shrink-0 animate-bounce" size={48} />
-            <h4 className="text-sm font-extrabold text-gray-700">Film Tidak Ditemukan</h4>
-            <p className="text-xs text-gray-400 max-w-xs px-4 mt-0.5 leading-relaxed">
+            <h4 className="text-sm font-extrabold text-slate-300">Film Tidak Ditemukan</h4>
+            <p className="text-xs text-slate-500 max-w-xs px-4 mt-0.5 leading-relaxed">
               Kami tidak dapat menemukan film yang cocok. Coba ubah pencarian atau pilih kategori lainnya.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-6">
+          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-4">
             {filteredMovies.map((movie) => (
               <Link 
                 key={movie.id} 
@@ -242,7 +242,7 @@ export default function MemberWatchVideoCatalogPage() {
                 className="flex flex-col gap-1.5 no-underline group"
               >
                 {/* Poster Frame */}
-                <div className="aspect-[2/3] w-full rounded-2xl overflow-hidden relative bg-slate-900 border border-emerald-500/5 shadow-sm group-hover:shadow-md group-hover:border-emerald-500/30 transition-all duration-300">
+                <div className="aspect-[2/3] w-full rounded-lg overflow-hidden relative bg-slate-900 border border-emerald-500/5 shadow-sm group-hover:shadow-md group-hover:border-emerald-500/30 transition-all duration-300">
                   
                   {movie.thumbnail ? (
                     <img 
@@ -251,14 +251,14 @@ export default function MemberWatchVideoCatalogPage() {
                       className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-emerald-500 bg-emerald-50/10">
+                    <div className="w-full h-full flex items-center justify-center text-emerald-500 bg-emerald-500/100/100/100/100/100/10/10">
                       <Film size={32} />
                     </div>
                   )}
 
                   {/* Badges Overlays */}
                   <div className="absolute top-1.5 left-1.5 flex flex-col gap-1.5 z-10 items-start">
-                    <span className="bg-emerald-500 text-white px-1 py-0.5 rounded font-black text-[7px] sm:text-[8px] uppercase tracking-wider shadow-sm w-fit">
+                    <span className="bg-emerald-500/100/100/100/100/100/100 text-white px-1 py-0.5 rounded font-black text-[7px] sm:text-[8px] uppercase tracking-wider shadow-sm w-fit">
                       {movie.quality || 'HD'}
                     </span>
                     {movie.isTester ? (
@@ -266,7 +266,7 @@ export default function MemberWatchVideoCatalogPage() {
                         Gratis
                       </span>
                     ) : (
-                      <span className="bg-gradient-to-r from-amber-400 to-amber-500 text-emerald-950 px-1.5 py-0.5 rounded font-black text-[7px] uppercase tracking-wider shadow-sm w-fit">
+                      <span className="bg-gradient-to-r from-amber-400 to-amber-500 text-white px-1.5 py-0.5 rounded font-black text-[7px] uppercase tracking-wider shadow-sm w-fit">
                         VIP Only
                       </span>
                     )}
@@ -281,7 +281,7 @@ export default function MemberWatchVideoCatalogPage() {
 
                   {/* Play Overlay Hover Effect */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
-                    <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                    <div className="w-8 h-8 rounded-full bg-emerald-500/100/100/100/100/100/100 text-white flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
                       <Play size={14} className="fill-white ml-0.5" />
                     </div>
                   </div>
@@ -289,10 +289,10 @@ export default function MemberWatchVideoCatalogPage() {
 
                 {/* Movie Title & Info */}
                 <div className="min-w-0">
-                  <h4 className="text-[10px] sm:text-[13px] font-extrabold text-emerald-950 truncate group-hover:text-emerald-600 transition-colors leading-tight">
+                  <h4 className="text-[10px] sm:text-[13px] font-extrabold text-white truncate group-hover:text-emerald-400 transition-colors leading-tight">
                     {movie.title}
                   </h4>
-                  <div className="flex items-center gap-1 text-[8px] sm:text-[10px] text-gray-400 font-bold mt-0.5">
+                  <div className="flex items-center gap-1 text-[8px] sm:text-[10px] text-slate-500 font-bold mt-0.5">
                     <span>{movie.releaseDate ? movie.releaseDate.slice(-4) : '-'}</span>
                     <span>•</span>
                     <span className="truncate max-w-[50px] sm:max-w-[80px]">{movie.genre?.split(',')[0]}</span>

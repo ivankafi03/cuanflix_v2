@@ -89,20 +89,20 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="bg-white min-h-screen p-2 rounded-3xl">
+    <div className="bg-slate-900 min-h-screen p-2 rounded-lg">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4 select-none">
         <div>
-          <h1 className="text-lg font-extrabold text-[#0f172a] tracking-tight flex items-center gap-2">
-            <Bell size={24} className="text-[#0f172a]" />
+          <h1 className="text-lg font-extrabold text-slate-200 tracking-tight flex items-center gap-2">
+            <Bell size={24} className="text-slate-200" />
             <span>Notifikasi</span>
           </h1>
-          <p className="text-sm text-[#6b7280] mt-1">Aktivitas terbaru dan pemberitahuan sistem Anda.</p>
+          <p className="text-sm text-slate-400 mt-1">Aktivitas terbaru dan pemberitahuan sistem Anda.</p>
         </div>
 
         {notifications.some((n) => !n.isRead) && (
           <button 
             onClick={markAllAsRead} 
-            className="inline-flex items-center gap-1 px-3 py-2 border border-emerald-100/40 rounded-xl text-xs font-bold text-[#6b7280] hover:text-[#0f172a] hover:bg-[#f8fafc] bg-white transition-colors cursor-pointer shadow-sm select-none"
+            className="inline-flex items-center gap-1 px-3 py-2 border border-emerald-500/15 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-slate-900 bg-slate-900 transition-colors cursor-pointer shadow-sm select-none"
           >
             <Check size={14} />
             <span>Tandai Semua Dibaca</span>
@@ -113,16 +113,16 @@ export default function NotificationsPage() {
       {loading ? (
         <div className="flex flex-col gap-3 select-none">
           {Array(4).fill(0).map((_, i) => (
-            <div key={i} className="skeleton h-20 rounded-2xl bg-[#f8fafc]/40"></div>
+            <div key={i} className="skeleton h-20 rounded-lg bg-slate-900/40"></div>
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-12 text-center select-none shadow-sm max-w-md mx-auto">
-          <div className="text-[#6b7280] flex justify-center mb-4">
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-12 text-center select-none shadow-sm max-w-md mx-auto">
+          <div className="text-slate-400 flex justify-center mb-4">
             <Bell size={48} />
           </div>
-          <h3 className="text-base font-bold text-[#0f172a] mb-1">Tidak ada notifikasi</h3>
-          <p className="text-sm text-[#6b7280]">Semua bersih! Anda tidak memiliki notifikasi baru.</p>
+          <h3 className="text-base font-bold text-slate-200 mb-1">Tidak ada notifikasi</h3>
+          <p className="text-sm text-slate-400">Semua bersih! Anda tidak memiliki notifikasi baru.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -130,32 +130,32 @@ export default function NotificationsPage() {
             <div
               key={n.id}
               onClick={() => handleNotificationClick(n)}
-              className={`border rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-lg hover:shadow-md select-none transition-all cursor-pointer hover:-translate-y-0.5 ${
+              className={`border rounded-lg p-4 flex gap-4 items-center shadow-sm hover:shadow-lg hover:shadow-md select-none transition-all cursor-pointer hover:-translate-y-0.5 ${
                 n.isRead 
-                  ? "bg-white border-emerald-100/40" 
-                  : "bg-emerald-50/15 border-emerald-200/50"
+                  ? "bg-slate-900 border-emerald-500/15" 
+                  : "bg-emerald-500/100/100/100/100/100/10/15 border-emerald-200/50"
               }`}
             >
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 ${
                   n.isRead 
-                    ? "bg-[#f8fafc] text-[#6b7280]" 
-                    : "bg-[#e2e8f0] text-[#059669]"
+                    ? "bg-slate-900 text-slate-400" 
+                    : "bg-slate-900 text-[#059669]"
                 }`}
               >
                 {getNotificationIcon(n.type)}
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className={`text-xs text-[#0f172a] truncate ${n.isRead ? "font-semibold" : "font-black"}`}>
+                <p className={`text-xs text-slate-200 truncate ${n.isRead ? "font-semibold" : "font-black"}`}>
                   {n.title}
                 </p>
-                <p className="text-[11px] text-[#6b7280] mt-0.5 leading-normal">{n.message}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5 leading-normal">{n.message}</p>
                 <p className="text-[10px] text-[#9ca3af] mt-2 font-medium">{formatDateTime(n.createdAt)}</p>
               </div>
 
               {!n.isRead && (
-                <div className="w-2.5 h-2.5 bg-red-500 rounded-full shrink-0 self-center" />
+                <div className="w-2.5 h-2.5 bg-red-500/100/100/100/100/100/100 rounded-full shrink-0 self-center" />
               )}
             </div>
           ))}

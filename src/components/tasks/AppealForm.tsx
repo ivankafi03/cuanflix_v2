@@ -53,7 +53,7 @@ export function AppealForm({ submissionId }: Props) {
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Jelaskan mengapa penolakan ini keliru, berikan bukti teks jika diperlukan..."
-          className="w-full px-3.5 py-2.5 bg-white text-[#0f172a] placeholder-[#9ca3af] border border-[#e2e8f0] rounded-none focus:outline-none focus:ring-2 focus:ring-[#0f172a] text-xs transition-all resize-none"
+          className="w-full px-3.5 py-2.5 bg-slate-900 text-slate-200 placeholder-[#9ca3af] border border-white/5 rounded-none focus:outline-none focus:ring-2 focus:ring-[#0f172a] text-xs transition-all resize-none"
           rows={3}
           required
         />

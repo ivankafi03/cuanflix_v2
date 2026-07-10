@@ -13,7 +13,7 @@ export function DashboardContainer({ children, sidebar, topbar }: DashboardConta
   const { isCollapsed, isMobileOpen, setIsMobileOpen } = useSidebar()
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] relative overflow-x-clip">
+    <div className="min-h-screen bg-[#080b11] relative overflow-x-clip">
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div 

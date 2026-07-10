@@ -1179,21 +1179,21 @@ export default function CuanBolaPage() {
   return (
     <div className="w-full max-w-4xl mx-auto pb-20">
       {/* Header */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 text-slate-800 shadow-xl mb-6 flex items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-slate-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-slate-900 border border-white/5 rounded-lg p-4 sm:p-4 text-slate-200 shadow-xl mb-6 flex items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-slate-9000/5 rounded-full blur-3xl pointer-events-none" />
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={() => {
               if (gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current)
               router.push("/dashboard/game")
             }}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer shrink-0 border border-slate-200/60"
+            className="p-2 rounded-lg bg-slate-700 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer shrink-0 border border-white/5"
           >
             <ArrowLeft size={16} />
           </button>
           <div className="min-w-0">
-            <h1 className="text-sm sm:text-base font-black flex items-center gap-2 truncate text-slate-800">
-              <Trophy size={18} className="text-emerald-600 shrink-0" /> Cuan Bola
+            <h1 className="text-sm sm:text-base font-black flex items-center gap-2 truncate text-slate-200">
+              <Trophy size={18} className="text-emerald-400 shrink-0" /> Cuan Bola
             </h1>
             <p className="text-[9px] sm:text-[10px] text-slate-500 truncate">
               Gerakan karikaturmu, tendang bola dan cetak gol terbanyak!
@@ -1201,54 +1201,54 @@ export default function CuanBolaPage() {
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap text-slate-700">
-            <BatteryCharging size={14} className="text-emerald-600 shrink-0" />
+          <div className="bg-slate-900 border border-white/5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap text-slate-300">
+            <BatteryCharging size={14} className="text-emerald-400 shrink-0" />
             <span className="text-xs sm:text-sm font-black leading-none">{localEnergy}</span>
             <span className="text-[9px] sm:text-[10px] text-slate-400 leading-none">/ {config?.energyMax}</span>
           </div>
           <button
             onClick={() => setAudioEnabled(!audioEnabled)}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-650 cursor-pointer shrink-0 border border-slate-200/60 transition-colors"
+            className="p-2 rounded-lg bg-slate-700 hover:bg-slate-200 text-slate-650 cursor-pointer shrink-0 border border-white/5 transition-colors"
           >
             {audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
           </button>
         </div>
       </div>
 
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-2.5 sm:p-5 shadow-xl flex flex-col items-center min-h-[440px] relative overflow-hidden">
+      <div className="bg-slate-900 border border-white/5 rounded-lg p-2.5 sm:p-4 shadow-xl flex flex-col items-center min-h-[440px] relative overflow-hidden">
         {/* Lobby Start View */}
         {!isPlaying && !modalType && (
-          <div className="flex flex-col items-center justify-center h-full py-12 gap-6 w-full">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+          <div className="flex flex-col items-center justify-center h-full py-12 gap-4 w-full">
+            <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/30">
               <Trophy size={40} className="text-white" />
             </div>
             <div className="text-center">
-              <h2 className="text-xl font-black text-slate-800 mb-2">Cuan Bola</h2>
+              <h2 className="text-xl font-black text-slate-200 mb-2">Cuan Bola</h2>
               <p className="text-[12px] text-slate-500 max-w-sm px-4">
                 Mainkan bola 1vs1 melawan Bot! Gunakan tombol arah kiri/kanan untuk bergerak, atas untuk lompat, dan spasi untuk menendang bola.
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between w-64 shadow-sm">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 flex items-center justify-between w-64 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 flex items-center justify-center text-emerald-400">
                   <BatteryCharging size={20} className="text-emerald-500" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[10px] text-emerald-600 font-extrabold uppercase tracking-widest leading-none mb-1">Biaya Masuk</p>
-                  <p className="text-sm font-black text-slate-800">{config?.soccerEnergyCost ?? 10} Energi</p>
+                  <p className="text-[10px] text-emerald-400 font-extrabold uppercase tracking-widest leading-none mb-1">Biaya Masuk</p>
+                  <p className="text-sm font-black text-slate-200">{config?.soccerEnergyCost ?? 10} Energi</p>
                 </div>
               </div>
-              <div className="text-right border-l border-slate-200 pl-4">
+              <div className="text-right border-l border-white/5 pl-4">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Sisa Energi</p>
-                <p className="text-sm font-black text-slate-700">{localEnergy}</p>
+                <p className="text-sm font-black text-slate-300">{localEnergy}</p>
               </div>
             </div>
             
             {/* Pilihan Kesulitan */}
             <div className="flex flex-col items-center gap-2">
               <p className="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Tingkat Kesulitan</p>
-              <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <div className="flex bg-slate-700 p-1 rounded-lg border border-white/5">
                 {(["easy", "normal", "hard"] as const).map((level) => (
                   <button
                     key={level}
@@ -1275,12 +1275,12 @@ export default function CuanBolaPage() {
             {/* Informasi Kuota Bermain */}
             <div className="text-center">
               {difficulty === "hard" ? (
-                <p className="text-[11px] text-amber-600 font-extrabold uppercase tracking-wider">
+                <p className="text-[11px] text-amber-400 font-extrabold uppercase tracking-wider">
                   Jatah Harian: Tanpa Batas
                 </p>
               ) : (
                 <p className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                  playsToday >= 5 ? "text-rose-600 font-black" : "text-emerald-600"
+                  playsToday >= 5 ? "text-rose-600 font-black" : "text-emerald-400"
                 }`}>
                   Sisa Jatah Harian (Easy/Normal): {Math.max(0, 5 - playsToday)} / 5
                 </p>
@@ -1290,7 +1290,7 @@ export default function CuanBolaPage() {
             <button
               onClick={startGame}
               disabled={localEnergy < (config?.soccerEnergyCost ?? 10) || ((difficulty === "easy" || difficulty === "normal") && playsToday >= 5)}
-              className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-2xl hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer text-[13px] uppercase tracking-wider"
+              className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer text-[13px] uppercase tracking-wider"
             >
               Mulai Main
             </button>
@@ -1301,9 +1301,9 @@ export default function CuanBolaPage() {
         {isPlaying && (
           <div className="flex flex-col items-center gap-4 w-full">
             {/* HUD Status Bar */}
-            <div className="w-full max-w-4xl bg-slate-950/60 border border-slate-800 px-4 py-2.5 rounded-2xl flex items-center justify-between text-white text-xs font-bold shadow-inner">
+            <div className="w-full max-w-4xl bg-slate-900 border border-slate-800 px-4 py-2.5 rounded-lg flex items-center justify-between text-white text-xs font-bold shadow-inner">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/100/100/100/100/100/100" />
                 <span>ANDA: <span className="text-emerald-400 font-black">{playerScore}</span></span>
               </div>
               <div className="px-3 py-1 bg-slate-900 rounded-lg text-amber-400 font-black tracking-widest text-[11px]">
@@ -1311,20 +1311,20 @@ export default function CuanBolaPage() {
               </div>
               <div className="flex items-center gap-2">
                 <span>BOT: <span className="text-emerald-450 font-black">{botScore}</span></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-blue-500/100/100/100/100/100/100" />
               </div>
             </div>
 
             {/* Logical canvas scaling aspect-ratio */}
             <canvas
               ref={canvasRef}
-              className="rounded-2xl border border-slate-800 bg-slate-950 w-full max-w-4xl aspect-[3/2]"
+              className="rounded-lg border border-slate-800 bg-slate-950 w-full max-w-4xl aspect-[3/2]"
               style={{ touchAction: "none" }}
             />
 
             {/* Mobile Touch Gamepad Controller (Arcade Box Style) */}
             {isMobileDevice && (
-              <div className="w-full max-w-md mx-auto mt-3 bg-slate-900 border-t-2 border-amber-500/50 rounded-3xl p-4 shadow-[0_8px_20px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4 select-none relative overflow-visible">
+              <div className="w-full max-w-md mx-auto mt-3 bg-slate-900 border-t-2 border-amber-500/50 rounded-lg p-4 shadow-[0_8px_20px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4 select-none relative overflow-visible">
                 {/* Neon Grid Accents / Cabinet Decals */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-amber-500 opacity-80 rounded-b-md" />
                 
@@ -1362,7 +1362,7 @@ export default function CuanBolaPage() {
                         <div className="w-2 h-8 bg-gradient-to-r from-slate-400 via-slate-100 to-slate-500 shadow-inner rounded-t-sm" />
                         
                         {/* Red Lollipop Top Ball */}
-                        <div className="absolute -top-6 w-9 h-9 rounded-full bg-gradient-to-tr from-rose-900 via-rose-600 to-rose-400 shadow-[inset_-2px_-2px_6px_rgba(0,0,0,0.8),inset_2px_2px_4px_rgba(255,255,255,0.6),0_4px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+                        <div className="absolute -top-4 w-9 h-9 rounded-full bg-gradient-to-tr from-rose-900 via-rose-600 to-rose-400 shadow-[inset_-2px_-2px_6px_rgba(0,0,0,0.8),inset_2px_2px_4px_rgba(255,255,255,0.6),0_4px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
                           {/* Specular light highlight */}
                           <div className="absolute top-1.5 left-1.5 w-2.5 h-1.2 bg-white/60 rounded-full rotate-[-30deg]" />
                         </div>
@@ -1416,20 +1416,20 @@ export default function CuanBolaPage() {
 
         {/* GameOver View */}
         {modalType === "gameover" && gameResult && (
-          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-3xl p-6 z-30">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center max-w-xs w-full shadow-2xl">
+          <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-lg p-4 z-30">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-4 text-center max-w-xs w-full shadow-2xl">
               <Trophy size={40} className="text-amber-500 mx-auto mb-3" />
-              <h3 className="text-lg font-black text-slate-800 mb-1">Hasil Tandingan!</h3>
+              <h3 className="text-lg font-black text-slate-200 mb-1">Hasil Tandingan!</h3>
               <p className="text-[12px] text-slate-500 mb-4">{gameResult.message}</p>
               
               <div className="grid grid-cols-2 gap-3 mb-5">
-                <div className="bg-slate-50 border border-slate-100 rounded-xl p-3">
+                <div className="bg-slate-900 border border-white/5 rounded-lg p-3">
                   <p className="text-[9px] text-slate-400 uppercase font-black">Gol Anda</p>
-                  <p className="text-lg font-black text-slate-800">{playerScore}</p>
+                  <p className="text-lg font-black text-slate-200">{playerScore}</p>
                 </div>
-                <div className="bg-slate-50 border border-slate-100 rounded-xl p-3">
+                <div className="bg-slate-900 border border-white/5 rounded-lg p-3">
                   <p className="text-[9px] text-slate-400 uppercase font-black">Hadiah</p>
-                  <p className="text-lg font-black text-amber-600 font-extrabold">{formatCurrency(gameResult.reward)}</p>
+                  <p className="text-lg font-black text-amber-400 font-extrabold">{formatCurrency(gameResult.reward)}</p>
                 </div>
               </div>
 
@@ -1442,7 +1442,7 @@ export default function CuanBolaPage() {
                   setModalType(null)
                   setIsPlaying(false)
                 }}
-                className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-xl text-[13px] mb-2 cursor-pointer uppercase tracking-wider"
+                className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-black rounded-lg text-[13px] mb-2 cursor-pointer uppercase tracking-wider"
               >
                 Main Lagi
               </button>
@@ -1451,7 +1451,7 @@ export default function CuanBolaPage() {
                   if (gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current)
                   router.push("/dashboard/game")
                 }}
-                className="w-full py-2 text-[12px] text-slate-500 font-bold hover:text-slate-800 cursor-pointer uppercase tracking-wider"
+                className="w-full py-2 text-[12px] text-slate-500 font-bold hover:text-slate-200 cursor-pointer uppercase tracking-wider"
               >
                 ← Hub Game
               </button>

@@ -314,8 +314,8 @@ export default function AdminGameConfigPage() {
   if (loading || status === "loading") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3">
-        <RefreshCw size={28} className="text-emerald-600 animate-spin" />
-        <p className="text-sm font-semibold text-emerald-900">Memuat konfigurasi...</p>
+        <RefreshCw size={28} className="text-emerald-400 animate-spin" />
+        <p className="text-sm font-semibold text-emerald-200">Memuat konfigurasi...</p>
       </div>
     )
   }
@@ -325,27 +325,27 @@ export default function AdminGameConfigPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-xl font-extrabold text-emerald-950 tracking-tight flex items-center gap-2">
-            <Gamepad2 size={24} className="text-emerald-600" />
+          <h1 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+            <Gamepad2 size={24} className="text-emerald-400" />
             Konfigurasi Game Zone
           </h1>
-          <p className="text-[13px] text-gray-500 mt-1 font-medium">
+          <p className="text-[13px] text-slate-400 mt-1 font-medium">
             Atur keseimbangan gameplay, konversi cuan, dan simulasi penayangan iklan sponsor.
           </p>
         </div>
         
         {/* Toggle Game Enabled */}
-        <div className="flex items-center gap-3 bg-white border border-emerald-100/50 p-2.5 px-4 rounded-2xl shadow-sm">
-          <span className="text-[12px] font-bold text-emerald-950">Status Game Zone</span>
+        <div className="flex items-center gap-3 bg-slate-900 border border-white/5 p-2.5 px-4 rounded-lg shadow-sm">
+          <span className="text-[12px] font-bold text-white">Status Game Zone</span>
           <button
             type="button"
             onClick={() => setEnabled(!enabled)}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              enabled ? "bg-emerald-600" : "bg-gray-200"
+              enabled ? "bg-emerald-600" : "bg-slate-600"
             }`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-900 shadow ring-0 transition duration-200 ease-in-out ${
                 enabled ? "translate-x-5" : "translate-x-0"
               }`}
             />
@@ -355,56 +355,56 @@ export default function AdminGameConfigPage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Row 1: Finansial & Limit */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Daily Max Earning */}
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <Coins size={14} className="text-emerald-600" />
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <Coins size={14} className="text-emerald-400" />
               Maks Pendapatan Harian Member ($)
             </label>
             <input
               type="number"
               value={dailyMaxEarning}
               onChange={e => setDailyMaxEarning(Math.max(0, parseFloat(e.target.value) || 0))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="0"
               step="0.01"
               placeholder="Contoh: 1.50"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Batas maksimum dolar (USD) yang dapat diperoleh member dari game per hari. Jika limit tercapai, member hanya mendapat XP. (Contoh: 1.50 = $1.50)
             </p>
           </div>
 
           {/* Max Energy */}
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <Zap size={14} className="text-emerald-600" />
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <Zap size={14} className="text-emerald-400" />
               Maks Energi Harian
             </label>
             <input
               type="number"
               value={energyMax}
               onChange={e => setEnergyMax(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="1"
               placeholder="Contoh: 100"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Kapasitas maksimal energi user. Bermain game mengurangi energi ini, dan harus diisi ulang via link sponsor.
             </p>
           </div>
         </div>
 
         {/* Section: Bonus Pendaftaran & Batas Penarikan */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-[13px] font-extrabold text-emerald-950 uppercase tracking-wider mb-4 flex items-center gap-2">
-            <Coins size={16} className="text-emerald-600" />
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+          <h3 className="text-[13px] font-extrabold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <Coins size={16} className="text-emerald-400" />
             Bonus Pendaftaran & Batasan Penarikan
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
                 Bonus Pendaftaran ($)
@@ -413,12 +413,12 @@ export default function AdminGameConfigPage() {
                 type="number"
                 value={signupBonusAmount}
                 onChange={e => setSignupBonusAmount(Math.max(0, parseFloat(e.target.value) || 0))}
-                className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                 min="0"
                 step="0.01"
                 required
               />
-              <p className="text-[9px] text-gray-400 font-semibold mt-1">
+              <p className="text-[9px] text-slate-500 font-semibold mt-1">
                 Saldo gratis yang langsung diperoleh member saat mendaftar. (Contoh: 0.30 = $0.30)
               </p>
             </div>
@@ -431,12 +431,12 @@ export default function AdminGameConfigPage() {
                 type="number"
                 value={minWithdrawFirst}
                 onChange={e => setMinWithdrawFirst(Math.max(0, parseFloat(e.target.value) || 0))}
-                className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                 min="0"
                 step="0.01"
                 required
               />
-              <p className="text-[9px] text-gray-400 font-semibold mt-1">
+              <p className="text-[9px] text-slate-500 font-semibold mt-1">
                 Batas minimum penarikan dana untuk transaksi pertama kali. (Contoh: 0.30 = $0.30)
               </p>
             </div>
@@ -449,12 +449,12 @@ export default function AdminGameConfigPage() {
                 type="number"
                 value={minWithdrawSubsequent}
                 onChange={e => setMinWithdrawSubsequent(Math.max(0, parseFloat(e.target.value) || 0))}
-                className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                 min="0"
                 step="0.01"
                 required
               />
-              <p className="text-[9px] text-gray-400 font-semibold mt-1">
+              <p className="text-[9px] text-slate-500 font-semibold mt-1">
                 Batas minimum penarikan dana setelah transaksi pertama. (Contoh: 50.00 = $50.00)
               </p>
             </div>
@@ -462,17 +462,17 @@ export default function AdminGameConfigPage() {
         </div>
 
         {/* Section: Detail per Game */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-[13px] font-extrabold text-emerald-950 uppercase tracking-wider mb-4 flex items-center gap-2">
-            <Gamepad2 size={16} className="text-emerald-600" />
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+          <h3 className="text-[13px] font-extrabold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <Gamepad2 size={16} className="text-emerald-400" />
             Detail Konversi & Biaya per Game
           </h3>
           
           <div className="space-y-6">
             {/* Cuan Tap */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <MousePointerClick size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <MousePointerClick size={14} className="text-emerald-400" />
                 Cuan Tap (Clicker)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -482,12 +482,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={tapRatio}
                     onChange={e => setTapRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: 1 klik koin = +1 skor. Energi yang berkurang = 1 energi per klik. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: 1 klik koin = +1 skor. Energi yang berkurang = 1 energi per klik. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Batas Skor Maksimal</label>
@@ -495,21 +495,21 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={tapMaxScore}
                     onChange={e => setTapMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
                 </div>
-                <div className="flex items-center text-[10px] text-gray-400 font-semibold mt-4">
+                <div className="flex items-center text-[10px] text-slate-500 font-semibold mt-4">
                   * Biaya energi untuk Cuan Tap dinamis (1 energi per klik koin).
                 </div>
               </div>
             </div>
 
             {/* Cuan Catch */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Coins size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Coins size={14} className="text-emerald-400" />
                 Cuan Catch
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -519,12 +519,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={catchRatio}
                     onChange={e => setCatchRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Koin Emas = +10, Celengan Babi = +20, Hati = +5, Berlian = +50, Bom = -15. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Koin Emas = +10, Celengan Babi = +20, Hati = +5, Berlian = +50, Bom = -15. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -532,7 +532,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={catchEnergyCost}
                     onChange={e => setCatchEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -543,7 +543,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={catchMaxScore}
                     onChange={e => setCatchMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -552,9 +552,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Runner */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Runner
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -564,12 +564,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={runnerRatio}
                     onChange={e => setRunnerRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Koin Emas = +10 skor. Jarak lari juga menambah skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Koin Emas = +10 skor. Jarak lari juga menambah skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -577,7 +577,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={runnerEnergyCost}
                     onChange={e => setRunnerEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -588,7 +588,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={runnerMaxScore}
                     onChange={e => setRunnerMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -597,9 +597,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Match */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Match (Match-3)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -609,12 +609,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={matchRatio}
                     onChange={e => setMatchRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Pecah 3 blok sejajar = +10 skor (~3.33 skor per blok). (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Pecah 3 blok sejajar = +10 skor (~3.33 skor per blok). (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -622,7 +622,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={matchEnergyCost}
                     onChange={e => setMatchEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -633,27 +633,27 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={matchMaxScore}
                     onChange={e => setMatchMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
                 </div>
               </div>
               {/* Ad Replay Toggle */}
-              <div className="mt-4 flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-3">
+              <div className="mt-4 flex items-center justify-between bg-slate-900 border border-white/5 rounded-lg px-4 py-3">
                 <div>
-                  <p className="text-[12px] font-bold text-slate-700">Iklan Paksa saat Main Lagi (Semua Game)</p>
+                  <p className="text-[12px] font-bold text-slate-300">Iklan Paksa saat Main Lagi (Semua Game)</p>
                   <p className="text-[10px] text-slate-400 font-semibold mt-0.5">Jika aktif, pemain diarahkan ke halaman iklan setiap kali klik "Main Lagi" di semua game.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setReplayAd(!replayAd)}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ml-4 ${
-                    replayAd ? "bg-emerald-600" : "bg-gray-200"
+                    replayAd ? "bg-emerald-600" : "bg-slate-600"
                   }`}
                 >
                   <span
-                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-900 shadow ring-0 transition duration-200 ease-in-out ${
                       replayAd ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
@@ -662,9 +662,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Flappy Cuan */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Flappy Cuan
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -674,12 +674,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={flappyRatio}
                     onChange={e => setFlappyRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Melewati 1 pipa rintangan = +1 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Melewati 1 pipa rintangan = +1 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -687,7 +687,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={flappyEnergyCost}
                     onChange={e => setFlappyEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -698,7 +698,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={flappyMaxScore}
                     onChange={e => setFlappyMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -707,9 +707,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Ular Cuan */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Ular Cuan (Snake)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -719,12 +719,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={snakeRatio}
                     onChange={e => setSnakeRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Memakan 1 makanan = +10 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Memakan 1 makanan = +10 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -732,7 +732,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={snakeEnergyCost}
                     onChange={e => setSnakeEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -743,7 +743,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={snakeMaxScore}
                     onChange={e => setSnakeMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -752,9 +752,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Space */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Space (Space Shooter)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -764,12 +764,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={spaceRatio}
                     onChange={e => setSpaceRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Hancurkan Asteroid/Musuh = +5, Alien = +20, Celengan Terbang = +15 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Hancurkan Asteroid/Musuh = +5, Alien = +20, Celengan Terbang = +15 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -777,7 +777,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={spaceEnergyCost}
                     onChange={e => setSpaceEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -788,7 +788,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={spaceMaxScore}
                     onChange={e => setSpaceMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -797,9 +797,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Jump */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Jump (Doodle Jump)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -809,12 +809,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={jumpRatio}
                     onChange={e => setJumpRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Koin Emas = +15 skor. Ketinggian lompatan juga menambah skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Koin Emas = +15 skor. Ketinggian lompatan juga menambah skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -822,7 +822,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={jumpEnergyCost}
                     onChange={e => setJumpEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -833,7 +833,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={jumpMaxScore}
                     onChange={e => setJumpMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -842,9 +842,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Tower */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Tower (Stack Builder)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -854,12 +854,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={towerRatio}
                     onChange={e => setTowerRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Tumpukan Sempurna (Perfect) = +15, Tumpukan Normal = +10 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Tumpukan Sempurna (Perfect) = +15, Tumpukan Normal = +10 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -867,7 +867,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={towerEnergyCost}
                     onChange={e => setTowerEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -878,7 +878,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={towerMaxScore}
                     onChange={e => setTowerMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -887,9 +887,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Tic-Tac-Cuan */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Tic-Tac-Cuan (Tic-Tac-Toe vs Bot)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -899,12 +899,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={tictactoeRatio}
                     onChange={e => setTictactoeRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Menang = 50 skor, Seri = 20 skor, Kalah = 0 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Menang = 50 skor, Seri = 20 skor, Kalah = 0 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -912,7 +912,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={tictactoeEnergyCost}
                     onChange={e => setTictactoeEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -923,7 +923,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={tictactoeMaxScore}
                     onChange={e => setTictactoeMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -932,9 +932,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Memory */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Memory (Pair Cards)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -944,12 +944,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={memoryRatio}
                     onChange={e => setMemoryRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Cocok 1 pasang kartu = +10 skor. Selesai level = sisa waktu + bonus perfect (+50). (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Cocok 1 pasang kartu = +10 skor. Selesai level = sisa waktu + bonus perfect (+50). (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -957,7 +957,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={memoryEnergyCost}
                     onChange={e => setMemoryEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -968,7 +968,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={memoryMaxScore}
                     onChange={e => setMemoryMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -977,9 +977,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Breaker */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Breaker (Brick Breaker)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -989,12 +989,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={breakerRatio}
                     onChange={e => setBreakerRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Hancurkan Balok = 10-30 skor, Power-up = +50, Selesai level = +100, Sempurna = +200. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Hancurkan Balok = 10-30 skor, Power-up = +50, Selesai level = +100, Sempurna = +200. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1002,7 +1002,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={breakerEnergyCost}
                     onChange={e => setBreakerEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1013,7 +1013,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={breakerMaxScore}
                     onChange={e => setBreakerMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1022,9 +1022,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Archer */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Archer (Bow & Arrow)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1034,12 +1034,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={archerRatio}
                     onChange={e => setArcherRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Akurasi tembakan target = s/d 50 skor, Pecahkan balon = 10-25 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Akurasi tembakan target = s/d 50 skor, Pecahkan balon = 10-25 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1047,7 +1047,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={archerEnergyCost}
                     onChange={e => setArcherEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1058,7 +1058,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={archerMaxScore}
                     onChange={e => setArcherMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1067,9 +1067,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Bola */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Bola (Soccer 1vs1)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1079,12 +1079,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={soccerRatio}
                     onChange={e => setSoccerRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Setiap gol yang dicetak pemain ke gawang lawan = +1 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Setiap gol yang dicetak pemain ke gawang lawan = +1 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1092,7 +1092,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={soccerEnergyCost}
                     onChange={e => setSoccerEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1103,7 +1103,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={soccerMaxScore}
                     onChange={e => setSoccerMaxScore(Math.max(5, parseInt(e.target.value, 10) || 5))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="5"
                     required
                   />
@@ -1112,9 +1112,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Nuts & Bolts */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Nuts & Bolts (Puzzle)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1124,12 +1124,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={boltsRatio}
                     onChange={e => setBoltsRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Setiap plat jatuh = +100 skor. Selesai level = +500 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Setiap plat jatuh = +100 skor. Selesai level = +500 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1137,7 +1137,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={boltsEnergyCost}
                     onChange={e => setBoltsEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1148,7 +1148,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={boltsMaxScore}
                     onChange={e => setBoltsMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1157,9 +1157,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Crash */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Crash (Rocket Multiplier)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1169,12 +1169,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={crashRatio}
                     onChange={e => setCrashRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Cash Out sebelum roket menabrak = Multiplier * 100 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Cash Out sebelum roket menabrak = Multiplier * 100 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1182,7 +1182,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={crashEnergyCost}
                     onChange={e => setCrashEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1193,7 +1193,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={crashMaxScore}
                     onChange={e => setCrashMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1202,9 +1202,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Hit */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Hit (Knife/Bolt Thrower)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1214,12 +1214,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={hitRatio}
                     onChange={e => setHitRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Pisau mengenai target kayu = +100 skor. Mengenai koin target = +500 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Pisau mengenai target kayu = +100 skor. Mengenai koin target = +500 skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1227,7 +1227,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={hitEnergyCost}
                     onChange={e => setHitEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1238,7 +1238,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={hitMaxScore}
                     onChange={e => setHitMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1247,9 +1247,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Plinko */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Plinko (Bouncing Coin)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1259,12 +1259,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={plinkoRatio}
                     onChange={e => setPlinkoRatio(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Bola jatuh ke ember = 100 * pengali. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Bola jatuh ke ember = 100 * pengali. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Biaya Energi (per Main)</label>
@@ -1272,7 +1272,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={plinkoEnergyCost}
                     onChange={e => setPlinkoEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1283,7 +1283,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={plinkoMaxScore}
                     onChange={e => setPlinkoMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1292,9 +1292,9 @@ export default function AdminGameConfigPage() {
             </div>
 
             {/* Cuan Poker */}
-            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-              <h4 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-                <Gamepad2 size={14} className="text-emerald-600" />
+            <div className="p-4 bg-slate-900 border border-white/5 rounded-lg">
+              <h4 className="text-[12px] font-bold text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                <Gamepad2 size={14} className="text-emerald-400" />
                 Cuan Poker (Texas Hold'em vs Bots)
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -1304,7 +1304,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={pokerEnergyCost}
                     onChange={e => setPokerEnergyCost(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     required
                   />
@@ -1315,7 +1315,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={pokerChipsPerEnergy}
                     onChange={e => setPokerChipsPerEnergy(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="1"
                     required
                   />
@@ -1326,7 +1326,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={pokerMaxScore}
                     onChange={e => setPokerMaxScore(Math.max(10, parseInt(e.target.value, 10) || 10))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="10"
                     required
                   />
@@ -1339,7 +1339,7 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={pokerRakePercent}
                     onChange={e => setPokerRakePercent(Math.max(0, parseFloat(e.target.value) || 0))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0"
                     step="any"
                     required
@@ -1351,12 +1351,12 @@ export default function AdminGameConfigPage() {
                     type="number"
                     value={pokerChipToRp}
                     onChange={e => setPokerChipToRp(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
-                    className="w-full text-[13px] font-bold text-slate-800 p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-full text-[13px] font-bold text-slate-200 p-2.5 bg-slate-900 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
                     min="0.1"
                     step="any"
                     required
                   />
-                  <p className="text-[9px] text-gray-400 font-semibold mt-1">Petunjuk skor: Chip yang berhasil dimenangkan langsung dihitung sebagai skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
+                  <p className="text-[9px] text-slate-500 font-semibold mt-1">Petunjuk skor: Chip yang berhasil dimenangkan langsung dihitung sebagai skor. (Skor akhir dibagi rasio ini untuk mendapat USD * 1000).</p>
                 </div>
               </div>
             </div>
@@ -1364,102 +1364,102 @@ export default function AdminGameConfigPage() {
         </div>
 
         {/* Section: Referral Config */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <Coins size={14} className="text-emerald-600" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <Coins size={14} className="text-emerald-400" />
               Bonus Saldo Referral ($)
             </label>
             <input
               type="number"
               value={referralRewardAmount}
               onChange={e => setReferralRewardAmount(Math.max(0, parseFloat(e.target.value) || 0))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="0"
               step="0.01"
               placeholder="Contoh: 5.00"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Jumlah saldo (USD) yang didapatkan pengundang ketika teman yang diundang aktif menyelesaikan tugas. (Contoh: 5.00 = $5.00)
             </p>
           </div>
 
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <HelpCircle size={14} className="text-emerald-600" />
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <HelpCircle size={14} className="text-emerald-400" />
               Minimal Tugas Referee Selesai
             </label>
             <input
               type="number"
               value={referralMinTasks}
               onChange={e => setReferralMinTasks(Math.max(0, parseInt(e.target.value, 10) || 0))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="0"
               placeholder="Contoh: 5"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Jumlah tugas (tasks done) minimum yang harus diselesaikan oleh referee agar bonus referral dicairkan ke pengundang.
             </p>
           </div>
         </div>
 
         {/* Cooldown Refill */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <Timer size={14} className="text-emerald-600" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <Timer size={14} className="text-emerald-400" />
               Cooldown Refill Energi (Detik)
             </label>
             <input
               type="number"
               value={refillCooldown}
               onChange={e => setRefillCooldown(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="1"
               placeholder="Contoh: 15"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Waktu tunggu sponsor yang harus ditaati member agar mendapatkan isi ulang energi.
             </p>
           </div>
 
-          <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-            <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-              <Timer size={14} className="text-emerald-600" />
+          <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+            <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+              <Timer size={14} className="text-emerald-400" />
               Durasi Game Catch (Detik)
             </label>
             <input
               type="number"
               value={catchDuration}
               onChange={e => setCatchDuration(Math.max(5, parseInt(e.target.value, 10) || 5))}
-              className="w-full text-[13px] font-bold text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
+              className="w-full text-[13px] font-bold text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent"
               min="5"
               placeholder="Contoh: 30"
               required
             />
-            <p className="text-[10px] text-gray-400 font-semibold mt-2">
+            <p className="text-[10px] text-slate-500 font-semibold mt-2">
               Durasi waktu bermain game Tangkap Koin (Cuan Catch) dalam satu sesi permainan.
             </p>
           </div>
         </div>
 
         {/* Textarea: Sponsor Simulator URLs */}
-        <div className="bg-white border border-emerald-100/40 rounded-2xl p-5 shadow-sm">
-          <label className="flex items-center gap-2 text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider mb-2">
-            <HelpCircle size={14} className="text-emerald-600" />
+        <div className="bg-slate-900 border border-emerald-500/15 rounded-lg p-4 shadow-sm">
+          <label className="flex items-center gap-2 text-[12px] font-extrabold text-white uppercase tracking-wider mb-2">
+            <HelpCircle size={14} className="text-emerald-400" />
             Daftar Link Iklan Simulasi (Pisahkan dengan koma)
           </label>
           <textarea
             value={adUrls}
             onChange={e => setAdUrls(e.target.value)}
-            className="w-full text-[12px] font-mono text-slate-800 p-2.5 border border-emerald-100/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent h-20"
+            className="w-full text-[12px] font-mono text-slate-200 p-2.5 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-transparent h-20"
             placeholder="https://google.com,https://wikipedia.org"
             required
           />
-          <p className="text-[10px] text-gray-400 font-semibold mt-2">
+          <p className="text-[10px] text-slate-500 font-semibold mt-2">
             Daftar URL yang akan dibuka di tab baru saat user mengeklik refill energi. Gunakan koma sebagai pemisah.
           </p>
         </div>
@@ -1469,7 +1469,7 @@ export default function AdminGameConfigPage() {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold text-[13px] p-2.5 px-6 rounded-xl hover:from-emerald-600 hover:to-emerald-700 disabled:opacity-50 transition-all cursor-pointer shadow-sm shadow-emerald-500/20"
+            className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold text-[13px] p-2.5 px-6 rounded-lg hover:from-emerald-600 hover:to-emerald-700 disabled:opacity-50 transition-all cursor-pointer shadow-sm shadow-emerald-500/20"
           >
             {saving ? (
               <RefreshCw size={14} className="animate-spin" />

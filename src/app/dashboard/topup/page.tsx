@@ -203,29 +203,29 @@ export default function TopupPage() {
       {/* Top Banner and Navigation Info */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2 select-none">
-            <Coins className="text-emerald-600" size={22} />
+          <h1 className="text-xl font-black text-slate-100 tracking-tight flex items-center gap-2 select-none">
+            <Coins className="text-emerald-400" size={22} />
             <span>Top Up Saldo</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1 font-semibold">Isi saldo akun Anda melalui transfer instan QRIS dan konfirmasi manual admin.</p>
         </div>
 
         {/* Visual Stepper */}
-        <div className="flex items-center gap-2 bg-white border border-slate-200/60 px-4 py-2 rounded-2xl shadow-sm text-[11px] font-bold select-none self-start sm:self-auto">
-          <span className={`px-2 py-0.5 rounded-full ${step === 1 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}>1</span>
-          <span className={step === 1 ? 'text-emerald-600' : 'text-slate-500'}>Metode</span>
+        <div className="flex items-center gap-2 bg-slate-900 border border-white/5 px-4 py-2 rounded-lg shadow-sm text-[11px] font-bold select-none self-start sm:self-auto">
+          <span className={`px-2 py-0.5 rounded-full ${step === 1 ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-500'}`}>1</span>
+          <span className={step === 1 ? 'text-emerald-400' : 'text-slate-500'}>Metode</span>
           <span className="text-slate-300">/</span>
-          <span className={`px-2 py-0.5 rounded-full ${step === 2 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}>2</span>
-          <span className={step === 2 ? 'text-emerald-600' : 'text-slate-500'}>Bayar</span>
+          <span className={`px-2 py-0.5 rounded-full ${step === 2 ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-500'}`}>2</span>
+          <span className={step === 2 ? 'text-emerald-400' : 'text-slate-500'}>Bayar</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
+      <div className="flex flex-col lg:grid lg:grid-cols-[1fr_340px] gap-1.5 md:gap-4 items-start">
         {step === 1 ? (
           /* STEP 1: FORM PENGISIAN */
-          <div className="flex flex-col gap-6 bg-white border border-slate-200/60 p-5 sm:p-7 rounded-3xl shadow-sm bg-batik animate-fade-in">
-            <h2 className="text-xs font-black text-slate-900 uppercase tracking-widest flex items-center gap-2 select-none border-b border-slate-100 pb-3.5">
-              <Sparkles size={16} className="text-emerald-600" />
+          <div className="flex flex-col gap-4 bg-slate-900 border border-white/5 p-4 sm:p-7 rounded-t-md rounded-b-none md:rounded-md shadow-sm bg-batik animate-fade-in">
+            <h2 className="text-xs font-black text-slate-100 uppercase tracking-widest flex items-center gap-2 select-none border-b border-white/5 pb-3.5">
+              <Sparkles size={16} className="text-emerald-400" />
               <span>Langkah 1: Pilih Metode & Isi Pengirim</span>
             </h2>
 
@@ -241,19 +241,19 @@ export default function TopupPage() {
                       key={m.value}
                       type="button"
                       onClick={() => setMethod(m.value)}
-                      className={`p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 flex items-center gap-3.5 ${
+                      className={`p-4 rounded-lg border text-left cursor-pointer transition-all duration-200 flex items-center gap-3.5 ${
                         isSelected 
-                          ? 'border-emerald-600 bg-emerald-500/10 shadow-[0_4px_16px_rgba(16,185,129,0.06)]' 
-                          : 'border-slate-200/80 bg-white hover:bg-slate-50/80 hover:border-slate-300'
+                          ? 'border-emerald-600 bg-emerald-500/100/100/100/100/100/100/10 shadow-[0_4px_16px_rgba(16,185,129,0.06)]' 
+                          : 'border-white/5 bg-black/25 hover:bg-white/[0.04] hover:border-white/10'
                       }`}
                     >
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
-                        isSelected ? 'bg-emerald-600/10 text-emerald-600' : 'bg-slate-100 text-slate-400'
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
+                        isSelected ? 'bg-emerald-600/10 text-emerald-400' : 'bg-slate-900 text-slate-400'
                       }`}>
                         <Icon size={18} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className={`text-xs font-black truncate ${isSelected ? 'text-emerald-700' : 'text-slate-800'}`}>{m.label}</div>
+                        <div className={`text-xs font-black truncate ${isSelected ? 'text-emerald-400' : 'text-slate-200'}`}>{m.label}</div>
                         <div className="text-[9.5px] text-slate-500 font-semibold leading-normal truncate mt-0.5">{m.desc}</div>
                       </div>
                     </button>
@@ -263,7 +263,7 @@ export default function TopupPage() {
             </div>
 
             {/* Amount Selection */}
-            <div className="flex flex-col gap-3.5 border-t border-slate-100 pt-5">
+            <div className="flex flex-col gap-3.5 border-t border-white/5 pt-5">
               <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest select-none">Tentukan Nominal Pembayaran</label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 select-none">
                 {AMOUNTS.map(a => (
@@ -271,10 +271,10 @@ export default function TopupPage() {
                     key={a}
                     type="button"
                     onClick={() => { setAmount(a); setCustomAmount('') }}
-                    className={`py-3 rounded-xl border text-xs font-extrabold cursor-pointer transition-all duration-150 ${
+                    className={`py-3 rounded-lg border text-xs font-extrabold cursor-pointer transition-all duration-150 ${
                       amount === a && !customAmount 
-                        ? 'border-emerald-600 bg-slate-50 border-emerald-600 text-emerald-700' 
-                        : 'border-slate-200/80 bg-white text-slate-500 hover:text-emerald-600 hover:border-emerald-600'
+                        ? 'border-emerald-600 bg-slate-900 border-emerald-600 text-emerald-400' 
+                        : 'border-white/5 bg-black/25 text-slate-400 hover:text-emerald-400 hover:border-emerald-600 hover:bg-white/[0.04]'
                     }`}
                   >
                     {formatCurrency(a)}
@@ -290,13 +290,13 @@ export default function TopupPage() {
                   onChange={e => { setCustomAmount(e.target.value); setAmount(0) }}
                   min="10"
                   step="0.01"
-                  className="w-full px-4.5 py-3.5 bg-slate-50/70 text-slate-900 placeholder-slate-400 border border-slate-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-xs transition-all font-bold shadow-inner"
+                  className="w-full px-4.5 py-3.5 bg-black/25 text-slate-100 placeholder-slate-500 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500/30 focus:border-emerald-500 focus:bg-black/40 text-xs transition-all font-bold shadow-inner"
                 />
               </div>
             </div>
 
             {/* Sender Detail Inputs */}
-            <div className="flex flex-col gap-4 border-t border-slate-100 pt-5">
+            <div className="flex flex-col gap-4 border-t border-white/5 pt-5">
               <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest select-none">Informasi Rekening Pengirim (Wajib untuk validasi)</label>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -308,7 +308,7 @@ export default function TopupPage() {
                     placeholder="Contoh: Budi Santoso / @budis"
                     value={accountName}
                     onChange={e => setAccountName(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50/70 text-slate-900 placeholder-slate-400 border border-slate-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-xs font-bold transition-all"
+                    className="w-full px-4 py-3 bg-black/25 text-slate-100 placeholder-slate-500 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500/30 focus:border-emerald-500 focus:bg-black/40 text-xs font-bold transition-all"
                   />
                 </div>
                 <div>
@@ -319,7 +319,7 @@ export default function TopupPage() {
                     placeholder="Contoh: 0812-9876-5432 / 12345678"
                     value={accountNumber}
                     onChange={e => setAccountNumber(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50/70 text-slate-900 placeholder-slate-400 border border-slate-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-xs font-bold transition-all"
+                    className="w-full px-4 py-3 bg-black/25 text-slate-100 placeholder-slate-500 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500/30 focus:border-emerald-500 focus:bg-black/40 text-xs font-bold transition-all"
                   />
                 </div>
               </div>
@@ -332,7 +332,7 @@ export default function TopupPage() {
                     placeholder="Contoh: BCA, BNI, Mandiri (Untuk ketelitian review)"
                     value={bankName}
                     onChange={e => setBankName(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50/70 text-slate-900 placeholder-slate-400 border border-slate-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-xs font-bold transition-all"
+                    className="w-full px-4 py-3 bg-black/25 text-slate-100 placeholder-slate-500 border border-white/5 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500/30 focus:border-emerald-500 focus:bg-black/40 text-xs font-bold transition-all"
                   />
                 </div>
               )}
@@ -352,26 +352,26 @@ export default function TopupPage() {
                 }
                 setStep(2)
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-black rounded-2xl transition-all text-xs border-none cursor-pointer h-12 shadow-md shadow-slate-900/10 select-none mt-2" 
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-slate-900 hover:bg-slate-900 active:scale-[0.99] text-white font-black rounded-lg transition-all text-xs border-none cursor-pointer h-12 shadow-md shadow-slate-900/10 select-none mt-2" 
             >
               <span>Lanjutkan ke Pembayaran (Step 2) →</span>
             </button>
           </div>
         ) : (
           /* STEP 2: DUAL COLUMN CHECKOUT PANEL (REDESIGNED) */
-          <div className="flex flex-col gap-6 bg-white border border-slate-200/60 p-5 sm:p-7 rounded-3xl shadow-sm bg-batik animate-fade-in">
+          <div className="flex flex-col gap-4 bg-slate-900 border border-white/5 p-4 sm:p-7 rounded-t-md rounded-b-none md:rounded-md shadow-sm bg-batik animate-fade-in">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5 select-none">
+            <div className="flex items-center justify-between border-b border-white/5 pb-3.5 select-none">
               <button 
                 type="button" 
                 onClick={() => setStep(1)} 
-                className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-slate-900 bg-none border-none cursor-pointer transition-colors"
+                className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-slate-100 bg-none border-none cursor-pointer transition-colors"
               >
                 <ArrowLeft size={14} />
                 <span>Kembali & Ubah</span>
               </button>
               <div className="flex items-center gap-1 text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                <Lock size={12} className="text-emerald-600" />
+                <Lock size={12} className="text-emerald-400" />
                 <span>Pembayaran Aman</span>
               </div>
             </div>
@@ -380,10 +380,10 @@ export default function TopupPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
               
               {/* LEFT COLUMN: QRIS GATE & RECEIPT INVOICE */}
-              <div className="flex flex-col gap-5 bg-slate-50 border border-slate-200/60 p-5 rounded-2xl justify-between">
+              <div className="flex flex-col gap-4 bg-black/25 border border-white/5 p-4 rounded-lg justify-between">
                 
                 {/* Official GPN QRIS Card Stand */}
-                <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-md flex flex-col items-center overflow-hidden w-full max-w-[270px] mx-auto">
+                <div className="relative bg-slate-900 rounded-lg border border-white/5 shadow-md flex flex-col items-center overflow-hidden w-full max-w-[270px] mx-auto">
                   
                   {/* Top Official Red/Blue Banner Bar */}
                   <div className="w-full bg-slate-900 text-white py-2.5 px-4 flex items-center justify-between select-none">
@@ -399,22 +399,22 @@ export default function TopupPage() {
                   </div>
 
                   {/* Merchant Info */}
-                  <div className="w-full text-center px-4 py-2 border-b border-slate-100 select-none bg-slate-50/60">
-                    <p className="text-[10px] font-black text-slate-800 tracking-wider">CUANFLIX DEPOSIT SYSTEM</p>
+                  <div className="w-full text-center px-4 py-2 border-b border-white/5 select-none bg-slate-900/60">
+                    <p className="text-[10px] font-black text-slate-200 tracking-wider">CUANFLIX DEPOSIT SYSTEM</p>
                     <p className="text-[8px] font-bold text-slate-400 mt-0.5 uppercase">NMID: ID1020260602010</p>
                   </div>
                   
                   {/* Vector Barcode Square with Click-to-Zoom */}
                   <div 
                     onClick={() => setIsZoomed(true)}
-                    className="w-[170px] h-[170px] bg-slate-50 rounded-xl flex items-center justify-center relative overflow-hidden border border-slate-100 shadow-inner mt-4 mb-3 cursor-pointer group/qris"
+                    className="w-[170px] h-[170px] bg-black/40 rounded-lg flex items-center justify-center relative overflow-hidden border border-white/5 shadow-inner mt-4 mb-3 cursor-pointer group/qris"
                     title="Klik untuk memperbesar barcode"
                   >
                     {/* Scanning Laser Bar */}
-                    <div className="absolute top-0 left-0 w-full h-[1.5px] bg-emerald-500 shadow-[0_0_8px_#10b981] animate-bounce" />
+                    <div className="absolute top-0 left-0 w-full h-[1.5px] bg-emerald-500/100/100/100/100/100/100 shadow-[0_0_8px_#10b981] animate-bounce" />
                     
                     {/* Hover Visual Effect overlay */}
-                    <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/qris:opacity-100 flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none">
+                    <div className="absolute inset-0 bg-slate-900 opacity-0 group-hover/qris:opacity-100 flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none">
                       <span className="text-[10px] font-black text-white uppercase tracking-wider flex items-center gap-1">🔍 Klik untuk Zoom</span>
                     </div>
 
@@ -431,17 +431,17 @@ export default function TopupPage() {
                     <button
                       type="button"
                       onClick={() => handleCopy(adminDanaNumber.replace(/[^0-9]/g, ""), "number")}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200/80 hover:border-slate-300 rounded-xl text-[10px] font-black text-slate-800 tracking-wide flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+                      className="w-full px-3 py-2 bg-slate-900 border border-white/5 hover:border-white/20 rounded-lg text-[10px] font-black text-slate-200 tracking-wide flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
                     >
                       <span>No. DANA: {adminDanaNumber}</span>
-                      {copiedNumber ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} className="text-slate-400" />}
+                      {copiedNumber ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} className="text-slate-400" />}
                     </button>
 
                     <a
                       href="/qris-dana.jpeg"
                       download="qris-cuanflix.jpeg"
                       onClick={(e) => e.stopPropagation()}
-                      className="w-full px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-100/50 hover:bg-emerald-100/50 rounded-xl text-[10px] font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all decoration-none text-center"
+                      className="w-full px-3 py-2 bg-emerald-500/100/100/100/100/100/10 text-emerald-400 border border-white/5 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/15/50 rounded-lg text-[10px] font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all decoration-none text-center"
                     >
                       📥 Simpan / Unduh QRIS
                     </a>
@@ -449,35 +449,35 @@ export default function TopupPage() {
                 </div>
 
                 {/* Dotted Cash Invoice Receipt */}
-                <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col relative select-none">
+                <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm flex flex-col relative select-none">
                   {/* Decorative Side Notches */}
-                  <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-slate-50 border-r border-slate-200" />
-                  <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-slate-50 border-l border-slate-200" />
+                  <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-slate-900 border-r border-white/5" />
+                  <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-slate-900 border-l border-white/5" />
                   
                   <div className="text-center">
                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Nominal Yang Harus Ditransfer:</span>
                     
                     <div className="flex items-center justify-center gap-2 mt-1">
-                      <span className="text-xl font-black text-slate-900 tracking-tight">{formatCurrency(finalAmount)}</span>
+                      <span className="text-xl font-black text-slate-100 tracking-tight">{formatCurrency(finalAmount)}</span>
                       <button 
                         type="button"
                         onClick={() => handleCopy(finalAmount.toString(), 'amount')}
-                        className="p-1.5 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-500 hover:text-emerald-600 rounded-lg cursor-pointer transition-all active:scale-90"
+                        className="p-1.5 bg-slate-900 border border-white/5 hover:bg-slate-700 text-slate-500 hover:text-emerald-400 rounded-lg cursor-pointer transition-all active:scale-90"
                         title="Salin nominal transfer"
                       >
-                        {copiedAmount ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
+                        {copiedAmount ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
                       </button>
                     </div>
                   </div>
                   
-                  <div className="border-t border-dashed border-slate-200 my-3 pt-3 flex flex-col gap-2 text-[10px] font-semibold text-slate-500">
+                  <div className="border-t border-dashed border-white/5 my-3 pt-3 flex flex-col gap-2 text-[10px] font-semibold text-slate-500">
                     <div className="flex justify-between">
                       <span>Metode</span>
-                      <span className="text-slate-800 uppercase font-bold">{method.replace('_', ' ')}</span>
+                      <span className="text-slate-200 uppercase font-bold">{method.replace('_', ' ')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Pengirim</span>
-                      <span className="text-slate-800 font-bold max-w-[120px] truncate">{accountName}</span>
+                      <span className="text-slate-200 font-bold max-w-[120px] truncate">{accountName}</span>
                     </div>
                   </div>
                 </div>
@@ -485,7 +485,7 @@ export default function TopupPage() {
               </div>
 
               {/* RIGHT COLUMN: SCREENSHOT UPLOADER & ACTION BUTTON */}
-              <div className="flex flex-col gap-5 justify-between">
+              <div className="flex flex-col gap-4 justify-between">
                 
                 {/* Uploader Box */}
                 <div className="flex flex-col gap-3">
@@ -493,14 +493,14 @@ export default function TopupPage() {
                   
                   {proofUrl ? (
                     /* High-Fidelity Image Uploaded Success Preview */
-                    <div className="border-2 border-slate-200/80 rounded-2xl p-5 bg-slate-50 flex flex-col items-center justify-center min-h-[200px] text-center gap-4 relative overflow-hidden group">
+                    <div className="border-2 border-white/5 rounded-lg p-4 bg-slate-900 flex flex-col items-center justify-center min-h-[200px] text-center gap-4 relative overflow-hidden group">
                       {/* Floating hover layer to replace file */}
-                      <div className="w-24 h-24 rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-white p-0.5 relative">
-                        <img src={proofUrl} alt="Bukti Transfer" className="w-full h-full object-cover rounded-xl" />
+                      <div className="w-24 h-24 rounded-lg overflow-hidden border border-slate-300 shadow-md bg-slate-900 p-0.5 relative">
+                        <img src={proofUrl} alt="Bukti Transfer" className="w-full h-full object-cover rounded-lg" />
                       </div>
                       
                       <div>
-                        <span className="text-xs font-black text-emerald-600 flex items-center justify-center gap-1.5 select-none">
+                        <span className="text-xs font-black text-emerald-400 flex items-center justify-center gap-1.5 select-none">
                           <CheckCircle2 size={15} /> Screenshot Berhasil Diunggah!
                         </span>
                         <p className="text-[9.5px] text-slate-500 font-semibold mt-1 max-w-[200px] mx-auto leading-relaxed select-none">Bukti transfer terdeteksi aman. Silakan klik tombol verifikasi di bawah.</p>
@@ -516,7 +516,7 @@ export default function TopupPage() {
                         />
                         <button
                           type="button"
-                          className="px-3.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-[10px] font-bold text-slate-700 rounded-xl cursor-pointer flex items-center gap-1.5 shadow-sm transition-all"
+                          className="px-3.5 py-1.5 bg-slate-900 border border-white/5 hover:bg-slate-900 text-[10px] font-bold text-slate-300 rounded-lg cursor-pointer flex items-center gap-1.5 shadow-sm transition-all"
                         >
                           <RefreshCw size={11} /> Ganti Screenshot
                         </button>
@@ -524,7 +524,7 @@ export default function TopupPage() {
                     </div>
                   ) : (
                     /* Styled Drag-and-Drop Area */
-                    <div className="relative border-2 border-dashed border-slate-200 hover:border-emerald-600 rounded-2xl p-6 transition-all bg-slate-50/50 hover:bg-slate-50 flex flex-col items-center justify-center min-h-[200px] cursor-pointer text-center group">
+                    <div className="relative border-2 border-dashed border-white/5 hover:border-emerald-600 rounded-lg p-4 transition-all bg-black/25 hover:bg-black/40 flex flex-col items-center justify-center min-h-[200px] cursor-pointer text-center group">
                       <input
                         type="file"
                         accept="image/*"
@@ -535,21 +535,21 @@ export default function TopupPage() {
                       
                       {uploading ? (
                         /* Spinner loading */
-                        <div className="flex flex-col items-center gap-3 text-emerald-600 select-none">
+                        <div className="flex flex-col items-center gap-3 text-emerald-400 select-none">
                           <Loader2 className="w-9 h-9 animate-spin" />
                           <span className="text-xs font-black">Sedang mengirim berkas...</span>
                         </div>
                       ) : (
                         /* Initial Upload State */
                         <div className="flex flex-col items-center gap-2.5 select-none">
-                          <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-500 shadow-sm transition-all group-hover:text-emerald-600 group-hover:scale-105">
+                          <div className="w-11 h-11 rounded-lg bg-black/40 border border-white/5 flex items-center justify-center text-slate-500 shadow-sm transition-all group-hover:text-emerald-400 group-hover:scale-105">
                             <Upload size={18} />
                           </div>
                           <div>
-                            <span className="text-xs font-black text-slate-800">Pilih Screenshot Bukti Transfer</span>
+                            <span className="text-xs font-black text-slate-200">Pilih Screenshot Bukti Transfer</span>
                             <p className="text-[10px] text-slate-400 font-bold max-w-[200px] mx-auto mt-1 leading-normal">Unggah bukti screenshot DANA / mutasi e-wallet Anda yang valid.</p>
                           </div>
-                          <span className="text-[9px] text-slate-500 bg-white border border-slate-100 px-2 py-0.5 rounded font-extrabold shadow-sm">PNG, JPG (Maks. 5MB)</span>
+                          <span className="text-[9px] text-slate-500 bg-black/40 border border-white/5 px-2 py-0.5 rounded font-extrabold shadow-sm">PNG, JPG (Maks. 5MB)</span>
                         </div>
                       )}
                     </div>
@@ -560,7 +560,7 @@ export default function TopupPage() {
                 <button 
                   type="button" 
                   onClick={handleSubmit}
-                  className="w-full inline-flex items-center justify-center gap-2 py-4 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] disabled:bg-slate-100 disabled:text-slate-400 text-white font-black rounded-2xl transition-all text-xs border-none cursor-pointer h-12.5 shadow-md shadow-slate-900/10 select-none mt-2" 
+                  className="w-full inline-flex items-center justify-center gap-2 py-4 px-4 bg-slate-900 hover:bg-slate-900 active:scale-[0.99] disabled:bg-slate-700 disabled:text-slate-400 text-white font-black rounded-lg transition-all text-xs border-none cursor-pointer h-12.5 shadow-md shadow-slate-900/10 select-none mt-2" 
                   disabled={submitting || uploading || !proofUrl}
                 >
                   {submitting ? (
@@ -583,33 +583,33 @@ export default function TopupPage() {
         )}
 
         {/* Right Info Column */}
-        <div className="flex flex-col gap-5 select-none">
-          <div className="bg-white border border-slate-200/60 rounded-3xl p-5 shadow-sm">
-            <h3 className="text-[10px] font-black mb-4 text-slate-900 uppercase tracking-widest flex items-center gap-1.5 border-b border-slate-100 pb-2.5">
-              <Info size={15} className="text-emerald-600" />
+        <div className="flex flex-col gap-1.5 select-none">
+          <div className="bg-slate-900 border border-white/5 rounded-none md:rounded-md p-4 shadow-sm">
+            <h3 className="text-[10px] font-black mb-4 text-slate-100 uppercase tracking-widest flex items-center gap-1.5 border-b border-white/5 pb-2.5">
+              <Info size={15} className="text-emerald-400" />
               <span>Detail Transaksi</span>
             </h3>
-            <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4 text-xs font-bold leading-relaxed flex flex-col gap-3">
+            <div className="bg-black/25 border border-white/5 rounded-lg p-4 text-xs font-bold leading-relaxed flex flex-col gap-3">
               <div>
                 <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">Metode Pilihan</p>
-                <p className="text-xs font-black text-slate-950 mt-0.5 uppercase tracking-wide">{method.replace('_', ' ')}</p>
+                <p className="text-xs font-black text-slate-200 mt-0.5 uppercase tracking-wide">{method.replace('_', ' ')}</p>
               </div>
               <div>
                 <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">Jumlah Transfer</p>
-                <p className="text-xs font-black text-emerald-600 mt-0.5">{formatCurrency(finalAmount)}</p>
+                <p className="text-xs font-black text-emerald-400 mt-0.5">{formatCurrency(finalAmount)}</p>
               </div>
               {accountName && (
                 <div>
                   <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">Atas Nama Pengirim</p>
-                  <p className="text-xs font-black text-slate-950 mt-0.5 truncate">{accountName}</p>
+                  <p className="text-xs font-black text-slate-200 mt-0.5 truncate">{accountName}</p>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/60 rounded-3xl p-5 shadow-sm">
-            <h4 className="text-[10px] font-black mb-3.5 text-slate-900 uppercase tracking-widest flex items-center gap-1.5 border-b border-slate-100 pb-2.5">
-              <HelpCircle size={15} className="text-emerald-600" />
+          <div className="bg-slate-900 border border-white/5 rounded-t-none rounded-b-md md:rounded-md p-4 shadow-sm">
+            <h4 className="text-[10px] font-black mb-3.5 text-slate-100 uppercase tracking-widest flex items-center gap-1.5 border-b border-white/5 pb-2.5">
+              <HelpCircle size={15} className="text-emerald-400" />
               <span>Langkah-Langkah Transfer</span>
             </h4>
             <ol className="list-decimal pl-4.5 text-slate-500 text-[10.5px] leading-relaxed font-bold flex flex-col gap-2.5">
@@ -632,29 +632,29 @@ export default function TopupPage() {
           onClick={() => setIsZoomed(false)}
         >
           <div 
-            className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-2xl w-full max-w-[360px] flex flex-col items-center gap-4 relative animate-scale-in"
+            className="bg-slate-900 rounded-lg p-4 border border-white/5 shadow-2xl w-full max-w-[360px] flex flex-col items-center gap-4 relative animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button 
               onClick={() => setIsZoomed(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 border-none cursor-pointer flex items-center justify-center font-bold text-lg transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-200 text-slate-500 hover:text-slate-100 border-none cursor-pointer flex items-center justify-center font-bold text-lg transition-colors"
             >
               ×
             </button>
 
-            <div className="text-center w-full border-b border-slate-100 pb-3">
-              <h3 className="text-xs font-black text-slate-800 tracking-wider">CUANFLIX DEPOSIT SYSTEM</h3>
+            <div className="text-center w-full border-b border-white/5 pb-3">
+              <h3 className="text-xs font-black text-slate-200 tracking-wider">CUANFLIX DEPOSIT SYSTEM</h3>
               <p className="text-[9px] text-slate-400 font-bold uppercase mt-0.5">Scan or Save to Pay</p>
             </div>
 
             {/* High-Res QRIS */}
-            <div className="w-[280px] h-[280px] bg-slate-50 rounded-2xl border border-slate-100 shadow-inner flex items-center justify-center relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-[1.5px] bg-emerald-500 shadow-[0_0_8px_#10b981] animate-bounce" />
+            <div className="w-[280px] h-[280px] bg-slate-900 rounded-lg border border-white/5 shadow-inner flex items-center justify-center relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-[1.5px] bg-emerald-500/100/100/100/100/100/100 shadow-[0_0_8px_#10b981] animate-bounce" />
               <img 
                 src="/qris-dana.jpeg" 
                 alt="DANA QRIS Admin Full" 
-                className="w-[95%] h-[95%] object-contain rounded-xl select-none"
+                className="w-[95%] h-[95%] object-contain rounded-lg select-none"
               />
             </div>
 
@@ -663,17 +663,17 @@ export default function TopupPage() {
               <a
                 href="/qris-dana.jpeg"
                 download="qris-cuanflix.jpeg"
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs tracking-wider flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all decoration-none text-center shadow-md shadow-emerald-600/10"
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-xs tracking-wider flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all decoration-none text-center shadow-md shadow-emerald-600/10"
               >
                 📥 Unduh Barcode Ke Galeri
               </a>
               <button
                 type="button"
                 onClick={() => handleCopy(adminDanaNumber.replace(/[^0-9]/g, ""), "number")}
-                className="w-full py-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-black text-slate-800 tracking-wider flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+                className="w-full py-3 bg-slate-900 hover:bg-slate-700 border border-white/5 rounded-lg text-xs font-black text-slate-200 tracking-wider flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
               >
                 <span>No. DANA: {adminDanaNumber}</span>
-                {copiedNumber ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} className="text-slate-400" />}
+                {copiedNumber ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} className="text-slate-400" />}
               </button>
             </div>
           </div>

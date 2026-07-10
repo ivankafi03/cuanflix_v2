@@ -12,7 +12,7 @@ export default function GameTestPage() {
       <button
         id="test-btn"
         onClick={() => setClickCount(prev => prev + 1)}
-        className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg cursor-pointer"
+        className="bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg cursor-pointer"
       >
         Click Me
       </button>

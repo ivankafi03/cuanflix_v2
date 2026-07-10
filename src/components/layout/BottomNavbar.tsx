@@ -89,7 +89,7 @@ export function BottomNavbar() {
   const isAdmin = session?.user?.role === 'ADMIN'
   const currentTabs = isLoggedIn 
     ? (isAdmin ? adminTabs : memberTabs) 
-    : (pathname === '/' ? guestTabs : [])
+    : []
 
   if (currentTabs.length === 0) return null
 
@@ -114,7 +114,7 @@ export function BottomNavbar() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-t border-emerald-100/40 shadow-[0_-4px_24px_rgba(16,185,129,0.06)] md:hidden flex justify-around items-center z-[150] px-1 pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 h-16 bg-slate-950/95 backdrop-blur-md border-t border-white/5 shadow-lg md:hidden flex justify-around items-center z-[150] px-1 pb-[env(safe-area-inset-bottom)]">
       {currentTabs.map(tab => {
         const Icon = tab.icon
         const badgeCount = isLoggedIn ? getBadgeCount(tab.href) : 0
@@ -127,13 +127,13 @@ export function BottomNavbar() {
               href={tab.href} 
               className={cn(
                 "flex flex-col items-center justify-center text-[10px] font-bold flex-1 h-full gap-0.5 transition-colors cursor-pointer pt-1 relative",
-                active ? "text-emerald-600 font-extrabold" : "text-gray-400 hover:text-emerald-500"
+                active ? "text-emerald-400 font-extrabold" : "text-slate-500 hover:text-emerald-500"
               )}
             >
-              <div className={cn("w-9 h-7 flex items-center justify-center transition-colors rounded-xl relative", active ? "bg-emerald-50" : "bg-transparent")}>
+              <div className={cn("w-9 h-7 flex items-center justify-center transition-colors rounded-lg relative", active ? "bg-emerald-500/100/100/100/100/100/10" : "bg-transparent")}>
                 <Icon size={18} strokeWidth={active ? 2.5 : 1.8} />
                 {badgeCount > 0 && (
-                  <span className="absolute top-0.5 right-0.5 w-2 h-2 bg-red-500 rounded-full animate-pulse border border-white" />
+                  <span className="absolute top-0.5 right-0.5 w-2 h-2 bg-red-500/100/100/100/100/100/100 rounded-full animate-pulse border border-white" />
                 )}
               </div>
               <span className="text-[9.5px] leading-none mt-0.5">{tab.label}</span>
@@ -148,9 +148,9 @@ export function BottomNavbar() {
                 key={tab.href} 
                 href={tab.href} 
                 onClick={(e) => handleAnchorClick(e, tab.href)}
-                className="flex flex-col items-center justify-center text-[10px] font-bold flex-1 h-full gap-0.5 transition-colors cursor-pointer pt-1 relative text-gray-400 hover:text-emerald-500"
+                className="flex flex-col items-center justify-center text-[10px] font-bold flex-1 h-full gap-0.5 transition-colors cursor-pointer pt-1 relative text-slate-500 hover:text-emerald-500"
               >
-                <div className="w-9 h-7 flex items-center justify-center transition-colors rounded-xl bg-transparent">
+                <div className="w-9 h-7 flex items-center justify-center transition-colors rounded-lg bg-transparent">
                   <Icon size={18} strokeWidth={1.8} />
                 </div>
                 <span className="text-[9.5px] leading-none mt-0.5">{tab.label}</span>
@@ -161,9 +161,9 @@ export function BottomNavbar() {
               <Link 
                 key={tab.href} 
                 href={tab.href} 
-                className="flex flex-col items-center justify-center text-[10px] font-bold flex-1 h-full gap-0.5 transition-colors cursor-pointer pt-1 relative text-gray-400 hover:text-emerald-500"
+                className="flex flex-col items-center justify-center text-[10px] font-bold flex-1 h-full gap-0.5 transition-colors cursor-pointer pt-1 relative text-slate-500 hover:text-emerald-500"
               >
-                <div className="w-9 h-7 flex items-center justify-center transition-colors rounded-xl bg-transparent">
+                <div className="w-9 h-7 flex items-center justify-center transition-colors rounded-lg bg-transparent">
                   <Icon size={18} strokeWidth={1.8} />
                 </div>
                 <span className="text-[9.5px] leading-none mt-0.5">{tab.label}</span>

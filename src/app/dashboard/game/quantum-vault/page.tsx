@@ -1601,6 +1601,7 @@ export default function LuckySpinPage() {
   const [inspectMode, setInspectMode] = useState<boolean>(false)
   const [isFlipped, setIsFlipped] = useState(true)
   const [showLeaderboard, setShowLeaderboard] = useState(false)
+  const [showHelpModal, setShowHelpModal] = useState(false)
   
   // Key shop & Gacha actions state
   const [processingAction, setProcessingAction] = useState<string | null>(null)
@@ -1896,10 +1897,82 @@ export default function LuckySpinPage() {
     if (drawing || !userStatus) return
     const keyField = actionType === 'PREMIUM_DRAW' ? 'premiumKeys' : 'standardKeys'
 
-    if ((userStatus[keyField] || 0) < 1) {
+    let currentKeys = userStatus[keyField] || 0
+
+    // Auto-synthesize standard key if energy is enough and standard keys is 0
+    if (actionType === 'STANDARD_DRAW' && currentKeys < 1 && userStatus.energy >= 30) {
+      setDrawing(true)
+      setStageText("SYNTHESIZING KEY...")
+      setRevealStage(1)
+      try {
+        const buyRes = await fetch("/api/user/game/luckyspin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: 'BUY_KEY_ENERGY' })
+        })
+        const buyData = await buyRes.json()
+        if (!buyRes.ok) {
+          toast.error(buyData.message || "Gagal menyintesis kunci otomatis.")
+          setDrawing(false)
+          setRevealStage(0)
+          return
+        }
+        currentKeys = buyData.status.standardKeys
+        // Update status state
+        setUserStatus(prev => prev ? {
+          ...prev,
+          energy: buyData.status.energy,
+          standardKeys: buyData.status.standardKeys,
+        } : null)
+      } catch (e) {
+        console.error(e)
+        toast.error("Gagal menyintesis kunci otomatis.")
+        setDrawing(false)
+        setRevealStage(0)
+        return
+      }
+    }
+
+    // Auto-synthesize premium key if balance is enough and premium keys is 0
+    if (actionType === 'PREMIUM_DRAW' && currentKeys < 1 && userStatus.balance >= 250) {
+      setDrawing(true)
+      setStageText("SYNTHESIZING KEY...")
+      setRevealStage(1)
+      try {
+        const buyRes = await fetch("/api/user/game/luckyspin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: 'BUY_KEY_BALANCE' })
+        })
+        const buyData = await buyRes.json()
+        if (!buyRes.ok) {
+          toast.error(buyData.message || "Gagal membeli kunci premium otomatis.")
+          setDrawing(false)
+          setRevealStage(0)
+          return
+        }
+        currentKeys = buyData.status.premiumKeys
+        // Update status state
+        setUserStatus(prev => prev ? {
+          ...prev,
+          balance: buyData.status.balance,
+          premiumKeys: buyData.status.premiumKeys,
+        } : null)
+      } catch (e) {
+        console.error(e)
+        toast.error("Gagal membeli kunci premium otomatis.")
+        setDrawing(false)
+        setRevealStage(0)
+        return
+      }
+    }
+
+    if (currentKeys < 1) {
       toast.error(`Kunci tidak cukup! Silakan beli Kunci terlebih dahulu.`)
       return
     }
+
+    setDrawing(true)
 
     try {
       const res = await fetch("/api/user/game/luckyspin", {
@@ -1911,6 +1984,8 @@ export default function LuckySpinPage() {
 
       if (!res.ok) {
         toast.error(data.message || "Gagal memproses penarikan.")
+        setDrawing(false)
+        setRevealStage(0)
         return
       }
 
@@ -2086,12 +2161,7 @@ export default function LuckySpinPage() {
     : CARDS_LIST[shuffleIndex]
 
   return (
-    <div className="max-w-6xl mx-auto pb-16 select-none relative min-h-screen text-slate-800">
-      {/* Batik Overlay */}
-      <div 
-        className="absolute inset-0 bg-[url('/batik-pattern.png')] bg-repeat opacity-[0.03] pointer-events-none mix-blend-multiply" 
-        style={{ backgroundSize: "150px 150px" }}
-      />
+    <div className="max-w-6xl mx-auto pb-16 select-none relative min-h-screen text-slate-200">
       
       {/* GLSL and Neon Shader Styles */}
       <style>{`
@@ -2191,11 +2261,11 @@ export default function LuckySpinPage() {
       `}</style>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 bg-white p-4 sm:p-6 rounded-3xl shadow-sm backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 bg-transparent p-0">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+          <h1 className="text-3xl font-black text-slate-100 tracking-tight flex items-center gap-2.5">
             CuanFlix Quantum Vault
-            <span className="inline-flex items-center justify-center p-1.5 bg-[#10b981]/10 rounded-xl text-[#10b981] border border-[#10b981]/20 shadow-sm animate-pulse">
+            <span className="inline-flex items-center justify-center p-1.5 bg-[#10b981]/10 rounded-lg text-[#10b981] border border-[#10b981]/20 shadow-sm animate-pulse">
               <Layers className="w-6 h-6" />
             </span>
           </h1>
@@ -2203,13 +2273,24 @@ export default function LuckySpinPage() {
         </div>
 
         {/* Audio & Leaderboard Buttons */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 w-full sm:w-auto justify-end p-0">
+          <button
+            onClick={() => {
+              setShowHelpModal(true)
+              if (audioEnabled) GameAudio.playClick()
+            }}
+            className="flex items-center justify-center p-2.5 rounded-lg bg-slate-900 border border-white/5 text-slate-500 hover:text-[#10b981] hover:bg-slate-900 transition-all shadow-sm active:scale-95 cursor-pointer"
+            title="Panduan Bermain"
+          >
+            <HelpCircle className="w-4 h-4 text-[#10b981]" />
+          </button>
+
           <button
             onClick={() => {
               setShowLeaderboard(true)
               if (audioEnabled) GameAudio.playClick()
             }}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:text-[#10b981] hover:border-[#10b981]/50 hover:bg-slate-50 transition-all cursor-pointer shadow-sm active:scale-95"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 border border-white/5 text-xs font-bold text-slate-600 hover:text-[#10b981] hover:border-[#10b981]/50 hover:bg-slate-900 transition-all cursor-pointer shadow-sm active:scale-95"
           >
             <Trophy className="w-4 h-4 text-[#10b981]" />
             <span>Leaderboard</span>
@@ -2217,7 +2298,7 @@ export default function LuckySpinPage() {
 
           <button
             onClick={toggleAudio}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 border border-white/5 text-xs font-bold text-slate-500 hover:bg-slate-900 hover:text-slate-300 transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             {audioEnabled ? (
               <>
@@ -2235,14 +2316,14 @@ export default function LuckySpinPage() {
       </div>
 
       {/* Main Container Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6 items-start">
+      <div className="flex flex-col lg:grid lg:grid-cols-12 gap-1.5 md:gap-4 items-start">
         
         {/* Column 1: Stats (4 Cols on lg, 1 on md) */}
-        <div className="lg:col-span-4 md:col-span-1 flex flex-col gap-4">
+        <div className="lg:col-span-4 md:col-span-1 flex flex-col gap-1.5 md:gap-4 w-full">
           
           {/* User Status Card */}
-          <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-100/60">
-            <div className="flex justify-between items-center mb-5 border-b border-slate-100 pb-3">
+          <div className="bg-slate-900 border border-white/5 rounded-t-md rounded-b-none md:rounded-md p-4 sm:p-4 shadow-sm">
+            <div className="flex justify-between items-center mb-5 border-b border-white/5 pb-3">
               <h3 className="text-xs font-bold text-[#10b981] uppercase tracking-wider font-mono">Vault Node Status</h3>
               <span className="px-2 py-0.5 rounded text-[8px] bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] font-bold font-mono animate-pulse">CONNECTED</span>
             </div>
@@ -2250,7 +2331,7 @@ export default function LuckySpinPage() {
             <div className="flex flex-col gap-4">
               
               {/* Energy Core Capacity */}
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-150 flex flex-col relative overflow-hidden group">
+              <div className="bg-black/25 rounded-lg p-4 border border-white/5 flex flex-col relative overflow-hidden group">
                 <div className="absolute right-[-10px] bottom-[-15px] opacity-[0.03] text-[#10b981] group-hover:scale-110 transition-transform duration-500 pointer-events-none">
                   <Zap className="w-24 h-24 fill-[#10b981]" />
                 </div>
@@ -2269,23 +2350,20 @@ export default function LuckySpinPage() {
                   </Link>
                 </div>
 
-                {/* Energy Tube Fluid Simulation */}
-                <div className="relative w-full h-8 bg-slate-200 border border-slate-300 rounded-lg overflow-hidden shadow-inner">
-                  <div 
-                    className={cn(
-                      "absolute top-0 left-0 h-full rounded-r transition-all duration-700 ease-out",
-                      (userStatus?.energy || 0) < 30 
-                        ? "bg-gradient-to-r from-red-600 via-red-500 to-red-400 shadow-[0_0_12px_rgba(239,68,68,0.5)]" 
-                        : "bg-gradient-to-r from-[#10b981]/80 to-[#00e5ff]/80 shadow-[0_0_15px_rgba(16,185,129,0.5)]"
-                    )}
-                    style={{ width: `${Math.min(userStatus?.energy || 0, 100)}%` }}
-                  />
-                  <div className="absolute inset-0 pointer-events-none opacity-20">
-                    <div className="bubble-1 absolute bottom-0.5 left-[20%] w-1.5 h-1.5 rounded-full bg-white"></div>
-                    <div className="bubble-2 absolute bottom-1 left-[50%] w-1 h-1 rounded-full bg-white"></div>
-                    <div className="bubble-3 absolute bottom-0.5 left-[80%] w-1.5 h-1.5 rounded-full bg-white"></div>
+                {/* Simple Energy Progress Bar */}
+                <div className="flex flex-col gap-1.5 w-full">
+                  <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden border border-white/5 relative">
+                    <div 
+                      className={cn(
+                        "h-full rounded-full transition-all duration-700 ease-out",
+                        (userStatus?.energy || 0) < 30 
+                          ? "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.4)]" 
+                          : "bg-gradient-to-r from-[#10b981] to-[#00e5ff] shadow-[0_0_10px_rgba(16,185,129,0.4)]"
+                      )}
+                      style={{ width: `${Math.min(userStatus?.energy || 0, 100)}%` }}
+                    />
                   </div>
-                  <div className="absolute inset-0 flex items-center justify-between px-3 z-10 text-[10px] font-black text-white font-mono drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.8)]">
+                  <div className="flex justify-between items-center text-[9px] font-bold text-neutral-500 font-mono tracking-widest mt-0.5">
                     <span>CAPACITY</span>
                     <span>{userStatus?.energy} / 100 NRG</span>
                   </div>
@@ -2293,12 +2371,12 @@ export default function LuckySpinPage() {
               </div>
 
               {/* Wallet active balance & VIP Status */}
-              <div className="bg-gradient-to-br from-black via-[#0d0d11] to-[#041a12] text-white p-4 sm:p-5 rounded-2xl border border-emerald-500/20 shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col justify-between aspect-[1.586] w-full max-w-[360px] mx-auto group select-none hover:shadow-2xl hover:border-emerald-500/35 transition-all duration-300 hover:scale-[1.02]">
+              <div className="bg-gradient-to-br from-black via-[#0d0d11] to-[#041a12] text-white p-4 sm:p-4 rounded-lg border border-emerald-500/20 shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col justify-between aspect-[1.586] w-full max-w-[360px] mx-auto group select-none hover:shadow-2xl hover:border-emerald-500/35 transition-all duration-300 hover:scale-[1.02]">
                 <div 
                   className="absolute inset-0 bg-[url('/batik-pattern.png')] bg-repeat opacity-[0.15] pointer-events-none mix-blend-overlay group-hover:opacity-25 transition-opacity duration-300" 
                   style={{ backgroundSize: "150px 150px" }}
                 />
-                <div className="absolute top-[-30px] right-[-30px] w-44 h-44 bg-emerald-500/15 rounded-full blur-[40px] pointer-events-none" />
+                <div className="absolute top-[-30px] right-[-30px] w-44 h-44 bg-emerald-500/100/100/100/100/100/100/15 rounded-full blur-[40px] pointer-events-none" />
                 
                 <div className="flex justify-between items-center relative z-10">
                   <span className="text-[10px] font-black tracking-widest bg-gradient-to-r from-white to-[#10b981] bg-clip-text text-transparent font-mono">CUANFLIX DEBIT</span>
@@ -2332,84 +2410,45 @@ export default function LuckySpinPage() {
 
               {/* Quantum score display */}
               <div className="grid grid-cols-2 gap-3.5 mt-1">
-                <div className="bg-slate-50 border border-slate-150 rounded-xl p-3 text-center">
+                <div className="bg-black/25 border border-white/5 rounded-lg p-3 text-center">
                   <p className="text-[8px] text-slate-500 font-bold uppercase font-mono tracking-widest">Quantum Score</p>
                   <p className="text-xl font-black text-[#00e5ff] font-mono mt-0.5">{userStatus?.quantumScore || 0}</p>
                 </div>
-                <div className="bg-slate-50 border border-slate-150 rounded-xl p-3 text-center">
+                <div className="bg-black/25 border border-white/5 rounded-lg p-3 text-center">
                   <p className="text-[8px] text-slate-500 font-bold uppercase font-mono tracking-widest">Quantum Fragments</p>
                   <p className="text-xl font-black text-[#9d4edd] font-mono mt-0.5">{userStatus?.quantumFragments || 0}</p>
                 </div>
               </div>
 
-            </div>
-          </div>
+              {/* Redeem Full Set Button (Minimalist) */}
+              <button
+                onClick={triggerRedeem}
+                disabled={drawing || !isAlbumComplete}
+                className={cn(
+                  "w-full mt-3.5 py-2.5 rounded-lg font-bold text-[10px] uppercase tracking-wider border cursor-pointer transition-all duration-200 flex items-center justify-center gap-1.5",
+                  isAlbumComplete 
+                    ? "bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-600 border-yellow-300 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] animate-pulse" 
+                    : "bg-black/25 border-white/5 text-slate-500 cursor-not-allowed"
+                )}
+              >
+                <Trophy className={cn("w-3.5 h-3.5", isAlbumComplete ? "text-slate-950 fill-slate-950" : "text-slate-650")} />
+                <span>Tukar Album ({albumProgressCount}/14)</span>
+              </button>
 
-          {/* Panduan & Manfaat Quantum Vault */}
-          <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-100/60 flex flex-col">
-            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-              <HelpCircle className="w-5 h-5 text-[#10b981]" />
-              <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider font-mono">Panduan & Manfaat</h3>
-            </div>
-
-            <div className="flex flex-col gap-4 text-xs font-sans">
-              {/* Grand Prize */}
-              <div className="flex gap-3 items-start p-3 bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-emerald-500/10 rounded-2xl">
-                <Trophy className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <p className="font-bold text-slate-800">Hadiah Utama Album Lengkap</p>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Kumpulkan ke-14 kartu album unik (Common s.d. Legendary). Set lengkap dapat ditukarkan langsung dengan <strong className="text-[#10b981] font-extrabold">Saldo $15.00 (Rp 225.000)</strong> serta <strong className="text-cyan-600 font-extrabold">+30 Hari VIP Pass</strong> gratis!
-                  </p>
-                </div>
-              </div>
-
-              {/* Draw Keys */}
-              <div className="flex gap-3 items-start">
-                <Zap className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <p className="font-bold text-slate-800">Mulai Draw Kunci (Gacha)</p>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Gunakan <strong>Standard Key</strong> (sintesis menggunakan 30 Energi) atau <strong>Premium Key</strong> (sintesis menggunakan $0.25 saldo) untuk membuka Chamber dan menarik kartu elemen.
-                  </p>
-                </div>
-              </div>
-
-              {/* Recycle Duplicates */}
-              <div className="flex gap-3 items-start">
-                <RefreshCw className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <p className="font-bold text-slate-800">Daur Ulang Kartu Duplikat</p>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Kartu gacha cadangan (duplikat) yang berlebih dapat didaur ulang menjadi <strong className="text-purple-600 font-extrabold">Quantum Fragments</strong> melalui halaman koleksi, untuk kemudian ditukarkan kembali menjadi kunci gratis.
-                  </p>
-                </div>
-              </div>
-
-              {/* Leaderboard & Rank */}
-              <div className="flex gap-3 items-start">
-                <Award className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <p className="font-bold text-slate-800">Quantum Score & Kompetisi</p>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Setiap kartu baru meningkatkan Quantum Score Anda sesuai dengan tingkat kelangkaannya (Common s.d. Mythic). Jadilah Hunter teratas di Leaderboard global!
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
 
         </div>
 
         {/* Column 2: Holographic Card Chamber (5 Cols on lg, 1 on md) */}
-        <div className="lg:col-span-5 md:col-span-1 flex flex-col items-center justify-center bg-white rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm border border-slate-100/60 relative overflow-hidden min-h-[550px] arcade-grid">
+        <div className="lg:col-span-5 md:col-span-1 flex flex-col items-center justify-center w-full bg-slate-900 border border-white/5 rounded-none p-4 sm:p-4 md:p-4 shadow-sm relative overflow-hidden min-h-[550px] arcade-grid">
           
           {/* Confetti Canvas */}
-          <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-10 rounded-3xl" />
+          <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-10 rounded-lg" />
 
           {/* Flash screen overlay during gacha explosion */}
           {showFlash && (
-            <div className="absolute inset-0 bg-white z-40 animate-fade-out pointer-events-none rounded-3xl" />
+            <div className="absolute inset-0 bg-slate-900 z-40 animate-fade-out pointer-events-none rounded-lg" />
           )}
 
           {/* Holographic scanner laser lines for stages */}
@@ -2434,7 +2473,7 @@ export default function LuckySpinPage() {
                 </span>
               </div>
             ) : revealedCardId ? (
-              <div className="bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] text-[10px] font-black px-4 py-2 rounded-xl flex items-center gap-2">
+              <div className="bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] text-[10px] font-black px-4 py-2 rounded-lg flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                 <span>ARTEFAK KUANTUM TERDEKRIPSI</span>
               </div>
@@ -2470,125 +2509,122 @@ export default function LuckySpinPage() {
               {/* Standard Draw Button */}
               <button
                 onClick={() => triggerGachaPull('STANDARD_DRAW')}
-                disabled={drawing || !userStatus || userStatus.standardKeys < 1}
+                disabled={drawing || !userStatus || (userStatus.standardKeys < 1 && userStatus.energy < 30)}
                 className={cn(
-                  "py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider cursor-pointer border-2 transition-all duration-150 active:scale-95 flex flex-col items-center justify-center gap-0.5",
+                  "py-3.5 rounded-lg font-black text-xs uppercase tracking-wider cursor-pointer border-2 transition-all duration-150 active:scale-95 flex flex-col items-center justify-center gap-0.5",
                   drawing 
-                    ? "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed"
+                    ? "bg-slate-900 border-white/5 text-slate-400 cursor-not-allowed"
                     : userStatus && userStatus.standardKeys >= 1
                       ? "bg-gradient-to-b from-[#10b981] to-[#00e5ff]/80 text-slate-950 border-[#10b981] hover:brightness-110 shadow-[0_0_20px_rgba(16,185,129,0.3)] font-black"
-                      : "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed opacity-50"
+                      : userStatus && userStatus.energy >= 30
+                        ? "bg-gradient-to-b from-[#10b981]/80 to-[#10b981]/50 text-slate-100 border-[#10b981]/30 hover:brightness-110 shadow-[0_0_15px_rgba(16,185,129,0.2)] font-black"
+                        : "bg-slate-900 border-white/5 text-slate-400 cursor-not-allowed opacity-50"
                 )}
               >
                 <span>Standard Draw</span>
                 <span className="text-[9px] font-bold opacity-80 font-mono">
-                  {userStatus?.standardKeys || 0} Kunci
+                  {userStatus && userStatus.standardKeys >= 1 
+                    ? `${userStatus.standardKeys} Kunci` 
+                    : userStatus && userStatus.energy >= 30 
+                      ? "Gunakan 30 NRG" 
+                      : "0 Kunci"}
                 </span>
               </button>
 
               {/* Premium Draw Button */}
               <button
                 onClick={() => triggerGachaPull('PREMIUM_DRAW')}
-                disabled={drawing || !userStatus || userStatus.premiumKeys < 1}
+                disabled={drawing || !userStatus || (userStatus.premiumKeys < 1 && userStatus.balance < 250)}
                 className={cn(
-                  "py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider cursor-pointer border-2 transition-all duration-150 active:scale-95 flex flex-col items-center justify-center gap-0.5",
+                  "py-3.5 rounded-lg font-black text-xs uppercase tracking-wider cursor-pointer border-2 transition-all duration-150 active:scale-95 flex flex-col items-center justify-center gap-0.5",
                   drawing 
-                    ? "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed"
+                    ? "bg-slate-900 border-white/5 text-slate-400 cursor-not-allowed"
                     : userStatus && userStatus.premiumKeys >= 1
                       ? "bg-gradient-to-b from-[#9d4edd] to-[#ff0055]/80 text-slate-950 border-[#9d4edd] hover:brightness-110 shadow-[0_0_20px_rgba(157,78,221,0.3)] font-black"
-                      : "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed opacity-50"
+                      : userStatus && userStatus.balance >= 250
+                        ? "bg-gradient-to-b from-[#9d4edd]/80 to-[#ff0055]/50 text-slate-100 border-[#9d4edd]/30 hover:brightness-110 shadow-[0_0_15px_rgba(157,78,221,0.2)] font-black"
+                        : "bg-slate-900 border-white/5 text-slate-400 cursor-not-allowed opacity-50"
                 )}
               >
                 <span>Premium Draw</span>
                 <span className="text-[9px] font-bold opacity-80 font-mono">
-                  {userStatus?.premiumKeys || 0} Kunci
+                  {userStatus && userStatus.premiumKeys >= 1 
+                    ? `${userStatus.premiumKeys} Kunci` 
+                    : userStatus && userStatus.balance >= 250 
+                      ? "Gunakan $0.25" 
+                      : "0 Kunci"}
                 </span>
               </button>
 
             </div>
-
-            {/* Redeem Full Set Button */}
-            <button
-              onClick={triggerRedeem}
-              disabled={drawing || !isAlbumComplete}
-              className={cn(
-                "w-full py-4 rounded-2xl font-black text-xs uppercase tracking-wider border-2 cursor-pointer transition-all duration-200 flex items-center justify-center gap-2",
-                isAlbumComplete 
-                  ? "bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-600 border-yellow-300 text-slate-950 shadow-[0_0_30px_rgba(245,158,11,0.5)] animate-pulse" 
-                  : "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed"
-              )}
-            >
-              <Trophy className={cn("w-4 h-4", isAlbumComplete ? "text-slate-950 fill-slate-950" : "text-slate-600")} />
-              <span>Tukar Album Lengkap ($15.00 + VIP)</span>
-            </button>
           </div>
 
         </div>
 
         {/* Column 3: Key Shop (3 Cols on lg, 2 on md) */}
-        <div className="lg:col-span-3 md:col-span-2 flex flex-col gap-4">
+        <div className="lg:col-span-3 md:col-span-2 flex flex-col gap-1.5 md:gap-4 w-full">
           {/* Key Shop Panel */}
-          <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100/60">
+          <div className="bg-slate-900 border border-white/5 rounded-t-none rounded-b-md md:rounded-md p-4 sm:p-4 shadow-sm">
             <h3 className="text-xs font-bold text-[#10b981] uppercase tracking-wider font-mono mb-4 flex items-center gap-1.5">
-              <span>Quantum Key Synthesizer</span>
+              <span>Beli Kunci</span>
             </h3>
 
-            <div className="flex flex-col gap-3.5">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
               {/* Buy Standard Key via Energy */}
-              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-150">
+              <div className="flex flex-col gap-1.5 p-2.5 rounded-lg bg-black/25 border border-white/5">
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Standard Key</p>
+                  <p className="text-xs font-bold text-slate-200">Standard Key</p>
                   <p className="text-[9px] text-neutral-500 mt-0.5">Beli dengan 30 Energi</p>
                 </div>
                 <button
                   onClick={() => handleKeyShopAction('BUY_KEY_ENERGY')}
                   disabled={!!processingAction || !userStatus || userStatus.energy < 30}
-                  className="w-full py-2 rounded-xl bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] hover:bg-[#10b981]/20 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="w-full py-2 rounded-lg bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] hover:bg-[#10b981]/20 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   Synthesize
                 </button>
               </div>
 
               {/* Buy Premium Key via Balance */}
-              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-150">
+              <div className="flex flex-col gap-1.5 p-2.5 rounded-lg bg-black/25 border border-white/5">
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Premium Key</p>
+                  <p className="text-xs font-bold text-slate-200">Premium Key</p>
                   <p className="text-[9px] text-neutral-500 mt-0.5">Beli dengan $0.25 Saldo</p>
                 </div>
                 <button
                   onClick={() => handleKeyShopAction('BUY_KEY_BALANCE')}
                   disabled={!!processingAction || !userStatus || userStatus.balance < 250}
-                  className="w-full py-2 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 hover:bg-cyan-100 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="w-full py-2 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-700 hover:bg-cyan-100 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   Synthesize
                 </button>
               </div>
 
               {/* Exchange Standard via 50 Fragments */}
-              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-150">
+              <div className="flex flex-col gap-1.5 p-2.5 rounded-lg bg-black/25 border border-white/5">
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Exchange Standard Key</p>
+                  <p className="text-xs font-bold text-slate-200">Exchange Standard Key</p>
                   <p className="text-[9px] text-neutral-500 mt-0.5">Tukar dengan 50 Fragments</p>
                 </div>
                 <button
                   onClick={() => handleKeyShopAction('EXCHANGE_STANDARD')}
                   disabled={!!processingAction || !userStatus || userStatus.quantumFragments < 50}
-                  className="w-full py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="w-full py-2 rounded-lg bg-slate-700 border border-white/5 text-slate-300 hover:bg-slate-200 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   Exchange
                 </button>
               </div>
 
               {/* Exchange Premium via 200 Fragments */}
-              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-150">
+              <div className="flex flex-col gap-1.5 p-2.5 rounded-lg bg-black/25 border border-white/5">
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Exchange Premium Key</p>
+                  <p className="text-xs font-bold text-slate-200">Exchange Premium Key</p>
                   <p className="text-[9px] text-neutral-500 mt-0.5">Tukar dengan 200 Fragments</p>
                 </div>
                 <button
                   onClick={() => handleKeyShopAction('EXCHANGE_PREMIUM')}
                   disabled={!!processingAction || !userStatus || userStatus.quantumFragments < 200}
-                  className="w-full py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="w-full py-2 rounded-lg bg-slate-700 border border-white/5 text-slate-300 hover:bg-slate-200 font-bold text-[10px] uppercase font-mono transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   Exchange
                 </button>
@@ -2600,19 +2636,20 @@ export default function LuckySpinPage() {
       </div>
 
       {/* Quantum Vault Collection Link Banner */}
-      <div className="mt-6 bg-white border border-slate-200/80 rounded-3xl p-5 md:p-6 shadow-sm relative overflow-hidden transition-all duration-300 hover:shadow-md">
-        {/* Soft Batik Overlay inside Banner */}
-        <div className="absolute inset-0 bg-[url('/batik-pattern.png')] bg-repeat opacity-[0.015] pointer-events-none mix-blend-multiply" />
+      <div className="mt-1.5 md:mt-4 bg-slate-900 border border-white/5 rounded-lg p-4 md:p-4 shadow-sm relative overflow-hidden transition-all duration-300 hover:shadow-md">
         
-        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4 text-left w-full md:w-auto">
-            <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-150 flex items-center justify-center text-slate-500 shrink-0">
+            <div className="w-14 h-14 rounded-lg bg-black/25 border border-white/5 flex items-center justify-center text-slate-500 shrink-0">
               <Layers className="w-7 h-7 text-[#10b981]" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-800 tracking-tight font-mono flex items-center gap-2">
+              <h3 className="text-base font-black text-slate-200 tracking-tight font-mono flex items-center gap-2">
                 <span>Quantum Vault Collection</span>
-                <span className="text-[9px] px-2 py-0.5 bg-[#10b981]/10 text-[#10b981] rounded-full border border-[#10b981]/20 uppercase tracking-widest font-bold font-sans ml-1 animate-pulse">VAULT ACTIVE</span>
+                <span className="relative flex h-2 w-2 ml-1">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
+                </span>
               </h3>
               <p className="text-xs text-neutral-500 mt-1 max-w-xl">
                 Semua kartu elemen fantasi yang Anda miliki disimpan di dalam Vault Koleksi khusus. 
@@ -2626,7 +2663,7 @@ export default function LuckySpinPage() {
               <span className="text-neutral-500 font-bold uppercase text-[9px]">Completion Progress</span>
               <span className="font-black text-slate-750">{albumProgressCount} / 14 Collected ({albumPercentage}%)</span>
             </div>
-            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
+            <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden border border-white/5">
               <div 
                 className="h-full bg-gradient-to-r from-[#10b981] to-[#00e5ff] rounded-full transition-all duration-1000"
                 style={{ width: `${albumPercentage}%` }}
@@ -2634,7 +2671,7 @@ export default function LuckySpinPage() {
             </div>
             <Link 
               href="/dashboard/game/quantum-vault/collection"
-              className="w-full py-3 rounded-2xl bg-[#10b981]/10 hover:bg-[#10b981]/15 border border-[#10b981]/25 text-[#10b981] font-bold text-xs tracking-wider uppercase cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5 font-sans"
+              className="w-full py-3 rounded-lg bg-[#10b981]/10 hover:bg-[#10b981]/15 border border-[#10b981]/25 text-[#10b981] font-bold text-xs tracking-wider uppercase cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5 font-sans"
             >
               <span>Buka Vault Koleksi Kartu</span>
               <ArrowRight className="w-4 h-4 text-[#10b981]" />
@@ -2646,7 +2683,7 @@ export default function LuckySpinPage() {
       {/* Leaderboard Modal */}
       {showLeaderboard && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 shadow-xl relative flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-lg bg-slate-900 border border-white/5 rounded-lg p-4 shadow-xl relative flex flex-col max-h-[90vh]">
             
             <button 
               onClick={() => {
@@ -2658,7 +2695,7 @@ export default function LuckySpinPage() {
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2 font-mono mb-2 border-b border-slate-100 pb-3">
+            <h3 className="text-lg font-black text-slate-100 tracking-tight flex items-center gap-2 font-mono mb-2 border-b border-white/5 pb-3">
               <Trophy className="w-5 h-5 text-[#10b981]" />
               <span>Quantum Hunters Leaderboard</span>
             </h3>
@@ -2669,10 +2706,10 @@ export default function LuckySpinPage() {
                   <div 
                     key={user.id} 
                     className={cn(
-                      "flex justify-between items-center p-3.5 rounded-2xl border border-slate-200/80 text-xs transition-all",
+                      "flex justify-between items-center p-3.5 rounded-lg border border-white/5 text-xs transition-all",
                       user.isCurrentUser 
                         ? "bg-[#10b981]/5 border-[#10b981]/30 shadow-sm shadow-[#10b981]/5" 
-                        : "bg-slate-50 border-slate-150"
+                        : "bg-slate-900 border-white/5"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -2683,11 +2720,11 @@ export default function LuckySpinPage() {
                         {idx + 1}
                       </span>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 font-bold uppercase">
+                        <div className="w-8 h-8 rounded-full bg-slate-700 border border-white/5 flex items-center justify-center text-slate-500 font-bold uppercase">
                           {user.name.charAt(0)}
                         </div>
                         <div>
-                          <p className="font-bold text-slate-800 font-sans">{user.name}</p>
+                          <p className="font-bold text-slate-200 font-sans">{user.name}</p>
                           <p className="text-[9px] text-neutral-500 font-mono">
                             {user.uniqueOwned} / 14 Album | {user.mythicCount} Mythic
                           </p>
@@ -2713,7 +2750,7 @@ export default function LuckySpinPage() {
                 setShowLeaderboard(false)
                 GameAudio.playClick()
               }}
-              className="mt-4 w-full py-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs tracking-wider uppercase cursor-pointer transition-all active:scale-95"
+              className="mt-4 w-full py-3.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-white/5 text-slate-200 font-bold text-xs tracking-wider uppercase cursor-pointer transition-all active:scale-95"
             >
               Tutup Database
             </button>
@@ -2722,13 +2759,57 @@ export default function LuckySpinPage() {
         </div>
       )}
 
+      {/* Help / Guide Modal */}
+      {showHelpModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
+          <div className="relative w-full max-w-md bg-slate-900 border border-white/5 rounded-lg p-5 shadow-xl flex flex-col text-slate-200 z-50">
+            <div className="flex items-center justify-between pb-3 border-b border-white/5 mb-4">
+              <h3 className="text-xs font-bold text-[#10b981] uppercase tracking-wider font-mono flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-[#10b981]" />
+                <span>Panduan Bermain</span>
+              </h3>
+              <button 
+                onClick={() => {
+                  setShowHelpModal(false)
+                  GameAudio.playClick()
+                }}
+                className="text-neutral-500 hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            
+            <div className="flex flex-col gap-4 text-xs font-sans leading-relaxed">
+              <div className="p-3 bg-black/25 border border-white/5 rounded-lg">
+                <p className="font-bold text-slate-200 mb-1">🏆 Hadiah Album Lengkap</p>
+                <p className="text-slate-400 text-[11px]">
+                  Kumpulkan 14 kartu album unik (Common s.d. Legendary). Set lengkap ditukar langsung dengan <strong>Saldo $15.00 (Rp 225.000)</strong> + <strong>30 Hari VIP Pass</strong>!
+                </p>
+              </div>
+              <div className="p-3 bg-black/25 border border-white/5 rounded-lg">
+                <p className="font-bold text-slate-200 mb-1">🔑 Draw Kunci (Gacha)</p>
+                <p className="text-slate-400 text-[11px]">
+                  Gunakan <strong>Standard Key</strong> (beli dengan 30 Energi) atau <strong>Premium Key</strong> (beli dengan $0.25 saldo) untuk membuka Chamber dan menarik kartu elemen.
+                </p>
+              </div>
+              <div className="p-3 bg-black/25 border border-white/5 rounded-lg">
+                <p className="font-bold text-slate-200 mb-1">♻️ Daur Ulang Kartu Duplikat</p>
+                <p className="text-slate-400 text-[11px]">
+                  Kartu gacha duplikat yang berlebih dapat didaur ulang menjadi <strong>Quantum Fragments</strong> di halaman koleksi untuk ditukar kembali menjadi kunci gratis.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Album Complete / Grand Prize Redeem Success Modal */}
       {showRedeemModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 overflow-hidden shadow-xl text-center flex flex-col items-center">
+          <div className="relative w-full max-w-md bg-slate-900 border border-white/5 rounded-lg p-4 overflow-hidden shadow-xl text-center flex flex-col items-center">
             
             {/* Sunburst Rays */}
-            <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none rounded-3xl z-0">
+            <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none rounded-lg z-0">
               <div className="w-[500px] h-[500px] opacity-15 bg-[conic-gradient(from_0deg,transparent_0deg,transparent_15deg,#10b981_15deg,#10b981_30deg,transparent_30deg)] animate-spin-slow" />
             </div>
 
@@ -2741,10 +2822,10 @@ export default function LuckySpinPage() {
               Selamat! Anda telah memverifikasi ke-14 artefak kuantum utama dan mencairkan hadiah album lengkap.
             </p>
 
-            <div className="my-6 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl relative z-10 shadow-inner w-full flex justify-between items-center font-mono">
+            <div className="my-6 px-6 py-4 bg-slate-900 border border-white/5 rounded-lg relative z-10 shadow-inner w-full flex justify-between items-center font-mono">
               <div className="text-left">
                 <span className="text-[8px] text-neutral-500 uppercase tracking-widest font-black block">SALDO DITAMBAHKAN</span>
-                <span className="text-2xl font-black text-slate-900">$15.00</span>
+                <span className="text-2xl font-black text-slate-100">$15.00</span>
               </div>
               <div className="text-right">
                 <span className="text-[8px] text-neutral-500 uppercase tracking-widest font-black block">STATUS LAYANAN</span>
@@ -2757,7 +2838,7 @@ export default function LuckySpinPage() {
                 setShowRedeemModal(false)
                 GameAudio.playClick()
               }}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#10b981] to-[#00e5ff] hover:brightness-110 text-slate-950 font-bold text-xs tracking-wider uppercase cursor-pointer shadow-lg active:scale-95 z-10 flex items-center justify-center gap-1.5"
+              className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#10b981] to-[#00e5ff] hover:brightness-110 text-slate-950 font-bold text-xs tracking-wider uppercase cursor-pointer shadow-lg active:scale-95 z-10 flex items-center justify-center gap-1.5"
             >
               <span>Klaim Hadiah Kuantum</span>
               <ArrowRight className="w-4 h-4" />

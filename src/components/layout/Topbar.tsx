@@ -60,17 +60,17 @@ export function Topbar() {
         }
       `}</style>
 
-      <header className="h-14 bg-white/90 backdrop-blur-md border-b border-emerald-100/40 shadow-sm shadow-emerald-500/5 fixed top-0 left-0 right-0 z-[250] flex items-center">
+      <header className="h-14 bg-slate-950/90 backdrop-blur-md border-b border-white/5 shadow-sm fixed top-0 left-0 right-0 z-[250] flex items-center">
         <div className="flex items-center justify-between w-full px-4 md:px-6">
 
           {/* Left Area */}
           <div className="flex items-center">
             {/* Desktop: Logo area (matches sidebar width) */}
-            <div className={`hidden md:flex items-center border-r border-emerald-100/40 h-14 px-4 shrink-0 transition-all duration-200 gap-3 ${isCollapsed ? 'w-[72px] justify-center' : 'w-[240px]'}`}>
+            <div className={`hidden md:flex items-center border-r border-emerald-500/15 h-14 px-4 shrink-0 transition-all duration-200 gap-3 ${isCollapsed ? 'w-[72px] justify-center' : 'w-[240px]'}`}>
               {/* Desktop Sidebar Toggle Button */}
               <button
                 onClick={() => setIsCollapsed(!isCollapsed)}
-                className="p-1.5 rounded-xl transition-colors cursor-pointer text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50/40 shrink-0"
+                className="p-1.5 rounded-lg transition-colors cursor-pointer text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/40 shrink-0"
                 title="Toggle Sidebar"
               >
                 <Menu size={20} strokeWidth={2} />
@@ -88,8 +88,8 @@ export function Topbar() {
                 </div>
                 {!isCollapsed && (
                   <div className="truncate">
-                    <div className="text-[14px] font-extrabold leading-none text-emerald-950 truncate">CuanFlix</div>
-                    <div className="text-[9px] font-semibold text-gray-400 mt-0.5 truncate">Penghasilan Online</div>
+                    <div className="text-[14px] font-extrabold leading-none text-white truncate">CuanFlix</div>
+                    <div className="text-[9px] font-semibold text-slate-500 mt-0.5 truncate">Penghasilan Online</div>
                   </div>
                 )}
               </Link>
@@ -100,7 +100,7 @@ export function Topbar() {
               {/* Mobile Sidebar Toggle Button */}
               <button
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
-                className="md:hidden p-2 rounded-xl transition-colors cursor-pointer text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50/40"
+                className="md:hidden p-2 rounded-lg transition-colors cursor-pointer text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/40"
                 title="Toggle Sidebar"
               >
                 <Menu size={20} strokeWidth={2} />
@@ -124,7 +124,7 @@ export function Topbar() {
                   <div className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0">
                     <img src="/api/system/logo" alt="Logo" className="w-full h-full object-contain" />
                   </div>
-                  <span className="text-[15px] font-extrabold text-emerald-950">CuanFlix</span>
+                  <span className="text-[15px] font-extrabold text-white">CuanFlix</span>
                 </Link>
 
                 {/* STATE: sudah scroll → koin CSS menggelinding dengan animasi transisi masuk */}
@@ -170,7 +170,7 @@ export function Topbar() {
               </div>
 
               {/* Desktop: page title */}
-              <div className="hidden md:block text-[15px] font-black text-emerald-950 -tracking-[0.3px]">
+              <div className="hidden md:block text-[15px] font-black text-white -tracking-[0.3px]">
                 {getPageTitle()}
               </div>
             </div>
@@ -180,10 +180,10 @@ export function Topbar() {
           <div className="flex items-center gap-2">
             {/* Bell */}
             <Link href="/dashboard/notifications"
-                  className="relative p-2 no-underline transition-colors text-gray-500 hover:text-emerald-600">
+                  className="relative p-2 no-underline transition-colors text-slate-400 hover:text-emerald-400">
               <IconNotif size={19} />
               {unread > 0 && (
-                <span className="absolute -top-1 -right-1 text-white text-[9px] font-bold min-w-[16px] h-4 flex items-center justify-center rounded-full px-1 bg-red-500">
+                <span className="absolute -top-1 -right-1 text-white text-[9px] font-bold min-w-[16px] h-4 flex items-center justify-center rounded-full px-1 bg-red-500/100/100/100/100/100/100">
                   {unread > 9 ? '9+' : unread}
                 </span>
               )}
@@ -191,7 +191,7 @@ export function Topbar() {
 
             {/* Avatar */}
             <Link href="/dashboard/profile"
-                  className="flex items-center gap-2 no-underline transition-colors text-emerald-950 hover:text-emerald-600">
+                  className="flex items-center gap-2 no-underline transition-colors text-white hover:text-emerald-400">
               <div className="w-6 h-6 rounded-lg overflow-hidden flex items-center justify-center text-white text-[10px] font-extrabold shrink-0 bg-gradient-to-br from-emerald-500 to-emerald-600">
                 {session?.user?.avatar ? (
                   <img 
@@ -203,7 +203,7 @@ export function Topbar() {
                   session?.user?.name?.[0]?.toUpperCase() || 'U'
                 )}
               </div>
-              <span className="text-[12px] font-bold text-emerald-950 hidden sm:inline">
+              <span className="text-[12px] font-bold text-white hidden sm:inline">
                 {session?.user?.name?.split(' ')[0]}
               </span>
             </Link>

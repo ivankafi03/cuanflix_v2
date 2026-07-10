@@ -174,17 +174,17 @@ export default function AccountMarketplacePage() {
       {/* Header */}
       <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            Pasar Akun CuanFlix <ShoppingBag className="w-6 h-6 text-indigo-600" />
+          <h1 className="text-2xl font-black text-slate-100 tracking-tight flex items-center gap-2">
+            Pasar Akun CuanFlix <ShoppingBag className="w-6 h-6 text-indigo-400" />
           </h1>
           <p className="text-sm text-slate-500 mt-1">Beli akun berperingkat tinggi dengan profit besar, atau jual akun Anda sendiri.</p>
         </div>
         
-        <div className="bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-sm flex items-center gap-2">
-          <Wallet className="w-4 h-4 text-emerald-600" />
+        <div className="bg-slate-900 border border-white/5 px-4 py-2 rounded-lg shadow-sm flex items-center gap-2">
+          <Wallet className="w-4 h-4 text-emerald-400" />
           <div>
             <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Saldo Anda</p>
-            <p className="text-base font-black text-emerald-600 leading-tight">
+            <p className="text-base font-black text-emerald-400 leading-tight">
               {formatCurrency(userBalance)}
             </p>
           </div>
@@ -192,11 +192,11 @@ export default function AccountMarketplacePage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 gap-6 mb-6">
+      <div className="flex border-b border-white/5 gap-4 mb-6">
         <button
           onClick={() => { setActiveTab("available"); setLastPurchasedCreds(null); }}
           className={`pb-3 text-sm font-extrabold transition-all border-b-2 cursor-pointer border-none bg-transparent ${
-            activeTab === "available" ? "border-indigo-600 text-indigo-600" : "border-transparent text-slate-400 hover:text-slate-600"
+            activeTab === "available" ? "border-indigo-600 text-indigo-400" : "border-transparent text-slate-400 hover:text-slate-600"
           }`}
         >
           Semua Akun Dijual ({listings.length})
@@ -204,7 +204,7 @@ export default function AccountMarketplacePage() {
         <button
           onClick={() => { setActiveTab("purchased"); setLastPurchasedCreds(null); }}
           className={`pb-3 text-sm font-extrabold transition-all border-b-2 cursor-pointer border-none bg-transparent ${
-            activeTab === "purchased" ? "border-indigo-600 text-indigo-600" : "border-transparent text-slate-400 hover:text-slate-600"
+            activeTab === "purchased" ? "border-indigo-600 text-indigo-400" : "border-transparent text-slate-400 hover:text-slate-600"
           }`}
         >
           Akun Dibeli ({purchasedListings.length})
@@ -212,7 +212,7 @@ export default function AccountMarketplacePage() {
         <button
           onClick={() => { setActiveTab("sell"); setLastPurchasedCreds(null); }}
           className={`pb-3 text-sm font-extrabold transition-all border-b-2 cursor-pointer border-none bg-transparent ${
-            activeTab === "sell" ? "border-indigo-600 text-indigo-600" : "border-transparent text-slate-400 hover:text-slate-600"
+            activeTab === "sell" ? "border-indigo-600 text-indigo-400" : "border-transparent text-slate-400 hover:text-slate-600"
           }`}
         >
           <span className="flex items-center gap-1">
@@ -226,21 +226,21 @@ export default function AccountMarketplacePage() {
         <>
           {/* Purchased Credentials Info Banner */}
           {lastPurchasedCreds && (
-            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-5 rounded-2xl mb-8 flex items-start gap-3.5 shadow-sm">
-              <Key className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="bg-emerald-500/100/100/100/100/100/10 border border-emerald-200 text-emerald-300 p-4 rounded-lg mb-8 flex items-start gap-3.5 shadow-sm">
+              <Key className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <h4 className="text-sm font-black">Detail Kredensial Akun Berhasil Dibeli! 🔑</h4>
-                <p className="text-xs text-emerald-700 mt-1 leading-relaxed">
+                <p className="text-xs text-emerald-400 mt-1 leading-relaxed">
                   Gunakan data berikut untuk masuk ke akun baru Anda. Simpan kredensial ini baik-baik.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-4 text-xs font-mono bg-white border border-emerald-100 p-3 rounded-xl max-w-md">
+                <div className="mt-3 flex flex-wrap gap-4 text-xs font-mono bg-slate-900 border border-emerald-500/20 p-3 rounded-lg max-w-md">
                   <div>
                     <span className="text-slate-400 font-sans font-bold">Email:</span>{" "}
-                    <span className="font-extrabold text-slate-800">{lastPurchasedCreds.email}</span>
+                    <span className="font-extrabold text-slate-200">{lastPurchasedCreds.email}</span>
                   </div>
                   <div>
                     <span className="text-slate-400 font-sans font-bold">Password:</span>{" "}
-                    <span className="font-extrabold text-slate-800">{lastPurchasedCreds.pass}</span>
+                    <span className="font-extrabold text-slate-200">{lastPurchasedCreds.pass}</span>
                   </div>
                 </div>
               </div>
@@ -249,19 +249,19 @@ export default function AccountMarketplacePage() {
 
           {/* Listings Grid */}
           {listings.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-slate-400">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-12 text-center text-slate-400">
               <Users className="w-12 h-12 mx-auto text-slate-300 mb-3" />
               <p className="text-sm font-bold">Belum ada akun yang terdaftar untuk dijual.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {listings.map((item) => {
                 const isSystemBait = item.sellerId === null
                 return (
                   <div
                     key={item.id}
-                    className={`bg-white border rounded-3xl p-5 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all hover:shadow-md ${
-                      isSystemBait ? "border-amber-500/40 bg-gradient-to-b from-amber-500/[0.02] to-transparent" : "border-slate-200"
+                    className={`bg-slate-900 border rounded-lg p-4 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all hover:shadow-md ${
+                      isSystemBait ? "border-amber-500/40 bg-gradient-to-b from-amber-500/[0.02] to-transparent" : "border-white/5"
                     }`}
                   >
                     {isSystemBait && (
@@ -271,31 +271,31 @@ export default function AccountMarketplacePage() {
                     )}
 
                     <div>
-                      <h3 className="text-base font-extrabold text-slate-800 tracking-tight pr-16">{item.title}</h3>
+                      <h3 className="text-base font-extrabold text-slate-200 tracking-tight pr-16">{item.title}</h3>
                       <p className="text-xs text-slate-400 mt-0.5">Username: @{item.username}</p>
 
                       <p className="text-xs text-slate-500 mt-3.5 leading-relaxed italic">"{item.description}"</p>
 
                       <div className="grid grid-cols-2 gap-3 mt-4">
-                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                        <div className="bg-slate-900 border border-white/5 rounded-lg p-2.5">
                           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Saldo Tersisa</p>
-                          <p className="text-sm font-black text-emerald-600 mt-0.5">{formatCurrency(item.balance)}</p>
+                          <p className="text-sm font-black text-emerald-400 mt-0.5">{formatCurrency(item.balance)}</p>
                         </div>
-                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                        <div className="bg-slate-900 border border-white/5 rounded-lg p-2.5">
                           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Win Rate Game</p>
-                          <p className="text-sm font-black text-slate-800 mt-0.5 flex items-center gap-1">
+                          <p className="text-sm font-black text-slate-200 mt-0.5 flex items-center gap-1">
                             <Trophy className="w-3.5 h-3.5 text-amber-500" /> {item.winRate}%
                           </p>
                         </div>
-                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                        <div className="bg-slate-900 border border-white/5 rounded-lg p-2.5">
                           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tingkat XP</p>
-                          <p className="text-sm font-black text-indigo-600 mt-0.5">{item.xp.toLocaleString()}</p>
+                          <p className="text-sm font-black text-indigo-400 mt-0.5">{item.xp.toLocaleString()}</p>
                         </div>
-                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                        <div className="bg-slate-900 border border-white/5 rounded-lg p-2.5">
                           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">VIP Aktif</p>
                           <p className="text-sm font-black mt-0.5">
                             {item.vipActive ? (
-                              <span className="text-amber-600 flex items-center gap-0.5 font-extrabold">
+                              <span className="text-amber-400 flex items-center gap-0.5 font-extrabold">
                                 <ShieldCheck className="w-3.5 h-3.5" /> Ya
                               </span>
                             ) : (
@@ -306,10 +306,10 @@ export default function AccountMarketplacePage() {
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 flex justify-between items-center">
+                    <div className="mt-5 pt-4 border-t border-white/5 flex justify-between items-center">
                       <div>
                         <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Harga Jual</p>
-                        <p className="text-lg font-black text-indigo-600 mt-0.5">{formatCurrency(item.price)}</p>
+                        <p className="text-lg font-black text-indigo-400 mt-0.5">{formatCurrency(item.price)}</p>
                       </div>
 
                       {showConfirmId === item.id ? (
@@ -317,14 +317,14 @@ export default function AccountMarketplacePage() {
                           <button
                             onClick={() => handleBuy(item.id)}
                             disabled={purchasingId !== null}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer border-none"
+                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-2 rounded-lg transition-all cursor-pointer border-none"
                           >
                             {purchasingId === item.id ? "..." : "Ya, Beli"}
                           </button>
                           <button
                             onClick={() => setShowConfirmId(null)}
                             disabled={purchasingId !== null}
-                            className="bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer border-none"
+                            className="bg-slate-700 hover:bg-slate-200 text-slate-600 font-extrabold text-xs px-3 py-2 rounded-lg transition-all cursor-pointer border-none"
                           >
                             Batal
                           </button>
@@ -338,7 +338,7 @@ export default function AccountMarketplacePage() {
                             }
                             setShowConfirmId(item.id)
                           }}
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition-all cursor-pointer border-none"
+                          className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-lg transition-all cursor-pointer border-none"
                         >
                           Beli Akun
                         </button>
@@ -355,16 +355,16 @@ export default function AccountMarketplacePage() {
       {activeTab === "purchased" && (
         <div className="space-y-4">
           {purchasedListings.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-slate-400">
+            <div className="bg-slate-900 border border-white/5 rounded-lg p-12 text-center text-slate-400">
               <Key className="w-12 h-12 mx-auto text-slate-300 mb-3" />
               <p className="text-sm font-bold">Anda belum pernah membeli akun dari pasar.</p>
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+            <div className="bg-slate-900 border border-white/5 rounded-lg overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs md:text-sm">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-100 font-bold text-slate-500">
+                    <tr className="bg-slate-900 border-b border-white/5 font-bold text-slate-500">
                       <th className="p-4">Nama Akun</th>
                       <th className="p-4">Username</th>
                       <th className="p-4">Sisa Saldo</th>
@@ -375,13 +375,13 @@ export default function AccountMarketplacePage() {
                   </thead>
                   <tbody>
                     {purchasedListings.map((item) => (
-                      <tr key={item.id} className="border-b border-slate-100 font-medium text-slate-800 hover:bg-slate-50/50">
+                      <tr key={item.id} className="border-b border-white/5 font-medium text-slate-200 hover:bg-slate-900/50">
                         <td className="p-4 font-bold">{item.title}</td>
                         <td className="p-4 text-slate-400">@{item.username}</td>
-                        <td className="p-4 text-emerald-600 font-bold">{formatCurrency(item.balance)}</td>
+                        <td className="p-4 text-emerald-400 font-bold">{formatCurrency(item.balance)}</td>
                         <td className="p-4 font-bold">{formatCurrency(item.price)}</td>
-                        <td className="p-4 font-mono font-bold text-indigo-700">{item.email}</td>
-                        <td className="p-4 font-mono font-bold text-slate-700">{item.password}</td>
+                        <td className="p-4 font-mono font-bold text-indigo-400">{item.email}</td>
+                        <td className="p-4 font-mono font-bold text-slate-300">{item.password}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -393,8 +393,8 @@ export default function AccountMarketplacePage() {
       )}
 
       {activeTab === "sell" && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm max-w-2xl mx-auto">
-          <h2 className="text-lg font-extrabold text-slate-800 mb-2">Daftarkan Akun untuk Dijual</h2>
+        <div className="bg-slate-900 border border-white/5 rounded-lg p-4 md:p-4 shadow-sm max-w-2xl mx-auto">
+          <h2 className="text-lg font-extrabold text-slate-200 mb-2">Daftarkan Akun untuk Dijual</h2>
           <p className="text-xs text-slate-400 mb-6">Pastikan saldo, reputasi, dan detail akun yang dimasukkan akurat agar pembeli tertarik.</p>
 
           <form onSubmit={handleCreateListing} className="space-y-4">
@@ -407,7 +407,7 @@ export default function AccountMarketplacePage() {
                   placeholder="Contoh: Akun Cuan Tangga Pro"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
               <div>
@@ -418,7 +418,7 @@ export default function AccountMarketplacePage() {
                   placeholder="Contoh: user_pro12"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
             </div>
@@ -431,7 +431,7 @@ export default function AccountMarketplacePage() {
                   placeholder="0"
                   value={balance}
                   onChange={(e) => setBalance(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
               <div>
@@ -441,7 +441,7 @@ export default function AccountMarketplacePage() {
                   placeholder="0"
                   value={xp}
                   onChange={(e) => setXp(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
               <div>
@@ -453,7 +453,7 @@ export default function AccountMarketplacePage() {
                   min="0"
                   value={winRate}
                   onChange={(e) => setWinRate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
               <div className="flex flex-col justify-end pb-3">
@@ -462,7 +462,7 @@ export default function AccountMarketplacePage() {
                     type="checkbox"
                     checked={vipActive}
                     onChange={(e) => setVipActive(e.target.checked)}
-                    className="w-4 h-4 text-indigo-600 border-slate-300 rounded"
+                    className="w-4 h-4 text-indigo-400 border-slate-300 rounded"
                   />
                   <span>VIP Aktif</span>
                 </label>
@@ -476,7 +476,7 @@ export default function AccountMarketplacePage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
-                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
               />
             </div>
 
@@ -489,7 +489,7 @@ export default function AccountMarketplacePage() {
                   placeholder="email@login.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
               <div>
@@ -500,15 +500,15 @@ export default function AccountMarketplacePage() {
                   placeholder="password123"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 border border-white/5 rounded-lg text-sm focus:outline-none focus:border-indigo-600"
                 />
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-4 mt-6">
+            <div className="border-t border-white/5 pt-4 mt-6">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">Harga Jual Yang Diinginkan *</label>
+                  <label className="block text-xs font-bold text-indigo-400 uppercase tracking-wider mb-1">Harga Jual Yang Diinginkan *</label>
                   <div className="relative flex items-center">
                     <span className="absolute left-3.5 text-slate-400 text-sm font-bold">$</span>
                     <input
@@ -517,7 +517,7 @@ export default function AccountMarketplacePage() {
                       placeholder="10"
                       value={price}
                       onChange={(e) => setPrice(e.target.value)}
-                      className="w-full pl-9 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-600"
+                      className="w-full pl-9 pr-3.5 py-2.5 border border-white/5 rounded-lg text-sm font-bold text-slate-200 focus:outline-none focus:border-indigo-600"
                     />
                   </div>
                 </div>
@@ -525,7 +525,7 @@ export default function AccountMarketplacePage() {
                 <button
                   type="submit"
                   disabled={submittingSell}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-all cursor-pointer disabled:opacity-50 border-none w-full md:w-auto"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-6 py-3 rounded-lg transition-all cursor-pointer disabled:opacity-50 border-none w-full md:w-auto"
                 >
                   {submittingSell ? "Sedang Mendaftarkan..." : "Daftarkan Sekarang"}
                 </button>
@@ -533,7 +533,7 @@ export default function AccountMarketplacePage() {
             </div>
           </form>
 
-          <div className="mt-6 bg-slate-50 border border-slate-100 rounded-2xl p-4 flex items-start gap-2.5">
+          <div className="mt-6 bg-slate-900 border border-white/5 rounded-lg p-4 flex items-start gap-2.5">
             <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
             <p className="text-[10px] text-slate-500 leading-relaxed font-medium">
               Ketentuan Penjual: Informasi login yang didaftarkan akan secara otomatis diserahkan secara aman kepada pembeli yang berhasil membayar harga listing Anda. Uang hasil penjualan akan ditambahkan langsung ke saldo dompet Anda setelah dipotong komisi platform (jika ada).

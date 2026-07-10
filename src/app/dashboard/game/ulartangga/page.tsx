@@ -129,7 +129,7 @@ export default function UlarTanggaLobby() {
       <div className="mb-5">
         <Link
           href="/dashboard/game"
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 hover:text-emerald-600 no-underline transition-colors"
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 hover:text-emerald-400 no-underline transition-colors"
         >
           <ArrowLeft size={13} />
           Kembali ke Daftar Game
@@ -139,18 +139,18 @@ export default function UlarTanggaLobby() {
       {/* Page header */}
       <div className="flex items-start justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
-            <Grid2X2 size={19} className="text-emerald-600" />
+          <div className="w-10 h-10 rounded-lg bg-emerald-500/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+            <Grid2X2 size={19} className="text-emerald-400" />
           </div>
           <div>
-            <h1 className="text-[17px] font-bold text-slate-800 leading-tight">Ular Tangga PvP</h1>
+            <h1 className="text-[17px] font-bold text-slate-200 leading-tight">Ular Tangga PvP</h1>
             <p className="text-[11px] text-slate-400 mt-0.5">Duel 1vs1 dengan taruhan saldo. Papan diacak setiap pertandingan.</p>
           </div>
         </div>
 
         <button
           onClick={fetchLobby}
-          className="flex items-center gap-1.5 px-3 py-2 border border-slate-200 hover:border-slate-300 bg-white text-slate-500 hover:text-slate-700 rounded-xl transition-all cursor-pointer text-[11px] font-semibold shadow-sm"
+          className="flex items-center gap-1.5 px-3 py-2 border border-white/5 hover:border-white/20 bg-slate-900 text-slate-500 hover:text-slate-300 rounded-lg transition-all cursor-pointer text-[11px] font-semibold shadow-sm"
         >
           <RefreshCw size={12} className={loading ? "animate-spin" : ""} />
           Segarkan
@@ -159,14 +159,14 @@ export default function UlarTanggaLobby() {
 
       {/* Active Match Warning Banner */}
       {activeMatchId && (
-        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-pulse">
+        <div className="bg-rose-50 border border-rose-200 rounded-lg p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-pulse">
           <div>
             <p className="text-[12px] font-bold text-rose-800">Terdapat Pertandingan Aktif!</p>
             <p className="text-[11px] text-rose-600 mt-0.5">Anda sedang berada dalam pertandingan yang belum selesai. Selesaikan pertandingan atau menyerah terlebih dahulu sebelum memulai permainan baru.</p>
           </div>
           <Link
             href={`/dashboard/game/ulartangga/play/${activeMatchId}`}
-            className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] rounded-xl transition-all text-center no-underline shadow-sm uppercase tracking-wide shrink-0"
+            className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] rounded-lg transition-all text-center no-underline shadow-sm uppercase tracking-wide shrink-0"
           >
             Masuk Arena
           </Link>
@@ -174,8 +174,8 @@ export default function UlarTanggaLobby() {
       )}
 
       {/* How to play info banner */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-[11px] text-slate-500 leading-relaxed">
-        <p className="font-semibold text-slate-700 mb-1.5 text-[11px]">Cara Bermain:</p>
+      <div className="bg-slate-900 border border-white/5 rounded-lg p-4 mb-6 text-[11px] text-slate-500 leading-relaxed">
+        <p className="font-semibold text-slate-300 mb-1.5 text-[11px]">Cara Bermain:</p>
         <ul className="space-y-1 list-none">
           <li>
             <span className="font-semibold text-slate-600">Duel dengan teman</span>
@@ -192,16 +192,16 @@ export default function UlarTanggaLobby() {
         </ul>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* LEFT: Create room */}
         <div className="md:col-span-1 space-y-3">
           {/* Create duel card */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center">
-                <Swords size={14} className="text-emerald-600" />
+              <div className="w-7 h-7 rounded-lg bg-emerald-500/100/100/100/100/100/10 border border-emerald-500/20 flex items-center justify-center">
+                <Swords size={14} className="text-emerald-400" />
               </div>
-              <h2 className="text-[12px] font-bold text-slate-700">Buat Tantangan</h2>
+              <h2 className="text-[12px] font-bold text-slate-300">Buat Tantangan</h2>
             </div>
 
             <form onSubmit={handleCreateRoom} className="space-y-3">
@@ -216,7 +216,7 @@ export default function UlarTanggaLobby() {
                     value={wager}
                     onChange={(e) => setWager(e.target.value)}
                     placeholder="Contoh: 5000 (untuk $5.00)"
-                    className="w-full pl-8 pr-3 py-2.5 text-[12px] bg-slate-50 border border-slate-200 hover:border-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 text-slate-700 rounded-xl font-semibold placeholder:text-slate-300 transition-colors"
+                    className="w-full pl-8 pr-3 py-2.5 text-[12px] bg-slate-900 border border-white/5 hover:border-white/20 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 text-slate-300 rounded-lg font-semibold placeholder:text-slate-300 transition-colors"
                   />
                 </div>
                 <p className="text-[9px] text-slate-400 mt-1.5 leading-normal">
@@ -227,7 +227,7 @@ export default function UlarTanggaLobby() {
               <button
                 type="submit"
                 disabled={creating || loading || playingBot || !!activeMatchId}
-                className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold text-[12px] rounded-xl shadow-sm transition-all cursor-pointer border-none"
+                className="w-full py-2.5 bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold text-[12px] rounded-lg shadow-sm transition-all cursor-pointer border-none"
               >
                 <span className="flex items-center justify-center gap-1.5">
                   <Plus size={13} />
@@ -236,16 +236,16 @@ export default function UlarTanggaLobby() {
               </button>
 
               <div className="relative flex items-center">
-                <div className="flex-grow border-t border-slate-100" />
+                <div className="flex-grow border-t border-white/5" />
                 <span className="flex-shrink mx-3 text-slate-300 text-[9px] font-semibold uppercase">atau</span>
-                <div className="flex-grow border-t border-slate-100" />
+                <div className="flex-grow border-t border-white/5" />
               </div>
 
               <button
                 type="button"
                 onClick={handlePlayVsBot}
                 disabled={creating || playingBot || loading || !!activeMatchId}
-                className="w-full py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 disabled:opacity-50 text-slate-600 font-bold text-[12px] rounded-xl transition-all cursor-pointer"
+                className="w-full py-2.5 bg-slate-900 hover:bg-slate-700 border border-white/5 hover:border-white/20 disabled:opacity-50 text-slate-600 font-bold text-[12px] rounded-lg transition-all cursor-pointer"
               >
                 <span className="flex items-center justify-center gap-1.5">
                   <Bot size={13} />
@@ -258,14 +258,14 @@ export default function UlarTanggaLobby() {
 
         {/* RIGHT: Active rooms */}
         <div className="md:col-span-2">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm min-h-[340px] flex flex-col">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+          <div className="bg-slate-900 border border-white/5 rounded-lg p-4 shadow-sm min-h-[340px] flex flex-col">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
               <div className="flex items-center gap-2">
                 <Users size={15} className="text-emerald-500" />
-                <h2 className="text-[12px] font-bold text-slate-700">Tantangan Aktif</h2>
+                <h2 className="text-[12px] font-bold text-slate-300">Tantangan Aktif</h2>
               </div>
               {rooms.length > 0 && (
-                <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-semibold text-slate-400 bg-slate-700 px-2 py-0.5 rounded-full">
                   {rooms.length} room
                 </span>
               )}
@@ -278,7 +278,7 @@ export default function UlarTanggaLobby() {
               </div>
             ) : rooms.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
-                <div className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+                <div className="w-11 h-11 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 mb-3">
                   <Trophy size={19} />
                 </div>
                 <p className="text-[13px] font-bold text-slate-600">Belum Ada Tantangan</p>
@@ -291,28 +291,28 @@ export default function UlarTanggaLobby() {
                 {rooms.map((room) => (
                   <div
                     key={room.id}
-                    className="p-4 bg-slate-50 border border-slate-200 rounded-xl hover:border-emerald-200 hover:bg-emerald-50/30 transition-all flex flex-col justify-between gap-3"
+                    className="p-4 bg-slate-900 border border-white/5 rounded-lg hover:border-emerald-500/40 hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/10/30 transition-all flex flex-col justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                        <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/100/100/100/100/100/15 px-2 py-0.5 rounded-full uppercase tracking-wide">
                           Menunggu Lawan
                         </span>
                         <span className="text-[9px] text-slate-400">
                           {new Date(room.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
-                      <p className="text-[13px] font-bold text-slate-800 truncate">{room.creator.name}</p>
+                      <p className="text-[13px] font-bold text-slate-200 truncate">{room.creator.name}</p>
                       <div className="flex items-center gap-1.5 mt-1.5 text-[11px] text-slate-500 font-semibold">
                         <Coins size={12} className="text-amber-500" />
-                        Taruhan: <span className="text-slate-700 font-bold">{formatCurrency(parseFloat(room.wagerAmount))}</span>
+                        Taruhan: <span className="text-slate-300 font-bold">{formatCurrency(parseFloat(room.wagerAmount))}</span>
                       </div>
                     </div>
 
                     <button
                       onClick={() => handleJoinRoom(room.id)}
                       disabled={!!activeMatchId}
-                      className="w-full flex items-center justify-center gap-1.5 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-[11px] rounded-lg transition-all cursor-pointer border-none shadow-sm"
+                      className="w-full flex items-center justify-center gap-1.5 py-2 bg-emerald-500/100/100/100/100/100/100 hover:bg-emerald-600 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-[11px] rounded-lg transition-all cursor-pointer border-none shadow-sm"
                     >
                       <LogIn size={12} />
                       Gabung Duel

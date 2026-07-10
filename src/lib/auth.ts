@@ -10,7 +10,6 @@ import { sendEmail } from "@/lib/email"
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ivankafipradana@gmail.com").toLowerCase().trim()
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  adapter: PrismaAdapter(prisma as any),
   session: { strategy: "jwt" },
   debug: process.env.NODE_ENV === "development",
   pages: {

@@ -70,12 +70,12 @@ export function SignupPromoPopup() {
           transform: 'translateX(-50%)',
           width: 'calc(100% - 32px)',
           maxWidth: '400px',
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(8px)',
-          border: '1.5px solid #10b981',
+          background: 'rgba(15, 23, 42, 0.96)',
+          backdropFilter: 'blur(12px)',
+          border: '1.5px solid rgba(16, 185, 129, 0.3)',
           borderRadius: '16px',
           padding: '12px 16px',
-          boxShadow: '0 10px 25px -5px rgba(16, 185, 129, 0.2), 0 8px 10px -6px rgba(16, 185, 129, 0.2)',
+          boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.5)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -89,18 +89,18 @@ export function SignupPromoPopup() {
             width: '32px',
             height: '32px',
             borderRadius: '8px',
-            background: '#ecfdf5',
+            background: 'rgba(16, 185, 129, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0
           }}>
-            <Gift size={18} className="text-emerald-600" />
+            <Gift size={18} className="text-emerald-400" />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>Bonus Saldo Siap Cair!</span>
-            <span style={{ fontSize: '11.5px', color: '#374151', fontWeight: 600, lineHeight: '1.4' }}>
-              Dapatkan saldo awal <strong style={{ color: '#059669', fontWeight: 900 }}>{formatCurrency(signupBonus)}</strong> gratis tanpa deposit, langsung masuk akun & siap dicairkan!
+            <span style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>Bonus Saldo Siap Cair!</span>
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600, lineHeight: '1.4' }}>
+              Dapatkan saldo awal <strong style={{ color: '#10b981', fontWeight: 900 }}>{formatCurrency(signupBonus)}</strong> gratis tanpa deposit, langsung masuk akun & siap dicairkan!
             </span>
           </div>
         </div>
@@ -131,7 +131,7 @@ export function SignupPromoPopup() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#9ca3af',
+              color: '#64748b',
               fontSize: '16px',
               fontWeight: 600,
               cursor: 'pointer',

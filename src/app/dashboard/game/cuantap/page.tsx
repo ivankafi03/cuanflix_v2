@@ -92,27 +92,27 @@ export default function CuanTapPage() {
 
   return (
     <div className="w-full max-w-4xl mx-auto pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 to-emerald-900 border border-emerald-800/40 rounded-3xl p-4 sm:p-5 text-white shadow-xl mb-6 flex items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-emerald-950 to-emerald-900 border border-emerald-800/40 rounded-lg p-4 sm:p-4 text-white shadow-xl mb-6 flex items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/100/100/100/100/100/100/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button onClick={() => router.push("/dashboard/game")} className="p-2 rounded-xl bg-emerald-800/50 hover:bg-emerald-700/50 text-emerald-300 transition-colors cursor-pointer shrink-0"><ArrowLeft size={16} /></button>
+          <button onClick={() => router.push("/dashboard/game")} className="p-2 rounded-lg bg-emerald-800/50 hover:bg-emerald-700/50 text-emerald-300 transition-colors cursor-pointer shrink-0"><ArrowLeft size={16} /></button>
           <div className="min-w-0">
             <h1 className="text-sm sm:text-base font-black tracking-tight flex items-center gap-2 truncate"><MousePointerClick size={18} className="text-emerald-400 shrink-0" /> Cuan Tap</h1>
             <p className="text-[9px] sm:text-[10px] text-emerald-300/70 font-medium truncate">Rasio: {config?.tapRatio} tap = $0.001</p>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="bg-emerald-900/60 border border-emerald-700/30 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
+          <div className="bg-emerald-900/60 border border-emerald-700/30 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
             <BatteryCharging size={14} className="text-emerald-400 shrink-0" />
             <span className="text-xs sm:text-sm font-bold leading-none">{localEnergy}</span>
             <span className="text-[9px] sm:text-[10px] text-emerald-400 leading-none">/ {config?.energyMax}</span>
           </div>
-          <button onClick={() => setAudioEnabled(!audioEnabled)} className="p-2 rounded-xl bg-emerald-800/50 text-emerald-400 cursor-pointer shrink-0">{audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}</button>
+          <button onClick={() => setAudioEnabled(!audioEnabled)} className="p-2 rounded-lg bg-emerald-800/50 text-emerald-400 cursor-pointer shrink-0">{audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}</button>
         </div>
       </div>
 
-      <div className="bg-gradient-to-b from-slate-900 to-emerald-950/80 border border-emerald-800/40 rounded-3xl p-8 shadow-xl flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-b from-slate-900 to-emerald-950/80 border border-emerald-800/40 rounded-lg p-4 shadow-xl flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/100/100/100/100/100/100/5 rounded-full blur-3xl pointer-events-none" />
         <p className="text-[11px] text-emerald-400 font-bold uppercase tracking-widest mb-2">Skor Tap Sesi Ini</p>
         <div className="text-5xl font-black text-white mb-8 tabular-nums">{tapScore}</div>
         <div className="relative mb-8 select-none">
@@ -133,7 +133,7 @@ export default function CuanTapPage() {
         {localEnergy <= 0 && (
           <div className="mt-4 text-center">
             <p className="text-[12px] text-red-400 font-bold">Energi habis!</p>
-            <button onClick={() => router.push("/dashboard/game/refill")} className="mt-2 px-4 py-1.5 bg-emerald-600 text-white text-[11px] font-bold rounded-xl hover:bg-emerald-500 cursor-pointer">Isi Energi</button>
+            <button onClick={() => router.push("/dashboard/game/refill")} className="mt-2 px-4 py-1.5 bg-emerald-600 text-white text-[11px] font-bold rounded-lg hover:bg-emerald-500/100/100/100/100/100/100/100/100/100/100/100/100 cursor-pointer">Isi Energi</button>
           </div>
         )}
       </div>

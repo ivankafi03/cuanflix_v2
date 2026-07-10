@@ -55,21 +55,21 @@ export default function AnalyticsCharts({ chartData }: AnalyticsChartsProps) {
   const gridLines = [0, 0.25, 0.5, 0.75, 1]
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 select-none">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-8 select-none">
       {/* CARD 1: User Growth Line Chart */}
-      <div className="relative bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm hover:shadow-md transition-all duration-200">
+      <div className="relative bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm hover:shadow-md transition-all duration-200">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/100/100/100/100/100/100/10 flex items-center justify-center text-emerald-400">
               <Users size={16} />
             </div>
             <div>
-              <h3 className="text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider">Tren Registrasi User</h3>
-              <p className="text-[10px] text-gray-400 font-semibold">Pertumbuhan member dalam 7 hari terakhir</p>
+              <h3 className="text-[12px] font-extrabold text-white uppercase tracking-wider">Tren Registrasi User</h3>
+              <p className="text-[10px] text-slate-500 font-semibold">Pertumbuhan member dalam 7 hari terakhir</p>
             </div>
           </div>
           <div className="text-right">
-            <span className="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md flex items-center gap-1">
+            <span className="text-[11px] font-extrabold text-emerald-400 bg-emerald-500/100/100/100/100/100/10 px-2 py-0.5 rounded-md flex items-center gap-1">
               <TrendingUp size={12} />
               Grafik Garis
             </span>
@@ -188,7 +188,7 @@ export default function AnalyticsCharts({ chartData }: AnalyticsChartsProps) {
           {/* HTML Overlay Tooltip */}
           {hoveredIdx1 !== null && points1[hoveredIdx1] && (
             <div
-              className="absolute bg-emerald-950/90 text-white px-3 py-1.5 rounded-xl text-[10px] font-extrabold shadow-md pointer-events-none transition-all duration-150"
+              className="absolute bg-emerald-950/90 text-white px-3 py-1.5 rounded-lg text-[10px] font-extrabold shadow-md pointer-events-none transition-all duration-150"
               style={{
                 left: `${(points1[hoveredIdx1].x / width) * 100}%`,
                 top: `${(points1[hoveredIdx1].y / height) * 100 - 18}%`,
@@ -205,22 +205,22 @@ export default function AnalyticsCharts({ chartData }: AnalyticsChartsProps) {
       </div>
 
       {/* CARD 2: Financial Flow Bar Chart */}
-      <div className="relative bg-white border border-emerald-100/40 rounded-2xl p-5 md:p-6 shadow-sm hover:shadow-md transition-all duration-200">
+      <div className="relative bg-slate-900 border border-emerald-500/15 rounded-lg p-4 md:p-4 shadow-sm hover:shadow-md transition-all duration-200">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-600">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/100/100/100/100/100/100/10 flex items-center justify-center text-blue-400">
               <DollarSign size={16} />
             </div>
             <div>
-              <h3 className="text-[12px] font-extrabold text-emerald-950 uppercase tracking-wider">Arus Finansial</h3>
-              <p className="text-[10px] text-gray-400 font-semibold">Perbandingan Top Up, WD, dan Revenue (7 Hari)</p>
+              <h3 className="text-[12px] font-extrabold text-white uppercase tracking-wider">Arus Finansial</h3>
+              <p className="text-[10px] text-slate-500 font-semibold">Perbandingan Top Up, WD, dan Revenue (7 Hari)</p>
             </div>
           </div>
           {/* Legend indicator */}
           <div className="flex gap-2 text-[8px] font-extrabold uppercase tracking-wider">
-            <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">Top Up</span>
-            <span className="flex items-center gap-1 text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">WD</span>
-            <span className="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Revenue</span>
+            <span className="flex items-center gap-1 text-blue-400 bg-blue-500/100/100/100/100/100/10 px-1.5 py-0.5 rounded">Top Up</span>
+            <span className="flex items-center gap-1 text-amber-400 bg-amber-500/100/100/100/100/100/10 px-1.5 py-0.5 rounded">WD</span>
+            <span className="flex items-center gap-1 text-emerald-400 bg-emerald-500/100/100/100/100/100/10 px-1.5 py-0.5 rounded">Revenue</span>
           </div>
         </div>
 
@@ -346,14 +346,14 @@ export default function AnalyticsCharts({ chartData }: AnalyticsChartsProps) {
           {/* HTML Overlay Tooltip */}
           {hoveredIdx2 !== null && chartData[hoveredIdx2] && (
             <div
-              className="absolute bg-slate-900/95 text-white px-3.5 py-2 rounded-xl text-[10px] font-extrabold shadow-md pointer-events-none transition-all duration-150 border border-slate-800"
+              className="absolute bg-slate-900/95 text-white px-3.5 py-2 rounded-lg text-[10px] font-extrabold shadow-md pointer-events-none transition-all duration-150 border border-slate-800"
               style={{
                 left: `${((pad.left + hoveredIdx2 * groupW + groupW / 2) / width) * 100}%`,
                 top: `${pad.top}%`,
                 transform: "translate(-50%, -110%)",
               }}
             >
-              <div className="text-gray-400 mb-1">{chartData[hoveredIdx2].dayLabel}</div>
+              <div className="text-slate-500 mb-1">{chartData[hoveredIdx2].dayLabel}</div>
               <div className="space-y-0.5">
                 <div className="flex justify-between gap-4">
                   <span className="text-blue-400 font-semibold">Top Up:</span>

@@ -4,38 +4,52 @@ import type { NextRequest } from "next/server"
 
 const ipCache = new Map<string, number[]>()
 const RATE_LIMIT_WINDOW = 60000 // 1 minute
-const MAX_REQUESTS = 100 // max 100 requests per minute
+const MAX_REQUESTS = 300 // max 300 requests per minute
+
+// Paths to exclude from rate limiting (auth endpoints must never be throttled)
+const RATE_LIMIT_SKIP_PREFIXES = [
+  "/api/auth/",
+  "/_next/",
+  "/favicon",
+]
 
 export async function proxy(req: NextRequest) {
   const { nextUrl } = req
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || req.headers.get("x-real-ip") || "127.0.0.1"
 
   // 1. Rate Limiting Check
-  const now = Date.now()
-  const timestamps = ipCache.get(ip) || []
-  const activeTimestamps = timestamps.filter(ts => now - ts < RATE_LIMIT_WINDOW)
-  
-  if (activeTimestamps.length >= MAX_REQUESTS) {
-    return new NextResponse(
-      JSON.stringify({ message: "Terlalu banyak permintaan. Silakan coba sesaat lagi." }),
-      { status: 429, headers: { "Content-Type": "application/json" } }
-    )
-  }
-  
-  activeTimestamps.push(now)
-  ipCache.set(ip, activeTimestamps)
+  // Skip rate limiting for auth and static asset paths
+  const shouldSkipRateLimit = RATE_LIMIT_SKIP_PREFIXES.some(prefix => nextUrl.pathname.startsWith(prefix))
 
-  // Simple cache garbage collection
-  if (Math.random() < 0.05) {
-    for (const [key, tsList] of ipCache.entries()) {
-      const filtered = tsList.filter(ts => now - ts < RATE_LIMIT_WINDOW)
-      if (filtered.length === 0) {
-        ipCache.delete(key)
-      } else {
-        ipCache.set(key, filtered)
+  if (!shouldSkipRateLimit) {
+    const now = Date.now()
+    const timestamps = ipCache.get(ip) || []
+    const activeTimestamps = timestamps.filter(ts => now - ts < RATE_LIMIT_WINDOW)
+    
+    if (activeTimestamps.length >= MAX_REQUESTS) {
+      return new NextResponse(
+        JSON.stringify({ message: "Terlalu banyak permintaan. Silakan coba sesaat lagi." }),
+        { status: 429, headers: { "Content-Type": "application/json" } }
+      )
+    }
+
+    activeTimestamps.push(Date.now())
+    ipCache.set(ip, activeTimestamps)
+
+    // Simple cache garbage collection
+    if (Math.random() < 0.05) {
+      for (const [key, tsList] of ipCache.entries()) {
+        const filtered = tsList.filter(ts => Date.now() - ts < RATE_LIMIT_WINDOW)
+        if (filtered.length === 0) {
+          ipCache.delete(key)
+        } else {
+          ipCache.set(key, filtered)
+        }
       }
     }
   }
+  
+
 
   // 2. Auth & Route Protection
   const session = await auth()

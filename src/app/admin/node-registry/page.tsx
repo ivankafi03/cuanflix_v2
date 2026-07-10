@@ -131,12 +131,12 @@ export default function AdminMarketplacePage() {
       {/* Header */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-lg font-extrabold text-[#0f172a] tracking-tight">Moderasi Marketplace</h1>
-          <p className="text-sm text-[#6b7280] mt-1">Kelola dan moderasi produk listing di marketplace digital CuanFlix.</p>
+          <h1 className="text-lg font-extrabold text-slate-200 tracking-tight">Moderasi Marketplace</h1>
+          <p className="text-sm text-slate-400 mt-1">Kelola dan moderasi produk listing di marketplace digital CuanFlix.</p>
         </div>
         <button
           onClick={() => { loadConfig(); loadListings(); }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-gray-600 transition-all cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/5 bg-slate-900 hover:bg-slate-900 text-xs font-bold text-slate-300 transition-all cursor-pointer shrink-0"
         >
           <RefreshCw size={13} />
           <span>Muat Ulang</span>
@@ -144,16 +144,16 @@ export default function AdminMarketplacePage() {
       </div>
 
       {/* Grid: Fee Config & Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 select-none">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 select-none">
         
         {/* Marketplace Fee Settings */}
-        <div className="md:col-span-2 bg-white border border-emerald-100/40 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+        <div className="md:col-span-2 bg-slate-900 border border-emerald-500/15 p-4 rounded-lg shadow-sm flex flex-col justify-between">
           <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100/20 text-[9.5px] font-extrabold tracking-wide uppercase mb-3.5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/100/100/100/100/10 text-emerald-400 border border-emerald-500/10 text-[9.5px] font-extrabold tracking-wide uppercase mb-3.5">
               <Percent size={11} /> Pengaturan Komisi Marketplace
             </span>
-            <h2 className="text-sm font-extrabold text-[#0f172a] mb-1">Fee Transaksi Jual Beli</h2>
-            <p className="text-xs text-[#6b7280] leading-relaxed mb-4">
+            <h2 className="text-sm font-extrabold text-slate-200 mb-1">Fee Transaksi Jual Beli</h2>
+            <p className="text-xs text-slate-400 leading-relaxed mb-4">
               Atur persentase komisi platform yang diambil dari setiap transaksi penjualan produk digital. Komisi dipotong secara otomatis dari hasil penjualan bersih seller.
             </p>
           </div>
@@ -167,15 +167,15 @@ export default function AdminMarketplacePage() {
                 max="100"
                 value={feeInput}
                 onChange={e => setFeeInput(e.target.value)}
-                className="w-full pl-3 pr-8 py-2 border border-gray-200 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full pl-3 pr-8 py-2 border border-white/5 rounded-lg text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
-              <span className="absolute right-3 top-2.5 text-xs text-gray-400 font-extrabold">%</span>
+              <span className="absolute right-3 top-2.5 text-xs text-slate-500 font-extrabold">%</span>
             </div>
             
             <button
               onClick={handleSaveFee}
               disabled={savingFee}
-              className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
+              className="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
             >
               {savingFee ? (
                 <>
@@ -190,8 +190,8 @@ export default function AdminMarketplacePage() {
         </div>
 
         {/* Info Card Summary */}
-        <div className="bg-gradient-to-br from-emerald-950 to-emerald-900 border border-emerald-950 p-5 rounded-2xl shadow-sm text-white flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="bg-gradient-to-br from-emerald-950 to-emerald-900 border border-emerald-950 p-4 rounded-lg shadow-sm text-white flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/100/100/100/100/100/10 rounded-full blur-2xl pointer-events-none" />
           <div>
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/10 text-emerald-300 border border-white/5 text-[9px] font-extrabold uppercase tracking-wider mb-3">
               <ShieldCheck size={11} /> Moderasi Sistem
@@ -211,10 +211,10 @@ export default function AdminMarketplacePage() {
       </div>
 
       {/* Main Content: Products List */}
-      <div className="bg-white border border-emerald-100/40 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-slate-900 border border-emerald-500/15 rounded-lg shadow-sm overflow-hidden">
         
         {/* Table Controls */}
-        <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row gap-3 justify-between items-center bg-gray-50/50 select-none">
+        <div className="p-4 border-b border-white/5 flex flex-col sm:flex-row gap-3 justify-between items-center bg-slate-900/50 select-none">
           <div className="flex gap-1.5 overflow-x-auto w-full sm:w-auto scrollbar-none">
             {CATEGORIES.map(cat => (
               <button
@@ -223,7 +223,7 @@ export default function AdminMarketplacePage() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                   category === cat.value
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-white border border-gray-200 text-gray-500 hover:text-emerald-600'
+                    : 'bg-slate-900 border border-white/5 text-slate-400 hover:text-emerald-400'
                 }`}
               >
                 {cat.label}
@@ -236,19 +236,19 @@ export default function AdminMarketplacePage() {
         <div className="overflow-x-auto">
           {loading ? (
             <div className="flex flex-col justify-center items-center py-16 gap-3">
-              <Loader2 size={32} className="animate-spin text-emerald-600" />
-              <span className="text-xs font-bold text-gray-500">Memproses data...</span>
+              <Loader2 size={32} className="animate-spin text-emerald-400" />
+              <span className="text-xs font-bold text-slate-400">Memproses data...</span>
             </div>
           ) : listings.length === 0 ? (
             <div className="text-center py-16">
               <ShoppingBag size={48} className="text-gray-300 mx-auto mb-3 stroke-[1.5]" />
-              <h3 className="text-sm font-bold text-emerald-950">Tidak Ada Produk Ditemukan</h3>
-              <p className="text-xs text-gray-500 mt-0.5">Belum ada listing produk digital terdaftar di tema ini.</p>
+              <h3 className="text-sm font-bold text-white">Tidak Ada Produk Ditemukan</h3>
+              <p className="text-xs text-slate-400 mt-0.5">Belum ada listing produk digital terdaftar di tema ini.</p>
             </div>
           ) : (
             <table className="w-full text-left border-collapse text-xs select-none">
               <thead>
-                <tr className="bg-gray-50 text-gray-400 font-extrabold uppercase border-b border-gray-100">
+                <tr className="bg-slate-900 text-slate-500 font-extrabold uppercase border-b border-white/5">
                   <th className="p-4 font-extrabold">Produk</th>
                   <th className="p-4 font-extrabold">Kategori</th>
                   <th className="p-4 font-extrabold">Harga</th>
@@ -259,15 +259,15 @@ export default function AdminMarketplacePage() {
                   <th className="p-4 font-extrabold text-right">Tindakan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/5">
                 {listings.map(listing => {
                   const isListingActive = listing.isActive
                   return (
-                    <tr key={listing.id} className="hover:bg-gray-50/50 font-semibold text-gray-600 transition-colors">
+                    <tr key={listing.id} className="hover:bg-slate-900/50 font-semibold text-slate-300 transition-colors">
                       {/* Product details */}
                       <td className="p-4 min-w-56">
                         <div className="flex gap-3 items-center">
-                          <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center shrink-0 border border-gray-200">
+                          <div className="w-10 h-10 rounded-lg overflow-hidden bg-slate-700 flex items-center justify-center shrink-0 border border-white/5">
                             {listing.imageUrl ? (
                               <img src={listing.imageUrl} alt="" className="w-full h-full object-cover" />
                             ) : (
@@ -275,35 +275,35 @@ export default function AdminMarketplacePage() {
                             )}
                           </div>
                           <div className="min-w-0">
-                            <span className="block font-bold text-emerald-950 truncate max-w-48 leading-snug">{listing.title}</span>
-                            <span className="block text-[9.5px] text-gray-400 font-bold truncate max-w-48 mt-0.5">ID: {listing.id}</span>
+                            <span className="block font-bold text-white truncate max-w-48 leading-snug">{listing.title}</span>
+                            <span className="block text-[9.5px] text-slate-500 font-bold truncate max-w-48 mt-0.5">ID: {listing.id}</span>
                           </div>
                         </div>
                       </td>
 
                       {/* Category */}
-                      <td className="p-4 font-extrabold text-emerald-700">
+                      <td className="p-4 font-extrabold text-emerald-400">
                         {CATEGORIES.find(c => c.value === listing.category)?.label || listing.category}
                       </td>
 
                       {/* Price */}
-                      <td className="p-4 font-extrabold text-emerald-950">
+                      <td className="p-4 font-extrabold text-white">
                         {formatCurrency(Number(listing.price))}
                       </td>
 
                       {/* Seller */}
                       <td className="p-4 min-w-44">
-                        <span className="block text-emerald-950 truncate max-w-36 leading-normal font-bold">{listing.seller?.name}</span>
-                        <span className="block text-[10px] text-gray-400 truncate max-w-36 mt-0.5 font-bold">{listing.seller?.email}</span>
+                        <span className="block text-white truncate max-w-36 leading-normal font-bold">{listing.seller?.name}</span>
+                        <span className="block text-[10px] text-slate-500 truncate max-w-36 mt-0.5 font-bold">{listing.seller?.email}</span>
                       </td>
 
                       {/* Stock */}
-                      <td className="p-4 text-center text-emerald-950 font-bold">
+                      <td className="p-4 text-center text-white font-bold">
                         {listing.stock}
                       </td>
 
                       {/* Sold */}
-                      <td className="p-4 text-center text-emerald-600 font-bold">
+                      <td className="p-4 text-center text-emerald-400 font-bold">
                         {listing.soldCount}
                       </td>
 
@@ -311,8 +311,8 @@ export default function AdminMarketplacePage() {
                       <td className="p-4">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${
                           isListingActive 
-                            ? 'bg-emerald-50 text-emerald-600 border-emerald-100/30' 
-                            : 'bg-red-50 text-red-600 border-red-100'
+                            ? 'bg-emerald-500/100/100/100/100/10 text-emerald-400 border-emerald-500/15' 
+                            : 'bg-red-500/100/100/100/100/10 text-red-400 border-red-500/20'
                         }`}>
                           {isListingActive ? 'AKTIF' : 'NONAKTIF'}
                         </span>
@@ -323,10 +323,10 @@ export default function AdminMarketplacePage() {
                         <button
                           onClick={() => handleToggleStatus(listing.id, isListingActive)}
                           disabled={submittingAction === listing.id}
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[10.5px] font-bold transition-all border shadow-sm cursor-pointer ${
+                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[10.5px] font-bold transition-all border shadow-sm cursor-pointer ${
                             isListingActive
-                              ? 'bg-red-50 text-red-600 border-red-100 hover:bg-red-600 hover:text-white'
-                              : 'bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-600 hover:text-white'
+                              ? 'bg-red-500/100/100/100/100/10 text-red-400 border-red-500/20 hover:bg-red-600 hover:text-white'
+                              : 'bg-emerald-500/100/100/100/100/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-600 hover:text-white'
                           }`}
                         >
                           {submittingAction === listing.id ? (
@@ -354,7 +354,7 @@ export default function AdminMarketplacePage() {
 
         {/* Pagination */}
         {pages > 1 && (
-          <div className="p-4 border-t border-gray-100 flex justify-center gap-2 select-none">
+          <div className="p-4 border-t border-white/5 flex justify-center gap-2 select-none">
             {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
               <button
                 key={p}
@@ -362,7 +362,7 @@ export default function AdminMarketplacePage() {
                 className={`w-8 h-8 rounded-lg border text-xs font-bold cursor-pointer transition-colors ${
                   page === p
                     ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'bg-white border-gray-200 text-gray-500 hover:text-emerald-600'
+                    : 'bg-slate-900 border-white/5 text-slate-400 hover:text-emerald-400'
                 }`}
               >
                 {p}

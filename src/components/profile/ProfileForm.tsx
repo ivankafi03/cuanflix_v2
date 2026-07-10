@@ -75,7 +75,7 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
   const labelStyle = { 
     fontSize: '10px', 
     fontWeight: 700, 
-    color: '#6b7280', 
+    color: '#94a3b8', 
     textTransform: 'uppercase' as const, 
     letterSpacing: '0.8px', 
     marginBottom: '5px', 
@@ -84,7 +84,7 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
   }
 
   return (
-    <div className="bg-white border border-emerald-100/40 rounded-2xl p-6 shadow-sm flex flex-col gap-6">
+    <div className="bg-slate-900 border border-white/5 rounded-t-md rounded-b-none md:rounded-md p-4 flex flex-col gap-4">
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div className="flex items-center gap-4">
           <div 
@@ -116,16 +116,16 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
 
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <h2 className="text-lg font-extrabold text-[#0f172a]">{form.name}</h2>
+              <h2 className="text-lg font-extrabold text-white">{form.name}</h2>
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                initialUser.role === "ADMIN" ? "bg-[#fee2e2] text-[#c5221f]" : "bg-[#e2e8f0] text-[#059669]"
+                initialUser.role === "ADMIN" ? "bg-red-500/100/100/100/10 text-red-400" : "bg-slate-900 text-[#059669]"
               }`}>
                 {initialUser.role === "ADMIN" ? "Admin" : "Member"}
               </span>
             </div>
-            <p className="text-xs text-[#6b7280]">{form.email}</p>
+            <p className="text-xs text-slate-400">{form.email}</p>
             {initialUser.level && initialUser.role !== "ADMIN" && (
-              <div className="mt-2 inline-block bg-[#fef3c7] text-[#b06000] border border-[#f59e0b] rounded-full px-3 py-0.5 text-[10px] font-bold tracking-wide">
+              <div className="mt-2 inline-block bg-amber-500/100/100/100/10 text-amber-500 border border-amber-500/20 rounded-full px-3 py-0.5 text-[10px] font-bold tracking-wide">
                 {initialUser.level.name}
               </div>
             )}
@@ -141,10 +141,10 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
               setSelectedFile(null)
             }
           }}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 border rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 border rounded-lg text-xs font-bold transition-all cursor-pointer ${
             editing 
-              ? "border-red-200 text-red-500 bg-red-50 hover:bg-red-100" 
-              : "border-[#e2e8f0] text-[#059669] bg-[#f8fafc] hover:bg-[#f8fafc]"
+              ? "border-red-500/30 text-red-400 bg-red-500/100/100/100/10 hover:bg-red-500/100/100/100/100/100/100/15" 
+              : "border-white/5 text-emerald-400 bg-slate-950 hover:bg-slate-900"
           }`}
         >
           {editing ? (
@@ -162,20 +162,20 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
       </div>
 
       {editing && (
-        <form onSubmit={handleSave} className="border-t border-[#e2e8f0] pt-6 flex flex-col gap-5">
+        <form onSubmit={handleSave} className="border-t border-white/5 pt-6 flex flex-col gap-4">
           {/* Custom Gallery Upload Button */}
           <div className="flex flex-col gap-2 max-w-md">
             <label style={labelStyle}>Foto Profil Baru</label>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-4 py-3 border-2 border-dashed border-[#e2e8f0] rounded-2xl bg-[#f8fafc] hover:bg-[#f8fafc] transition-colors cursor-pointer text-xs font-bold text-[#059669]"
+              className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-4 py-3 border border-dashed border-white/5 rounded-lg bg-slate-950 hover:bg-slate-950/80 transition-colors cursor-pointer text-xs font-bold text-emerald-400"
             >
               <Upload size={15} />
               <span>Pilih Foto dari Galeri</span>
             </button>
             {selectedFile && (
-              <span className="text-[10px] text-[#6b7280] font-semibold mt-1">
+              <span className="text-[10px] text-slate-400 font-semibold mt-1">
                 Berkas terpilih: {selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)
               </span>
             )}
@@ -185,13 +185,13 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
             <div>
               <label style={labelStyle}>Nama Lengkap</label>
               <div className="relative">
-                <User size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                <User size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                 <input 
                   type="text" 
                   value={form.name} 
                   required
                   onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
-                  className="w-full pl-9 pr-4 py-2 border border-[#e2e8f0] rounded-xl text-xs bg-[#f8fafc] text-[#0f172a] outline-none focus:border-[#10b981] font-medium"
+                  className="w-full pl-9 pr-4 py-2 border border-white/5 rounded-lg text-xs bg-slate-950 text-white outline-none focus:border-[#10b981] font-medium"
                 />
               </div>
             </div>
@@ -199,27 +199,27 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
             <div>
               <label style={labelStyle}>Email</label>
               <div className="relative">
-                <Mail size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                <Mail size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                 <input 
                   type="email" 
                   value={form.email} 
                   required
                   onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
-                  className="w-full pl-9 pr-4 py-2 border border-[#e2e8f0] rounded-xl text-xs bg-[#f8fafc] text-[#0f172a] outline-none focus:border-[#10b981] font-medium"
+                  className="w-full pl-9 pr-4 py-2 border border-white/5 rounded-lg text-xs bg-slate-950 text-white outline-none focus:border-[#10b981] font-medium"
                 />
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label style={labelStyle}>Password Baru <span className="font-normal text-[9px] text-[#9ca3af] lowercase">(kosongkan jika tidak ingin diubah)</span></label>
+              <label style={labelStyle}>Password Baru <span className="font-normal text-[9px] text-slate-500 lowercase">(kosongkan jika tidak ingin diubah)</span></label>
               <div className="relative">
-                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#e2e8f0' }} />
+                <Lock size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
                 <input 
                   type="password" 
                   placeholder="Min. 6 karakter"
                   value={form.password}
                   onChange={e => setForm(p => ({ ...p, password: e.target.value }))}
-                  className="w-full pl-9 pr-4 py-2 border border-[#e2e8f0] rounded-xl text-xs bg-[#f8fafc] text-[#0f172a] outline-none focus:border-[#10b981] font-medium"
+                  className="w-full pl-9 pr-4 py-2 border border-white/5 rounded-lg text-xs bg-slate-950 text-white outline-none focus:border-[#10b981] font-medium"
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export function ProfileForm({ initialUser }: { initialUser: any }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full md:w-auto self-end px-5 py-2.5 bg-gradient-to-r from-[#10b981] to-[#059669] hover:from-[#059669] hover:to-[#047857] text-white font-bold text-xs rounded-xl shadow-md shadow-[#059669]/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full md:w-auto self-end px-5 py-2.5 bg-gradient-to-r from-[#10b981] to-[#059669] hover:from-[#059669] hover:to-[#047857] text-white font-bold text-xs rounded-lg shadow-md shadow-[#059669]/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
           >
             {loading ? "Menyimpan..." : "Simpan Perubahan"}
           </button>
